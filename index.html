@@ -1801,6 +1801,20 @@ html.v3.v3 #itBox .it-mood .it-grp.pp-open .chips{grid-template-columns:repeat(v
 /* Solve button = the logo, always in Mono teal */
 html.v3 #v3-nav .v3-orb{background:#0b7a74!important;color:#ffffff!important;box-shadow:0 12px 26px -8px rgba(11,122,116,.9),0 0 0 5px var(--bg)!important}
 html.v3 #v3-tmenu .tm-n{display:block!important;font-style:normal!important;font-weight:800!important;color:var(--text)!important;margin-bottom:1px}
+/* quick chips as floating circle icons (same look as the Plan circles) */
+html.v3 #goChips{display:grid!important;grid-template-columns:repeat(var(--fcm,5),minmax(0,1fr))!important;justify-items:center;gap:14px 4px!important;overflow:visible!important;flex-wrap:nowrap!important;margin:14px auto 16px!important;padding:4px 0!important;max-width:calc(var(--fcm,5) * 92px)}
+@media(min-width:700px){html.v3 #goChips{grid-template-columns:repeat(var(--fc,5),minmax(0,1fr))!important;max-width:calc(var(--fc,5) * 104px)}}
+html.v3 #goChips>button.chip{all:unset;box-sizing:border-box;display:grid!important;justify-items:center;align-content:start;gap:8px;padding:0!important;min-width:0;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;font:600 10.5px/1.15 var(--f-body,inherit)!important;text-align:center;cursor:pointer;animation:ppFl 6s ease-in-out infinite;will-change:transform}
+html.v3 #goChips>button.chip:nth-child(2n){animation-duration:7.2s;animation-delay:-1.6s}
+html.v3 #goChips>button.chip:nth-child(3n){animation-duration:6.6s;animation-delay:-3.1s}
+html.v3 #goChips>button.chip:nth-child(5n){animation-duration:8s;animation-delay:-4.4s}
+html.v3 #goChips>button.chip .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--surface) 70%,#fff 12%),var(--surface));border:1px solid var(--line-strong);box-shadow:0 10px 22px -10px #000a,inset 0 1px 0 #ffffff1f;transition:transform .3s}
+html.v3 #goChips>button.chip .lb{max-width:84px}
+html.v3 #goChips>button.chip.on{color:var(--amber-tx,var(--amber))!important}
+html.v3 #goChips>button.chip.on .ic{transform:scale(1.04);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--amber) 45%,var(--surface)),color-mix(in srgb,var(--amber) 22%,var(--surface)));border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 22%,transparent)}
+html.v3 #goChips>button.chip:active .ic{transform:scale(.94)}
+html.v3 #goChips>button.chip:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){html.v3 #goChips>button.chip{animation:none}}
 @media print{.wk-sl-tabs,.wk-sl-nav{display:none!important}.wk-sl-track{display:block!important;overflow:visible!important}.wk-slide{min-height:0}}
 @media print{#v3-top,#v3-nav,#plfRow,.pp-set,.it-bar,.it-sugs,.it-act,.pnt-top,.it-dock,.it-dr button,.it-x,.it-go{display:none!important}html,body{background:#fff!important;color:#000!important}}
 </style>
@@ -3056,7 +3070,7 @@ function goSort(){
  const cnt=k=>base.filter(a=>inT(a)&&inP(a)&&(k==="all"||a.k===k)).length;
  h+='<div class="cl-row"><span>Type</span>'+[["all","All"],["fix","Fixes"],["howto","How-to"],["concept","Concepts"]].map(([v,n])=>'<button type="button" data-gs="'+v+'" aria-pressed="'+(S.f.k===v)+'" aria-label="'+n+'"><span>'+n+'</span><em>'+cnt(v)+'</em></button>').join("")+'</div>';
  $("goSort").innerHTML=h;
- const ch=CHIPS[p]||CHIPS.all;$("goChips").innerHTML=ch.map(([q,l])=>'<button type="button" class="chip" data-q="'+esc(q)+'">'+l+'</button>').join("");
+ const ch=CHIPS[p]||CHIPS.all;$("goChips").style.setProperty("--fc",ch.length);$("goChips").style.setProperty("--fcm",ch.length>5?Math.ceil(ch.length/2):ch.length);$("goChips").innerHTML=ch.map(([q,l])=>{const i=l.indexOf(" ");return '<button type="button" class="chip wk-fc'+(S.f.q&&S.f.q.toLowerCase()===q.toLowerCase()?" on":"")+'" data-q="'+esc(q)+'" aria-label="'+esc(l.slice(i+1))+'"><span class="ic" aria-hidden="true">'+l.slice(0,i)+'</span><span class="lb">'+esc(l.slice(i+1))+'</span></button>'}).join("");
 }
 function match(a,q){
  if(!q)return true;
@@ -3076,7 +3090,7 @@ function card(a){
  +'<small class="chk">'+a.src.length+' source'+(a.src.length>1?"s":"")+'</small></div>'
  +'<span class="gc-pill">'+(a.top?'Top solution #'+a.top:K.n+' · '+fmtM(a.m))+'</span><a class="gc-go" href="#a/'+a.id+'" data-open="'+a.id+'">Open</a></div>';
 }
-function renderGo(){
+function renderGo(){document.querySelectorAll("#goChips [data-q]").forEach(b=>b.classList.toggle("on",!!S.f.q&&b.dataset.q.toLowerCase()===S.f.q.toLowerCase()));
  goSort();
  const q=S.f.q.trim(),p=S.f.p,t=S.f.t||"all";
  let list=ARTICLES.filter(a=>(p==="all"?(!S.f.pp||S.f.pp==="all"||a.p===S.f.pp):a.p===p)&&(S.f.k==="all"||a.k===S.f.k)&&match(a,q)&&(p==="all"||t==="all"||(t==="top"?a.top:a.tp===t)));
@@ -3094,7 +3108,7 @@ function bindGo(){
  const q=$("goQ");let tmr;
  q.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{S.f.q=q.value;renderGo()},120)});
  $("goSort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const so=b.dataset.so;if(so&&so.startsWith("t:"))S.f.t=so.slice(2);if(so&&so.startsWith("p:"))S.f.pp=so.slice(2);if(b.dataset.gs)S.f.k=b.dataset.gs;renderGo()});
- $("goChips").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;q.value=b.dataset.q;S.f.q=b.dataset.q;renderGo()});
+ $("goChips").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const v=b.classList.contains("on")?"":b.dataset.q;q.value=v;S.f.q=v;renderGo()});
 }
 
 /* card actions, delegated everywhere */
