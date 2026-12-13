@@ -1822,10 +1822,12 @@ html.v3.v3 #goSort .cl-row.wk-topics>button.wk-more>i{font:300 22px/1 var(--f-di
 html.v3.v3 #goSort .cl-row.wk-topics>button.wk-more>span{color:var(--amber-tx,var(--amber))!important}
 /* header filter button (centre) and topic panel */
 
-html.v3 #v3-top #wkFilt.wk-ftb{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:42px;height:42px;color:#fff;background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74 62%,#075a55);box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40;transition:transform .25s,box-shadow .25s;animation:wkPulse 3.2s ease-in-out infinite}
-html.v3 #v3-top #wkFilt.wk-ftb:hover{transform:translate(-50%,-50%) scale(1.06)}
-html.v3 #v3-top #wkFilt.wk-ftb:active{transform:translate(-50%,-50%) scale(.94)}
-html.wk-fp-on #v3-top #wkFilt.wk-ftb{transform:translate(-50%,-50%) rotate(180deg);animation:none}
+html.v3 #v3-top #wkFilt.wk-ftb{position:relative!important;margin:0 auto!important;z-index:3;width:42px;height:42px;color:#fff;background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74 62%,#075a55);box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40;transition:transform .25s,box-shadow .25s;animation:wkPulse 3.2s ease-in-out infinite}
+html.v3 #v3-top #wkFilt.wk-ftb:hover{transform:scale(1.06)}
+html.v3 #v3-top #wkFilt.wk-ftb:active{transform:scale(.94)}
+html.wk-fp-on #v3-top #wkFilt.wk-ftb{transform:rotate(180deg);animation:none}
+html.v3.v3 #v3-top #v3-title{flex:0 1 auto!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v3.v3 #v3-top #v3-slot{margin-left:0!important}
 html.v3 #v3-top #wkFilt.act::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff7a9c;box-shadow:0 0 0 2px var(--bg)}
 @keyframes wkPulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40}50%{box-shadow:0 0 0 7px color-mix(in srgb,#0b7a74 12%,transparent),0 8px 26px -4px #0b7a74ee,inset 0 1px 0 #ffffff40}}
 @media(prefers-reduced-motion:reduce){html.v3 #v3-top #wkFilt.wk-ftb{animation:none}}
@@ -1849,6 +1851,20 @@ html.v3 #v3-top #wkFilt.act::after{content:"";position:absolute;top:2px;right:2p
 #wkFP .fp-grid>button.chip.on .ic{background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74);border-color:#19b3a8;box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 35%,transparent)}
 #wkFP .fp-grid>button.chip:focus-visible{outline:2px solid #19b3a8;outline-offset:4px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){#wkFP .fp-grid>button.chip{animation:none}}
+/* every pill row in the app as floating circle icons */
+html.v3.v3 .chips.wk-circ,html.v3.v3 #itBox .chips.wk-circ,html.v3.v3 #lnTabs.wk-circ{display:grid!important;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important;justify-items:center!important;align-items:start!important;gap:14px 4px!important;overflow:visible!important;flex-wrap:nowrap!important;margin:12px auto 16px!important;padding:4px 0!important;width:100%;max-width:calc(var(--n,5) * 100px);background:none!important;border:0!important;box-shadow:none!important}
+html.v3.v3 .chips.wk-circ>span{grid-column:1/-1!important;justify-self:stretch!important}
+html.v3.v3 .chips.wk-circ>button.chip,html.v3.v3 #itBox .chips.wk-circ>button.chip{all:unset;box-sizing:border-box;display:grid!important;justify-items:center;align-content:start;gap:8px;padding:0!important;min-width:0;width:100%;height:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:var(--muted)!important;font:600 10.5px/1.15 var(--f-body,inherit)!important;text-align:center;cursor:pointer;animation:ppFl 6s ease-in-out infinite;will-change:transform}
+html.v3.v3 .chips.wk-circ>button.chip:nth-of-type(2n){animation-duration:7.2s;animation-delay:-1.6s}
+html.v3.v3 .chips.wk-circ>button.chip:nth-of-type(3n){animation-duration:6.6s;animation-delay:-3.1s}
+html.v3.v3 .chips.wk-circ>button.chip:nth-of-type(5n){animation-duration:8s;animation-delay:-4.4s}
+html.v3.v3 .chips.wk-circ>button.chip .ic{width:min(52px,13vw);height:min(52px,13vw);border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--surface) 70%,#fff 12%),var(--surface));border:1px solid var(--line-strong,var(--line));box-shadow:0 10px 22px -10px #000a,inset 0 1px 0 #ffffff1f;transition:transform .3s}
+html.v3.v3 .chips.wk-circ>button.chip .lb{max-width:90px;overflow-wrap:break-word;white-space:normal}
+html.v3.v3 .chips.wk-circ>button.chip.on{color:var(--amber-tx,var(--amber))!important}
+html.v3.v3 .chips.wk-circ>button.chip.on .ic{transform:scale(1.04);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--amber) 45%,var(--surface)),color-mix(in srgb,var(--amber) 22%,var(--surface)));border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 22%,transparent)}
+html.v3.v3 .chips.wk-circ>button.chip:active .ic{transform:scale(.94)}
+html.v3.v3 .chips.wk-circ>button.chip:focus-visible{outline:2px solid var(--amber)!important;outline-offset:4px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){html.v3.v3 .chips.wk-circ>button.chip{animation:none}}
 @media print{.wk-sl-tabs,.wk-sl-nav{display:none!important}.wk-sl-track{display:block!important;overflow:visible!important}.wk-slide{min-height:0}}
 @media print{#v3-top,#v3-nav,#plfRow,.pp-set,.it-bar,.it-sugs,.it-act,.pnt-top,.it-dock,.it-dr button,.it-x,.it-go{display:none!important}html,body{background:#fff!important;color:#000!important}}
 </style>
@@ -3020,6 +3036,7 @@ const S={
 };
 const saveSaved=()=>{LS.set("cw-saved",[...S.saved]);updFab()};
 const savePlan=()=>LS.set("cw-plan",S.plan);
+const circN=n=>n<=6?n:([4,3,5].find(c=>n%c===0)||6),circ=(ic,lb)=>'<span class="ic" aria-hidden="true">'+ic+'</span><span class="lb">'+lb+'</span>',MODE_IC={quick:"⚡",workshop:"🛠️",study:"📚"},LV_IC=["🎯","🌱","🌿","🌳"],LN_IC={guide:"🛠️",all:"📘",cert:"🏅",hub:"🧭",notes:"📰"};
 const MODES={quick:{n:"Quick fix",max:60},workshop:{n:"Workshop",max:240},study:{n:"Study day",max:480}};
 
 /* ---------- refs: article ids or L<n> learning resources ---------- */
@@ -3296,7 +3313,7 @@ function renderLearn(kind){
  S.learnKind=kind;
  const list=LEARN.map((l,i)=>Object.assign({i},l)).filter(l=>kind==="all"?(l.kind==="course"||l.kind==="journey"):l.kind===kind);
  const tabs=[["guide","Config guides"],["all","Courses"],["cert","Certifications"],["hub","Hubs"],["notes","Release notes"]];
- $("lnTabs").innerHTML=tabs.map(([v,n])=>'<button type="button" class="chip'+(v===kind?" on":"")+'" data-ln="'+v+'">'+n+'</button>').join("");
+ $("lnTabs").classList.add("wk-circ");$("lnTabs").style.setProperty("--n",circN(tabs.length));$("lnTabs").innerHTML=tabs.map(([v,n])=>'<button type="button" class="chip'+(v===kind?" on":"")+'" data-ln="'+v+'" aria-label="'+n+'">'+circ(LN_IC[v]||"📘",n)+'</button>').join("");
  const lc=l=>{const P=PRODUCTS[l.p],r="L"+l.i,inPlan=S.plan.items.some(x=>x.r===r);return '<div class="gocard"><span class="pk-th" aria-hidden="true"><i>'+({cert:"🎓",hub:"🧭",guide:"🛠️",notes:"📰"}[l.kind]||"📘")+'</i></span><div class="gc-main"><b>'+esc(l.t)+'</b><small>'+esc(P.n)+' · '+KN[l.kind]+'</small><div class="pnt-px"><span class="hh"><i class="hhe">'+P.ic+'</i>'+esc(P.n)+'</span><span>⏱ about '+fmtM(l.m)+'</span></div><button type="button" class="pk-plan" data-pka="'+r+'" aria-label="Add to plan" title="Add to plan">'+(inPlan?"✓":"＋")+'</button><small class="chk">'+esc(new URL(l.u).hostname)+'</small></div><a class="gc-go" href="'+esc(l.u)+'" target="_blank" rel="noopener">Open</a></div>'};
  $("lnList").innerHTML=PKEYS.map(p=>{const g=list.filter(l=>l.p===p);return g.length?'<h3 class="wk-grp"><span>'+PRODUCTS[p].ic+'</span>'+esc(PRODUCTS[p].n)+'<em>'+g.length+'</em></h3><div class="golist wk-cards">'+g.map(lc).join("")+'</div>':""}).join("");
 }
@@ -3421,14 +3438,14 @@ function renderPlan(){
  const max=MODES[P.mode].max,tot=planTotal();
  $("pnt-hero").innerHTML='<span class="ph-d">'+esc(niceDate(P.date))+'</span><h2>Plan your session</h2>';
  let h='<div class="it-head"><div><h3>Build your session</h3><p>Pick fixes, how-tos and courses, set the order and the time for each, then work through them.</p></div></div>';
- h+='<div class="it-top"><div class="chips">'+Object.entries(MODES).map(([k,m])=>'<button type="button" class="chip'+(P.mode===k?" on":"")+'" data-a="mode" data-v="'+k+'">'+m.n+'</button>').join("")+'</div><label class="it-date"><span>Day</span><input type="date" id="itDate" value="'+P.date+'" min="'+today()+'"></label></div>';
+ h+='<div class="it-top"><div class="chips wk-circ" style="--n:3">'+Object.entries(MODES).map(([k,m])=>'<button type="button" class="chip'+(P.mode===k?" on":"")+'" data-a="mode" data-v="'+k+'" aria-label="'+m.n+'">'+circ(MODE_IC[k],m.n)+'</button>').join("")+'</div><label class="it-date"><span>Day</span><input type="date" id="itDate" value="'+P.date+'" min="'+today()+'"></label></div>';
  h+='<p class="it-dl">'+esc(niceDate(P.date))+' · '+MODES[P.mode].n+', up to '+fmtM(max)+'</p>';
  h+='<div id="plfRow"><button type="button" id="plftog" aria-haspopup="dialog">'+SVG.target+'<span>Add to plan</span></button><button type="button" id="plfMagic"><span class="mgi" aria-hidden="true">✨</span><span>Surprise me</span><i class="mgs" aria-hidden="true"></i></button></div>';
  const foc=P.focus.length?P.focus.map(k=>PRODUCTS[k].n).join(", "):"All products";
  h+='<div class="pp-set'+(S.ppOpen?" on":"")+'"><button type="button" class="pp-h" aria-expanded="'+!!S.ppOpen+'"><span class="pp-t">⚙️ Plan settings</span><span class="pp-s">'+esc(foc)+' · '+(P.lvl?LV[P.lvl]:"Any level")+'</span><i aria-hidden="true">▾</i></button><div class="pp-b">'
  +'<div class="it-bi it-fr"><label for="itFrom">⏱ Start at</label><input type="time" id="itFrom" value="'+P.start+'"></div>'
- +'<div class="chips it-sty"><span>Focus</span>'+PKEYS.map(k=>'<button type="button" class="chip'+(P.focus.includes(k)?" on":"")+'" data-a="foc" data-v="'+k+'">'+PRODUCTS[k].ic+' '+PRODUCTS[k].n+'</button>').join("")+'</div>'
- +'<div class="chips it-sty"><span>Level</span>'+[0,1,2,3].map(l=>'<button type="button" class="chip'+(P.lvl===l?" on":"")+'" data-a="lvl" data-v="'+l+'">'+(l?LV[l]:"Any")+'</button>').join("")+'</div>'
+ +'<div class="chips it-sty wk-circ" style="--n:'+circN(PKEYS.length)+'"><span>Focus</span>'+PKEYS.map(k=>'<button type="button" class="chip'+(P.focus.includes(k)?" on":"")+'" data-a="foc" data-v="'+k+'" aria-label="'+esc(PRODUCTS[k].n)+'">'+circ(PRODUCTS[k].ic,esc(PRODUCTS[k].n))+'</button>').join("")+'</div>'
+ +'<div class="chips it-sty wk-circ" style="--n:4"><span>Level</span>'+[0,1,2,3].map(l=>'<button type="button" class="chip'+(P.lvl===l?" on":"")+'" data-a="lvl" data-v="'+l+'" aria-label="'+(l?LV[l]:"Any level")+'">'+circ(LV_IC[l],l?LV[l]:"Any")+'</button>').join("")+'</div>'
  +'<p class="it-ss">Focus and level shape Surprise me and the suggested plans.</p></div></div>';
  h+='<div class="pnt-top"'+(P.items.length?"":" hidden")+'><button type="button" class="btn alt it-clr" data-a="clear">🗑 Clear this session</button></div>';
  h+='<div class="it-tl">';
@@ -3518,7 +3535,7 @@ function refreshPick(first){
  const row=x=>{const on=S.plan.items.some(i=>i.r===x.r);return '<div class="it-row"><div class="it-b"><b>'+x.ic+' '+esc(x.t)+'</b><small>'+esc(x.meta)+' · '+fmtM(x.m)+'</small></div><button type="button" class="it-add'+(on?" on":"")+'" data-pka="'+x.r+'">'+(on?"✓ Added":"＋ Add")+'</button></div>'};
  const body='<div class="it-list">'+(arts.length?arts.map(row).join(""):'<p class="it-empty">No articles match.</p>')+'</div>'+(ls.length?'<h3>Courses and certifications</h3><div class="it-list">'+ls.map(row).join("")+'</div>':"");
  if(first){
-  sh.querySelector(".sv-card").innerHTML='<div class="sv-h"><h2>Add to session</h2><button type="button" class="sv-x" data-x="1" aria-label="Close">✕</button></div><div class="it-pick"><input class="it-q" id="pkQ" type="search" placeholder="Search articles and courses" value="'+esc(S.pick.q)+'" aria-label="Search articles and courses"><div class="chips" id="pkP">'+[["all","All"]].concat(PKEYS.map(k=>[k,PRODUCTS[k].ic+" "+PRODUCTS[k].n])).map(([v,n])=>'<button type="button" class="chip'+(pf===v?" on":"")+'" data-pp="'+v+'">'+n+'</button>').join("")+'</div></div><p class="it-dl" id="pkTot"></p><div id="pkBody"></div>';
+  sh.querySelector(".sv-card").innerHTML='<div class="sv-h"><h2>Add to session</h2><button type="button" class="sv-x" data-x="1" aria-label="Close">✕</button></div><div class="it-pick"><input class="it-q" id="pkQ" type="search" placeholder="Search articles and courses" value="'+esc(S.pick.q)+'" aria-label="Search articles and courses"><div class="chips wk-circ" id="pkP" style="--n:'+circN(PKEYS.length+1)+'">'+[["all","📚","All"]].concat(PKEYS.map(k=>[k,PRODUCTS[k].ic,PRODUCTS[k].n])).map(([v,ic,n])=>'<button type="button" class="chip'+(pf===v?" on":"")+'" data-pp="'+v+'" aria-label="'+esc(n)+'">'+circ(ic,esc(n))+'</button>').join("")+'</div></div><p class="it-dl" id="pkTot"></p><div id="pkBody"></div>';
   $("pkQ").addEventListener("input",e=>{S.pick.q=e.target.value;refreshPick()});
   $("pkP").addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;S.pick.p=b.dataset.pp;$("pkP").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));refreshPick()});
  }
