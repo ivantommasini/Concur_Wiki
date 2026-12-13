@@ -1792,7 +1792,7 @@ html.v3.v3 #goSort .cl-row.wk-topics>button>span{white-space:normal!important;li
 html.v3.v3 #itBox .it-tl{display:flex!important;flex-direction:column!important;gap:10px!important}
 html.v3.v3 #itBox .it-sugs .it-sty.it-time{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-items:center!important;align-items:start!important;gap:10px!important}
 html.v3.v3 #itBox .it-sugs .it-sty.it-time>span{grid-column:1/-1!important;justify-self:stretch!important}
-html.v3.v3 #itBox .it-mood .pp-mnav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-items:center!important}
+html.v3.v3 #itBox .it-mood .pp-mnav{display:grid!important;grid-template-columns:repeat(var(--mn,3),minmax(0,1fr))!important;justify-items:center!important}
 html.v3.v3 #itBox .it-mood .it-grp .chips{justify-content:center!important}
 .wk-gl,.wk-news{padding:14px 16px}
 #s-news .wk-grp,#s-ta .wk-grp{margin-top:26px!important}
@@ -1898,6 +1898,8 @@ html.v3 #itBox button.wk-gsw:focus-visible{outline:2px solid #19b3a8;outline-off
 #itBox .it-mood.wk-goff{padding-bottom:4px}
 html.v3.v3 #itBox .it-act{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 html.v3.v3 #itBox .it-act>.btn{width:100%!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;font-size:12.5px!important;white-space:nowrap;justify-content:center}
+#itBox .wk-gsrc{flex:none;font:800 10px/1 var(--f-mono,inherit);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;color:var(--muted);background:var(--surface-2,color-mix(in srgb,var(--text) 8%,transparent));max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#itBox .wk-gsrc.on{color:#19b3a8;background:color-mix(in srgb,#0b7a74 20%,transparent)}
 @media print{.wk-sl-tabs,.wk-sl-nav{display:none!important}.wk-sl-track{display:block!important;overflow:visible!important}.wk-slide{min-height:0}}
 @media print{#v3-top,#v3-nav,#plfRow,.pp-set,.it-bar,.it-sugs,.it-act,.pnt-top,.it-dock,.it-dr button,.it-x,.it-go{display:none!important}html,body{background:#fff!important;color:#000!important}}
 </style>
@@ -3582,12 +3584,12 @@ function renderPlan(){
  h+='<div class="it-top"><div class="chips wk-circ" style="--n:3">'+Object.entries(MODES).map(([k,m])=>'<button type="button" class="chip'+(P.mode===k?" on":"")+'" data-a="mode" data-v="'+k+'" aria-label="'+m.n+'">'+circ(MODE_IC[k],m.n)+'</button>').join("")+'</div><label class="it-date"><span>Day</span><input type="date" id="itDate" value="'+P.date+'" min="'+today()+'"></label></div>';
  h+='<p class="it-dl">'+esc(niceDate(P.date))+' · '+MODES[P.mode].n+', up to '+fmtM(max)+'</p>';
  h+='<div id="plfRow"><button type="button" id="plftog" aria-haspopup="dialog">'+SVG.target+'<span>Add to plan</span></button><button type="button" id="plfMagic"><span class="mgi" aria-hidden="true">✨</span><span>Surprise me</span><i class="mgs" aria-hidden="true"></i></button></div>';
- const foc=P.focus.length?P.focus.map(k=>PRODUCTS[k].n).join(", "):"All products";
+ const foc=P.focus.length?P.focus.map(k=>PRODUCTS[k].n).join(", "):"All products (default)";
  h+='<div class="pp-set'+(S.ppOpen?" on":"")+'"><button type="button" class="pp-h" aria-expanded="'+!!S.ppOpen+'"><span class="pp-t">⚙️ Plan settings</span><span class="pp-s">'+esc(foc)+' · '+(P.lvl?LV[P.lvl]:"Any level")+'</span><i aria-hidden="true">▾</i></button><div class="pp-b">'
  +'<div class="it-bi it-fr"><label for="itFrom">⏱ Start at</label><input type="time" id="itFrom" value="'+P.start+'"></div>'
  +'<div class="chips it-sty wk-circ" style="--n:'+circN(PKEYS.length)+'"><span>Focus</span>'+PKEYS.map(k=>'<button type="button" class="chip'+(P.focus.includes(k)?" on":"")+'" data-a="foc" data-v="'+k+'" aria-label="'+esc(PRODUCTS[k].n)+'">'+circ(PRODUCTS[k].ic,esc(PRODUCTS[k].n))+'</button>').join("")+'</div>'
  +'<div class="chips it-sty wk-circ" style="--n:4"><span>Level</span>'+[0,1,2,3].map(l=>'<button type="button" class="chip'+(P.lvl===l?" on":"")+'" data-a="lvl" data-v="'+l+'" aria-label="'+(l?LV[l]:"Any level")+'">'+circ(LV_IC[l],l?LV[l]:"Any")+'</button>').join("")+'</div>'
- +'<p class="it-ss">Focus and level shape Surprise me and the suggested plans.</p></div></div>';
+ +'<p class="it-ss">Focus and level shape Surprise me and the By goal plans. Pick no product to keep the default goals.</p></div></div>';
  const done=P.items.filter(x=>x.done).length,left=P.items.filter(x=>!x.done).reduce((t,x)=>t+x.m,0),fit=Math.min(100,Math.round(tot/max*100)),pct=P.items.length?Math.round(done/P.items.length*100):0;
  if(P.items.length)h+='<div class="wk-prog"><div class="wk-pr"><b>'+done+'<small>/'+P.items.length+'</small></b><span>steps done</span></div><div class="wk-pr"><b>'+fmtM(left)+'</b><span>left · ends '+addMin(P.start,tot)+'</span></div><div class="wk-pr'+(tot>max?' over':'')+'"><b>'+(tot>max?'+'+fmtM(tot-max):fmtM(max-tot))+'</b><span>'+(tot>max?'over '+MODES[P.mode].n.toLowerCase():'free in '+MODES[P.mode].n.toLowerCase())+'</span></div><div class="wk-bars"><div class="wk-bar" title="Progress"><i style="width:'+pct+'%"></i></div><div class="wk-bar fit'+(tot>max?' over':'')+'" title="Time used"><i style="width:'+fit+'%"></i></div></div></div>';
  if(!P.items.length)h+=SUGS();
@@ -3607,13 +3609,36 @@ function renderPlan(){
  if(P.items.length)h+='<div class="it-dock" id="itDock"><div class="dk-a"><span>'+MODES[P.mode].n+'</span><b>'+(tot?fmtM(tot):"0 min")+'</b><small>'+done+'/'+P.items.length+' done'+(tot?" · ends "+addMin(P.start,tot):"")+(tot>max?' · <span class="dk-sv" style="color:var(--bad)">over by '+fmtM(tot-max)+'</span>':tot?' · <span class="dk-sv">'+fmtM(max-tot)+' free</span>':"")+'</small></div></div>';
  $("itBox").innerHTML=h;
 }
+const DYNG={};
+const TP_GOAL_IC={"Tax & VAT":"🏛️","Travel allowance":"🍽️","Company cards":"💳","Audit rules & compliance":"🚩","Workflows & approvals":"✅","Receipts":"🧾","Mileage":"🚗","Payments & extract":"🏦","Exchange rates":"💱","Budget":"📊"};
+function prodGoals(focus){
+ const ps=focus.length?focus:[];if(!ps.length)return null;
+ const A=ARTICLES.filter(a=>ps.includes(a.p)),nm=ps.map(k=>PRODUCTS[k].n).join(" + ");
+ const mk=(v,ic,n,ids)=>{if(!ids.length)return null;DYNG[v]={v,ic,n,ids};return v};
+ const key=ps.join("-");
+ // Troubleshoot: top 10 first, then fix sets per topic
+ const fixes=A.filter(a=>a.k==="fix");
+ const fix=[mk("d-top-"+key,"⭐","Top 10 fixes",A.filter(a=>a.top).sort((x,y)=>x.top-y.top).map(a=>a.id))];
+ const ft={};fixes.forEach(a=>{(ft[a.tp]=ft[a.tp]||[]).push(a.id)});
+ Object.entries(ft).sort((x,y)=>y[1].length-x[1].length).slice(0,5).forEach(([tp,ids])=>fix.push(mk("d-fx-"+key+"-"+tp,TOPIC_IC[tp]||"🛠️",tp+" fixes",ids)));
+ // Projects: setup sessions per topic (how-tos and concepts)
+ const st={};A.filter(a=>a.k!=="fix").forEach(a=>{(st[a.tp]=st[a.tp]||[]).push(a)});
+ const proj=Object.entries(st).filter(([,l])=>l.length>=2).sort((x,y)=>y[1].length-x[1].length).slice(0,6).map(([tp,l])=>mk("d-pr-"+key+"-"+tp,TOPIC_IC[tp]||"📂","Set up "+tp,l.sort((x,y)=>(x.k==="concept"?0:1)-(y.k==="concept"?0:1)||x.lv-y.lv).map(a=>a.id)));
+ // Learn: courses, config guides, certification for these products
+ const L=LEARN.map((l,i)=>Object.assign({r:"L"+i},l)).filter(l=>ps.includes(l.p));
+ const learn=[mk("d-gd-"+key,"🛠️","Config guides",L.filter(l=>l.kind==="guide").map(l=>l.r)),mk("d-co-"+key,"📘","Courses",L.filter(l=>l.kind==="course"||l.kind==="journey").map(l=>l.r)),mk("d-ce-"+key,"🏅","Certification prep",L.filter(l=>l.kind==="cert").map(l=>l.r))];
+ return{name:nm,G:{proj:["🚀","Projects",proj.filter(Boolean)],fix:["🛠️","Troubleshoot",fix.filter(Boolean)],learn:["🎓","Learn",learn.filter(Boolean)]}};
+}
+const goalOf=v=>GOALS.find(x=>x.v===v)||DYNG[v];
 function SUGS(){const P=S.plan;let h='';
   h+='<div class="it-sugs big"><span class="it-sh">✨ Suggest a plan</span><p class="it-ss">Not sure where to start? Pick how long you have, or a goal, and the planner fills the session.</p>';
   h+='<div class="chips it-sty it-time"><span>By time</span>'+TIMES.map(x=>'<button type="button" class="chip" data-a="sugt" data-v="'+x.v+'" aria-label="'+x.n+'"><span class="ic">'+x.ic+'</span><span class="lb">'+x.n+'</span></button>').join("")+'</div>';
- const G={proj:["🚀","Projects",["golive","close","ics","travel","request","invoice"]],fix:["🛠️","Troubleshoot",["card","approve","vat","users"]],learn:["🎓","Learn",["admin","cert"]]};
- const mg=S.mg||"proj",goff=!!P.goalsOff,mgOff=!!S.mgOff;
-  h+='<div class="it-mood it-vb it-cards'+(goff?' wk-goff':'')+'"><div class="wk-gh"><span class="it-mh">By goal</span><button type="button" class="hh-sw wk-gsw" data-a="gtog" role="switch" aria-checked="'+!goff+'" aria-label="Show goal icons"><i></i></button></div>'+(goff?'':'<div class="pp-mnav" role="group">'+Object.entries(G).map(([k,[ic,n]])=>'<button type="button" data-mg="'+k+'" aria-current="'+(k===mg&&!mgOff)+'"><span class="ic">'+ic+'</span><span class="lb">'+n+'</span></button>').join("")+'</div>');
- Object.entries(G).forEach(([k,[ic,n,vs]],gi)=>{if(goff)return;h+='<div class="it-grp'+(k===mg&&!mgOff?" act pp-open":"")+'" data-mg="'+k+'" role="group" aria-label="'+n+'" style="--pp-x:'+(16.67+gi*33.33)+'%"><small><i>'+ic+'</i> '+n+'</small><div class="chips" style="--gc:'+(vs.length<=4?vs.length:vs.length%3===0?3:4)+'">'+vs.map(v=>{const g=GOALS.find(x=>x.v===v);return '<button type="button" class="chip" data-a="sugg" data-v="'+v+'" aria-label="'+esc(g.n)+'"><span class="ic">'+g.ic+'</span><span class="lb">'+esc(g.n)+'</span></button>'}).join("")+'</div></div>'});
+ const PG=prodGoals(P.focus);let G={proj:["🚀","Projects",["golive","close","ics","travel","request","invoice"]],fix:["🛠️","Troubleshoot",["card","approve","vat","users"]],learn:["🎓","Learn",["admin","cert"]]};
+ if(PG){G=PG.G;Object.keys(G).forEach(k=>{if(!G[k][2].length)delete G[k]})}
+ const gsrc=PG?PG.name:"Default";const GK=Object.keys(G),gn=GK.length;let mg2=G[S.mg||"proj"]?(S.mg||"proj"):GK[0];
+ const goff=false,mgOff=!!S.mgOff,mg=mg2;
+  h+='<div class="it-mood it-vb it-cards'+(goff?' wk-goff':'')+'"><div class="wk-gh"><span class="it-mh">By goal</span><span class="wk-gsrc'+(PG?' on':'')+'">'+esc(gsrc)+'</span></div>'+(goff?'':'<div class="pp-mnav" role="group" style="--mn:'+gn+'">'+Object.entries(G).map(([k,[ic,n]])=>'<button type="button" data-mg="'+k+'" aria-current="'+(k===mg&&!mgOff)+'"><span class="ic">'+ic+'</span><span class="lb">'+n+'</span></button>').join("")+'</div>');
+ Object.entries(G).forEach(([k,[ic,n,vs]],gi)=>{if(goff)return;h+='<div class="it-grp'+(k===mg&&!mgOff?" act pp-open":"")+'" data-mg="'+k+'" role="group" aria-label="'+n+'" style="--pp-x:'+((gi+.5)*100/gn).toFixed(2)+'%"><small><i>'+ic+'</i> '+n+'</small><div class="chips" style="--gc:'+(vs.length<=4?vs.length:vs.length%3===0?3:4)+'">'+vs.map(v=>{const g=goalOf(v);return '<button type="button" class="chip" data-a="sugg" data-v="'+v+'" aria-label="'+esc(g.n)+'"><span class="ic">'+g.ic+'</span><span class="lb">'+esc(g.n)+'</span></button>'}).join("")+'</div></div>'});
   h+='</div></div>';
  return h}
 function suggest(ids,max){
@@ -3628,24 +3653,23 @@ function bindPlan(){
   if(e.target.closest(".pp-h")){S.ppOpen=!S.ppOpen;renderPlan();return}
   if(e.target.closest("#plftog")){openPick();return}
   if(e.target.closest("#plfMagic")){dice();return}
-  const m=e.target.closest(".pp-mnav button");if(m){if(S.mg===m.dataset.mg||(!S.mg&&m.dataset.mg==="proj"))S.mgOff=!S.mgOff;else{S.mg=m.dataset.mg;S.mgOff=false}renderPlan();return}
+  const m=e.target.closest(".pp-mnav button");if(m){if(m.getAttribute("aria-current")==="true"||(S.mgOff&&(S.mg||"proj")===m.dataset.mg))S.mgOff=!S.mgOff;else{S.mg=m.dataset.mg;S.mgOff=false}renderPlan();return}
   const b=e.target.closest("[data-a]");if(!b)return;
   const P=S.plan,a=b.dataset.a,v=b.dataset.v,i=+b.dataset.i;
   if(a==="mode"){P.mode=v}
-  else if(a==="foc"){P.focus=P.focus.includes(v)?P.focus.filter(x=>x!==v):P.focus.concat(v)}
+  else if(a==="foc"){P.focus=P.focus.includes(v)?P.focus.filter(x=>x!==v):P.focus.concat(v);S.mg="proj";S.mgOff=false}
   else if(a==="lvl"){P.lvl=+v}
   else if(a==="dm"){P.items[i].m=Math.max(5,P.items[i].m-5)}
   else if(a==="dp"){P.items[i].m=Math.min(480,P.items[i].m+5)}
   else if(a==="rm"){P.items.splice(i,1)}
   else if(a==="done"){P.items[i].done=!P.items[i].done;if(P.items.length&&P.items.every(x=>x.done))toast("Session complete 🎉")}
-  else if(a==="gtog"){P.goalsOff=!P.goalsOff}
   else if(a==="up"&&i>0){[P.items[i-1],P.items[i]]=[P.items[i],P.items[i-1]]}
   else if(a==="dn"&&i<P.items.length-1){[P.items[i+1],P.items[i]]=[P.items[i],P.items[i+1]]}
   else if(a==="clear"){P.items=[];toast("Session cleared")}
   else if(a==="open"){openPick();return}
   else if(a==="dice"){dice();return}
   else if(a==="sugt"){const max=+v,ids=pool().slice().sort((x,y)=>(x.k==="fix"?0:1)-(y.k==="fix"?0:1)||x.lv-y.lv||x.m-y.m).map(x=>x.id);P.items=suggest(ids,max);P.mode=max<=60?"quick":max<=240?"workshop":"study";toast("Planned "+fmtM(planTotal())+" · "+P.items.length+" steps")}
-  else if(a==="sugg"){const g=GOALS.find(x=>x.v===v);P.items=suggest(g.ids,Math.max(MODES[P.mode].max,240));if(planTotal()>MODES.quick.max&&P.mode==="quick")P.mode="workshop";if(planTotal()>MODES.workshop.max)P.mode="study";toast(g.n+": "+P.items.length+" steps, "+fmtM(planTotal()))}
+  else if(a==="sugg"){const g=goalOf(v);P.items=suggest(g.ids,Math.max(MODES[P.mode].max,240));if(planTotal()>MODES.quick.max&&P.mode==="quick")P.mode="workshop";if(planTotal()>MODES.workshop.max)P.mode="study";toast(g.n+": "+P.items.length+" steps, "+fmtM(planTotal()))}
   else if(a==="copy"){copy(planText(),"Plan copied");return}
   else if(a==="ics"){dlICS();return}
   else if(a==="print"){window.print();return}
