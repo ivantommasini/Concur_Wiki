@@ -3030,7 +3030,7 @@ function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+l
 const TM=["exp","trv","inv","req"];
 function renderTm(){
  const n=k=>ARTICLES.filter(a=>a.p===k).length;
- $("v3-tmenu").innerHTML='<div class="v3-dim" data-tmx="1"></div><div class="tm-pane" role="menu" aria-label="Solve by product"><div class="tm-grid">'+TM.map(k=>'<button type="button" role="menuitem" data-tmp="'+k+'"'+(S.tab==="tonight"&&S.sec==="s-go"&&S.f.p===k?' class="on"':"")+'><span class="v3-ic">'+tileIc(k)+'</span><b>'+esc(PRODUCTS[k].n)+'</b><small><em class="tm-n">'+n(k)+' articles</em>'+(ARTICLES.some(a=>a.p===k&&a.top)?'Top 10 solutions':'')+'</small></button>').join("")+'</div></div>';
+ $("v3-tmenu").innerHTML='<div class="v3-dim" data-tmx="1"></div><div class="tm-pane" role="menu" aria-label="Solve by product"><div class="tm-grid">'+TM.map(k=>'<button type="button" role="menuitem" data-tmp="'+k+'"'+(S.tab==="tonight"&&S.sec==="s-go"&&S.f.p===k?' class="on"':"")+'><span class="v3-ic">'+tileIc(k)+'</span><b>'+esc(PRODUCTS[k].n)+'</b><small><em class="tm-n">'+n(k)+' articles</em></small></button>').join("")+'</div></div>';
 }
 function toggleTm(){H.classList.contains("v3-tm")?closeTm():openTm()}
 function openTm(){if(S.tab!=="tonight")go("tonight");renderTm();H.classList.add("v3-tm")}
