@@ -1802,8 +1802,8 @@ html.v3.v3 #itBox .it-mood .it-grp.pp-open .chips{grid-template-columns:repeat(v
 html.v3 #v3-nav .v3-orb{background:#0b7a74!important;color:#ffffff!important;box-shadow:0 12px 26px -8px rgba(11,122,116,.9),0 0 0 5px var(--bg)!important}
 html.v3 #v3-tmenu .tm-n{display:block!important;font-style:normal!important;font-weight:800!important;color:var(--text)!important;margin-bottom:1px}
 /* quick chips as floating circle icons (same look as the Plan circles) */
-html.v3 #goChips{display:grid!important;grid-template-columns:repeat(var(--fcm,5),minmax(0,1fr))!important;justify-items:center;gap:14px 4px!important;overflow:visible!important;flex-wrap:nowrap!important;margin:14px auto 16px!important;padding:4px 0!important;max-width:calc(var(--fcm,5) * 92px)}
-@media(min-width:700px){html.v3 #goChips{grid-template-columns:repeat(var(--fc,5),minmax(0,1fr))!important;max-width:calc(var(--fc,5) * 104px)}}
+html.v3 #goChips{display:grid!important;grid-template-columns:repeat(var(--fc,6),minmax(0,1fr))!important;justify-items:center;gap:4px!important;overflow:visible!important;flex-wrap:nowrap!important;margin:14px auto 16px!important;padding:4px 0!important;max-width:calc(var(--fc,6) * 104px)}
+@media(max-width:480px){html.v3 #goChips>button.chip .ic{width:min(46px,13vw)!important;height:min(46px,13vw)!important;font-size:20px!important}html.v3 #goChips>button.chip{font-size:9.5px!important}}
 html.v3 #goChips>button.chip{all:unset;box-sizing:border-box;display:grid!important;justify-items:center;align-content:start;gap:8px;padding:0!important;min-width:0;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;font:600 10.5px/1.15 var(--f-body,inherit)!important;text-align:center;cursor:pointer;animation:ppFl 6s ease-in-out infinite;will-change:transform}
 html.v3 #goChips>button.chip:nth-child(2n){animation-duration:7.2s;animation-delay:-1.6s}
 html.v3 #goChips>button.chip:nth-child(3n){animation-duration:6.6s;animation-delay:-3.1s}
