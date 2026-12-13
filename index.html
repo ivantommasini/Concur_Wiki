@@ -1748,6 +1748,16 @@ html.sv-pv-open{overflow:hidden}
 @keyframes wkTap{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-4px)}}
 .sc-tag{position:absolute;top:30px;right:8px;padding:2px 7px;border-radius:99px;background:#1f3b5614;color:#5a6876;font:600 10.5px var(--f-mono);letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.sc-hi::after,#artSheet .sv-card{animation:none}}
+html.v3.v3 #goSort .cl-row.wk-topics{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+html.v3.v3 #goSort .cl-row.wk-topics>button{flex:0 0 auto!important;width:auto!important;min-width:92px!important;max-width:132px!important;scroll-snap-align:start}
+html.v3.v3 #goSort .cl-row.wk-topics>button>span{white-space:normal!important;line-height:1.15!important;text-align:center}
+.wk-grp{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font:800 18px var(--f-display);letter-spacing:-.01em}
+.wk-grp span{font-size:20px}
+.wk-grp em{font:600 12px var(--f-mono);font-style:normal;padding:2px 8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.golist>.wk-grp:first-child{margin-top:0}
+.wk-gl-list{display:grid;gap:8px}
+.wk-news small{color:var(--muted);font:600 12px var(--f-mono)}
+#taSup{flex-wrap:wrap;gap:8px}
 .wk-sl{margin:14px 0 6px;border:1px solid var(--line-strong);border-radius:22px;background:var(--surface);overflow:hidden}
 .wk-sl-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;background:var(--surface-2);border-bottom:1px solid var(--line)}
 .wk-sl-tabs button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 8px;border-radius:14px;font:700 12.5px var(--f-body);color:var(--muted);cursor:pointer;text-align:center}
@@ -1808,6 +1818,23 @@ html.sv-pv-open{overflow:hidden}
 <section class="sec" id="s-gloss">
 <header class="sec-head"><h2>Glossary</h2><p>The terms that come up in every Concur project, in one line each.</p></header>
 <div id="glList"></div>
+</section>
+
+<section class="sec" id="s-news">
+<header class="sec-head"><h2>What's new and release notes</h2><p>The latest SAP Concur announcements, newest first, each linked to its official post. Check the monthly release notes for full detail.</p></header>
+<div id="nwList" class="wk-gl-list"></div>
+<h3 class="wk-grp"><span>📰</span>Where the release notes live</h3>
+<ol class="src wk-src" id="nwSrc"></ol>
+</section>
+
+<section class="sec" id="s-ta">
+<header class="sec-head"><h2>Travel allowance countries</h2><p>Which countries SAP Concur maintains statutory travel allowance (per diem) rates for in the Travel Allowance Service, and what applies everywhere else.</p></header>
+<h3 class="wk-grp"><span>✅</span>Supported: SAP Concur-managed statutory rates</h3>
+<div class="chips" id="taSup"></div>
+<h3 class="wk-grp"><span>📌</span>Not supported and other rules</h3>
+<div id="taNotes" class="wk-gl-list"></div>
+<h3 class="wk-grp"><span>🔗</span>Sources</h3>
+<ol class="src wk-src" id="taSrc"></ol>
 </section>
 
 <footer class="pnt-cr"><small>© 2026 Concur Wiki by Ivan Tommasini · Independent, not affiliated with SAP SE. SAP and SAP Concur are trademarks of SAP SE.</small></footer>
@@ -2589,6 +2616,206 @@ tags:["budget","pending spend"]}
 ];
 TOP.forEach(a=>{a.steps=a.st.map(x=>x[0]);a.scr=a.st.map(x=>x[1]);delete a.st;ARTICLES.push(a)});
 
+/* Expense: top 10 solutions with a screen per step (added to existing articles) */
+const EXP_TOP={
+"exp-card-missing":[1,[
+X("Expense","Available Expenses","Transaction date","field",["Card","Amount"]),
+X("Administration › Expense › Company Card Administration","Unassigned cards","Assign","btn",["Card number","Employee ID in feed"]),
+X("Company Card Administration","Card program settings","Load transactions back to","field",["Hidden transactions"]),
+X("User Administration","User","Employee ID","field",["Login ID","Name"]),
+X("Help","Contact support","Card program and date","field",["Feed file","Bank"])]],
+"exp-approver-missing":[2,[
+X("Expense › Report","Report details","Approval flow","menu",["Report header","Totals","Audit trail"]),
+X("Administration › User Administration","User","Expense approver","field",["Manager","Roles: Expense Approver"]),
+X("Administration › Expense › Workflows","Authorized Approvers","Authorized Approvers","tab",["Workflows","Step rules"]),
+X("Administration › Expense › Feature Hierarchies","Expense Authorized Approver","Level: Report","field",["Source list","Employee"]),
+X("Expense › Workflows","Step rules","Skip if Limit Approved","row",["Condition","Action: Skip step"]),
+X("Expense › Processor","Report","Reassign","btn",["Approver","Comment"])]],
+"exp-delegate":[3,[
+X("Administration › User Administration","User","Expense Approver","check",["Expense User","Expense Processor"]),
+X("Administration › User Administration","Delegate's user","Expense Approver","check",["Expense User"]),
+X("Profile › Profile Settings › Expense Delegates","Delegate","Can Approve","check",["Can Prepare","Can Submit","Can Approve Temporary","Can Preview for Approver"]),
+X("Administration › Expense › Delegate Configurations","Delegate options","Shared with Request","row",["Can Approve","Can Preview"]),
+X("Profile menu","Acting as other user","Approvals queue","menu",["Reports to approve","Requests to approve"])]],
+"exp-ereceipts":[4,[
+X("Profile › Profile Settings","E-Receipt Activation","Activate","btn",["Status: not active"]),
+X("Expense","Available Expenses","E-receipt icon","row",["Hotel","Car rental","Air"]),
+X("Administration › Expense › Receipt Handling","Receipt Limits","Accept e-receipts as valid receipts","check",["Receipt type"]),
+X("Expense › Report","Receipts","Upload New Receipt","btn",["Email receipts","Available receipts"])]],
+"exp-receipts":[5,[
+X("Administration › Expense › Receipt Handling","Receipt Handling","Receipt Limits","tab",["Payment Hold","Scan Configurations","Receipt Imaging"]),
+X("Receipt Handling › Receipt Limits","Delivered rules","Copy","btn",["Modify","Activate"]),
+X("Receipt Limits › Rule","Condition","Receipt type","field",["Expense type","Amount greater than","Payment type"]),
+X("Receipt Limits › Rule","Options","Accept e-receipts as valid receipts","check",["Image required","Original required"]),
+X("Receipt Limits","Rules","Activate","btn",["Rule name","Status"])]],
+"exp-mileage-missing":[6,[
+X("Administration › User Administration","User","Expense group","field",["Country","Reimbursement currency"]),
+X("Administration › Expense › Car Configuration","Car configurations","Configuration","row",["Group","Country","Currency"]),
+X("Car Configuration","New configuration","Personal Car – Variable Rates","menu",["Personal Car – One Rate","Company Car"]),
+X("Administration › Expense › Policies","Policy › Expense types","Personal Car Mileage","check",["Company Car Mileage"])]],
+"exp-mileage-rate":[7,[
+X("Administration › Expense › Car Configuration","Car configurations","Modify","btn",["Configuration","Rates"]),
+X("Car Configuration › Rates","Rates","New","btn",["Effective date","Rate"]),
+X("Administration › Expense › Settings","Mileage","Country","field",["Personal car rates","Company car rates"]),
+X("Settings › Mileage","Personal car rates","Show historic values","check",["Effective date","Rate"]),
+X("Settings › Mileage","Rates","Custom rates","menu",["Automatic rates (Mileage Service)"])]],
+"exp-audit-notfiring":[8,[
+X("Administration › Expense › Audit Rules","Custom rules","Active","check",["Event: Submit","Event: Save"]),
+X("Administration › User Administration","User","Expense group","field",["Policy","Country"]),
+X("Audit Rules › Rule","Condition","Expense type In list","field",["Expense group","Policy"]),
+X("Audit Rules › Rule","Condition","Field: Entry or Header","field",["Field","Operator","Value"]),
+X("Expense › Report","New report","Submit Report","btn",["Test entry"])]],
+"exp-vat-newtype":[9,[
+X("Administration › Expense › Tax Administration","Tax Administration","Tax & Reclaim Groups","tab",["Tax Authorities","Export"]),
+X("Tax & Reclaim Groups","Tax authority","Group","row",["Germany","Rate","Reclaim"]),
+X("Tax & Reclaim Groups › Group","Expense types","New expense type","check",["Tax rate","Reclaim rates"]),
+X("Tax Administration","Tax & Reclaim Groups","Done","btn",[])]],
+"exp-batch":[10,[
+X("Administration › Expense › Payment Manager","View Batches","Batch","row",["Status","Funding account","Close date"]),
+X("Payment Manager","Funding Accounts","Status: Active","field",["Country","Currency"]),
+X("Payment Manager › View Batches","Batch","Reschedule Batch","link",["Close date","Send date"]),
+X("Payment Manager › Batch","Report","Client Pay","btn",["Remove from batch"]),
+X("Help","Contact support","Batch ID","field",["Funding account"])]]
+};
+Object.entries(EXP_TOP).forEach(([id,[top,scr]])=>{const a=ARTICLES.find(x=>x.id===id);if(a){a.top=top;a.scr=scr}});
+
+/* Batch 3: more solutions, configuration guides, travel allowance countries, what's new, topic grouping */
+PRODUCTS.mob={n:"Mobile app",ic:"📱",g:["#3d4f6b","#1d2738"]};
+PRODUCTS.rep={n:"Reporting",ic:"📈",g:["#40603a","#1e301b"]};
+const F=(id,p,a,k,lv,m,ic,t,s,sym,cause,steps,src,tags,ed)=>({id,p,a,k,lv,m,ic,t,s,sym:sym||undefined,cause:cause||undefined,steps,src,tags,ed:ed||"Both"});
+const KB=n=>["SAP KBA "+n,"https://userapps.support.sap.com/sap/support/knowledge/en/"+n];
+[
+/* ---------- Expense ---------- */
+F("exp-fx","exp","Exchange rates","fix",1,10,"💱","Exchange rate on an entry looks wrong","Foreign currency entries show a rate the user does not expect.",["Converted amount differs from the bank statement","Rate equals the day before when rates come from Oanda"],["Card charges are converted by the card on the charge date","The site takes rates from an external source such as Oanda, which can lag a day (KBA 3812949)","The user overrode the rate by hand"],["For card charges, compare with the posting date on the statement, not the purchase date.","If a user changed the rate, ask for a comment explaining why; approvers cannot easily see the change otherwise.","If rates always match the previous day, read KBA 3812949 on how the external rate is picked."],[["SAP Concur Community: card converts on charge date","https://community.concur.com/t5/Concur-Expense-Forum/Euro-exchange/m-p/43130"],KB(3812949),["SAP Concur Community: spotting a changed rate","https://community.concur.com:443/t5/Concur-Expense/Showing-original-exchange-rate-for-audit-purpose/m-p/71005"]],["exchange rate","currency","Oanda"]),
+F("exp-hotel-itemize","exp","Attendees & itemization","fix",1,10,"🛏️","Hotel itemization totals do not match","Nightly itemization splits a charge across nights or leaves a small remainder.",["The sum of itemizations does not match the expense total","A charge that applied to one night is spread over all nights"],["The hotel wizard repeats amounts for every night","Rounding or exchange rate leaves a few cents"],["Expand the hotel entry and edit the single itemized line, not the top line.","If the wizard misbehaves, use Single Itemization and add each night separately.","Put any rounding remainder on one line and explain it in the comment."],[["SAP Concur Community: itemizations do not match total","https://community.concur.com/t5/Concur-Expense/The-sum-of-itemizations-do-not-match-the-expense-total/td-p/22726"],["SAP Concur Community: single itemization workaround","https://community.concur.com/t5/Concur-Expense/Hotel-Itemization-Still-Not-resolved/m-p/40954"]],["itemization","hotel"]),
+F("exp-attendees","exp","Attendees & itemization","fix",2,15,"🍽️","Attendee exceptions and attendees entered twice","Itemized meals ask for attendees again, or flag a missing attendee on a solo breakfast.",["Breakfast itemization says another attendee is required","Users must add the same attendees on the entry and on each itemization","Meal over limit although attendees are listed"],["An attendee rule applies to the expense type used inside the itemization","The same expense type is chosen on the parent and the itemization","Attendee amounts were not split"],["Check which expense types the attendee rule or audit rule covers.","Use a different itemization expense type where attendees should not be required.","Check the amount per attendee on the attendee list so the employee's share is not the whole bill."],[["SAP Concur Community: attendees twice","https://community.concur.com/t5/Concur-Expense/Attendee-Input-process-duplication/td-p/88513"],["SAP Concur Community: breakfast attendee exception","https://community.concur.com/t5/Concur-Expense-Forum/Itemization-Hotel-sub-entries-error/m-p/41198"],["SAP Concur Community: amounts not split","https://community.concur.com/t5/Concur-Expense-Forum/Attendees-not-assigned-proportion-of-expense/td-p/42669"]],["attendees","itemization","audit rule"]),
+F("exp-hotel-alloc","exp","Allocations","fix",2,10,"📐","“Hotel expense type cannot be allocated”","Users cannot split a hotel between cost centers.",["Hotel shows no allocation option","Error on save when allocating"],["The configuration lets only processors allocate this expense type"],["Confirm with the client that only processors should allocate hotels.","Ask the user to add a comment with the split; the processor allocates it.","If users should allocate, change the allocation setting for that expense type or policy."],[["SAP Concur Community: hotel allocation blocked","https://community.concur.com/t5/Concur-Expense/Hotel-allocation/m-p/76872"]],["allocation","hotel","processor"]),
+F("exp-type-missing","exp","Expense types & policies","fix",1,10,"🗃️","User cannot see an expense type","An expense type exists but does not show in the user's list.",["Expense type missing in the drop-down","An alert tells the user to use an expense type they cannot find"],["Expense types are activated per policy; it is not active in the policy on the report","The report header uses another policy (for example a procurement policy)","The expense type has no account code"],["Open Report Details › Report Header and check which policy the report uses.","In Policies, activate the expense type for that policy.","Check the expense type has an account code for the user's ledger.","Expense types cannot be deleted, only made inactive."],[["SAP Concur Community: activated by policy","https://community.concur.com/t5/Concur-Expense-Forum/Activating-Expense-Type/m-p/39929"],["SAP Concur Community: wrong policy on report","https://community.concur.com/t5/Concur-Expense-Forum/Expense-Type-not-available-Late-payment-charges/m-p/71203"],KB(3813404)],["expense type","policy","account code"]),
+F("exp-type-desc","exp","Expense types & policies","concept",1,5,"💬","Can expense types show a description?","Users ask for hover help on expense types.",null,null,["It is not possible today to add descriptions to expense types in Available Expenses (KBA 3813610).","Clients can raise an improvement request on the Customer Influence site.","Meanwhile, use clear names and company notes, or a short guide for users."],[KB(3813610)],["expense type","description"]),
+F("exp-ta-countries","exp","Travel allowance","concept",1,10,"🌍","Which countries have SAP Concur-managed travel allowance rates?","Statutory rate bundles exist for 14 countries; everything else uses your own rates.",null,null,["Supported statutory bundles: Austria, Czech Republic, Denmark, Finland, Germany, Italy, Norway, Poland, Portugal, Russia, Slovakia, Spain, Sweden and the United States.","Other countries (India, for example) have no SAP Concur-managed bundle; you maintain rates in a client rate bundle.","You can combine a statutory bundle with a client bundle to override specific rates.","Open Explore › Travel allowance countries for the full list and notes."],[["SAP Learning: Travel Allowance Service, supported countries","https://learning.sap.com/courses/getting-started-with-concur-expense-professional-edition-for-administrators/introducing-travel-allowance-service_f26c1adc-cb72-40a4-a48b-95f915386a41"],["SAP Concur Community: Travel Allowance upgrade","https://community.concur.com/t5/What-s-New-in-Product/Travel-Allowance-Upgrade-for-Concur-Expense/ba-p/78326"]],["per diem","TAS","countries","statutory"]),
+F("exp-ta-legacy","exp","Travel allowance","howto",2,30,"⏳","Move legacy travel allowance before 15 April 2027","Legacy travel allowance retires on 15 April 2027; all configurations must move to TAS.",null,null,["List every legacy travel allowance configuration on the site.","For each country, choose self-service upgrade with the toolkit or an assisted upgrade by support case (one assisted upgrade per client at a time).","Countries without a statutory bundle need a custom upgrade with a client rate bundle.","Test in Preview Mode or a sandbox, then switch users over.","After the date, sites not upgraded manage rates manually with no SAP Concur help."],[["SAP Concur Community: Travel Allowance upgrade","https://community.concur.com/t5/What-s-New-in-Product/Travel-Allowance-Upgrade-for-Concur-Expense/ba-p/78326"],["SAP Concur Community: Q3 2025 statutory rate changes","https://community.concur.com/t5/Exploring-Solutions/Q3-2025-Overview-of-Rates-Changes-for-Statutory-Products/ba-p/105668"],["SAP Learning: Configuring TAS","https://learning.sap.com/courses/working-with-expense-professional-edition-for-administrators-complete-by-sap-concur-and-amex-gbt/introducing-travel-allowance-service_d361481c-cd91-4a1c-96fe-fc49ea89873f"]],["legacy","upgrade","per diem","2027"]),
+F("exp-ta-us","exp","Travel allowance","howto",2,20,"🇺🇸","Keep GSA rates but change first and last day","Override parts of the US statutory bundle without maintaining all rates.",null,null,["Use the US statutory bundle; SAP Concur updates CONUS and OCONUS rates from DTMO.","Create a client rate bundle with only the differences, such as 100% on first and last day or specific locations.","Assign both bundles to the configuration code; the client bundle wins where they differ.","Test with Preview Mode."],[["SAP Concur Community: custom rates with US bundle","https://community.concur.com/t5/Events-Hub/Travel-Allowance-Upgrade-AMA-2025/ec-p/101054"],["SAP Concur Community: first and last day factor","https://community.concur.com/t5/Concur-Expense-Forum/Travel-Allowance-UI-Upgrade/td-p/74630"]],["GSA","per diem","client rate bundle"]),
+/* ---------- Mobile ---------- */
+F("mob-upload","mob","Receipts & ExpenseIt","fix",1,10,"📤","Receipt upload fails in the mobile app","Users see “please try again” or an upload error after taking a photo.",["Error after capturing a receipt","Receipt shows as $0 “Receipt” with no data"],["ExpenseIt processing fails for that receipt"],["Check the app and phone are up to date.","Turn off ExpenseIt: tap your initials › Settings › ExpenseIt toggle off. The photo goes to Available Receipts.","Or create the entry first and take the photo inside it.","If several users are affected, raise a case with phone model and app version."],[["SAP Concur Community: upload error in app","https://community.concur.com/t5/Additional-Products-Forum/Error-message-when-uploading-receipts-on-mobile-app/m-p/102658"],["SAP Concur Community: turn off ExpenseIt","https://community.concur.com/t5/Concur-Expense-Forum/How-get-receipts-into-the-app/m-p/105542"]],["ExpenseIt","receipt","upload"]),
+F("mob-stuck","mob","Receipts & ExpenseIt","fix",1,5,"🌀","ExpenseIt is stuck on a multi-page receipt","One receipt never finishes and blocks every new one.",["Processing for over an hour","New receipts queue behind it"],null,["Reinstalling the app usually does not help.","Raise a support case so the stuck item can be cleared.","Meanwhile, turn off ExpenseIt and attach receipts directly."],[["SAP Concur Community: ExpenseIt stuck","https://community.concur.com/t5/Additional-Products-Forum/SAP-Concur-ExpenseIt-Feature-Stuck-for-multi-page-receipt/m-p/54296"]],["ExpenseIt","stuck"]),
+F("mob-share","mob","Receipts & ExpenseIt","fix",1,5,"📧","Receipt shared from email will not attach","A receipt shared into the app shows in Available Receipts but errors when attached.",["Error on attach","Prompt to sign in although signed in"],null,["Save the email attachment to the phone's files first.","Upload it from inside the app instead of sharing it in.","Or forward the email to the company's receipts address."],[["SAP Concur Community: shared receipts cannot be attached","https://community.concur.com/t5/Concur-Expense-Forum/Receipts-shared-to-SAP-Concur-app-from-email-cannot-be-attached/td-p/104808"]],["share","email","receipt"]),
+F("mob-noexpense","mob","App setup","fix",2,10,"📵","Users cannot create expenses in the app","No camera icon and no option to add expenses.",["Expense creation missing in the mobile app"],["Explained in KBA 3821200 (Manage Mobile Sign-On area)"],["Check the user has Expense access on the web.","Read KBA 3821200 for the mobile setting behind it.","Ask the user to sign out and in again after the change."],[KB(3821200)],["mobile","camera","sign-on"]),
+F("mob-types","mob","App setup","fix",1,5,"🔤","Expense types are blank in the app","After an app update the expense type list is empty.",["Cannot search or pick expense types in the app"],null,["Check the app version and update it.","Enter the expense on the web meanwhile.","If many users see it, raise a case with the app version."],[["SAP Concur Community: blank expense types in app","https://community.concur.com/t5/Concur-Expense-Forum/Apple-app-not-showing-Expense-Types/m-p/108933"]],["app update","expense types"]),
+F("mob-logout","mob","Sign-in","fix",1,5,"🔁","The app keeps signing users out","Users are asked to sign in again, sometimes mid-task.",null,["Shorter session times after a security update"],["Make sure users have the latest app version.","Encourage SSO or saved credentials on the phone.","Report repeated sign-outs mid-task with times and app version."],[["SAP Concur Community: app logging users out","https://community.concur.com/t5/Additional-Products-Forum/Unable-to-take-pictures-of-receipts-App-constantly-logging-me/m-p/91415"]],["sign out","session"]),
+/* ---------- Reporting ---------- */
+F("rep-nodata","rep","Analysis & Intelligence","fix",2,15,"🙈","“No data available” for some employees","Reports work, but certain people's data never shows.",["Report finds an employee by name but not in mass exports","Two admins with the same roles see different data"],["Reporting data access follows hierarchy permissions, not only roles","The user opened Intelligence as BI Manager, which only shows people they manage"],["Compare both users' reporting hierarchy access, not just their roles.","Check whether the user has a Cognos role (Consumer or Business Author) or only BI Manager.","Grant the right reporting access, then rerun."],[["SAP Concur Community: no data in Analysis","https://community.concur.com/t5/Concur-Expense-Forum/Can-t-see-all-results-in-Analysis/m-p/78361"],["SAP Concur Community: BI Manager versus Cognos role","https://community.concur.com/t5/Concur-Invoice-Forum/No-Data-When-Coworker-Opens-Report/m-p/21587"],["SAP Concur Community: hierarchy access","https://community.concur.com/t5/Concur-Expense-Forum/Expense-Entry-Analysis-Details-grouped-by-Expense-Type/m-p/119462"]],["Cognos","Intelligence","permissions"]),
+F("rep-folders","rep","Analysis & Intelligence","howto",1,5,"📁","Where to save custom reports","Keep your own reports safe from accidental edits.",null,null,["Save reports you build in My Folders.","Use Public Folders only for reports others should run, and agree who may edit them.","Note which tool you used (Query Studio or Report Studio) when asking for help."],[["SAP Concur Community: save in My Folders","https://community.concur.com/t5/Concur-Expense-Forum/Intelligence-Unable-to-access-Concur-Data-Warehouse/m-p/8771"]],["Cognos","folders"]),
+/* ---------- Users & access ---------- */
+F("usr-signin","usr","Sign-in & SSO","fix",1,10,"🔑","A user cannot sign in","The most common reasons a user cannot get in.",["Invalid username or password","Confirmation link no longer works","No Forgot Password link"],["The profile does not exist yet; only the company's admin creates it","The account confirmation link expired after 24 hours","The company uses SSO, so passwords are not used"],["Check the user exists in User Administration.","Resend the welcome email if the link expired.","With SSO, send the user to the company portal and check the IdP account."],[["SAP Concur Community: why can't I sign in","https://community.concur.com/t5/Support-and-FAQs/Why-Can-t-I-Sign-In-to-the-SAP-Concur-Tool/ba-p/18936"]],["login","password","2FA"]),
+F("usr-sso-id","usr","Sign-in & SSO","fix",2,15,"🪪","SSO fails for some users only","Most users sign in through SSO; a few get an error.",["Error after a successful IdP sign-in","Problems right after an acquisition or email change"],["The value the IdP sends (for example UPN or email) does not match the Concur Login ID"],["Compare the IdP value sent in the SAML assertion with the user's Concur Login ID; they must match.","Fix the mismatch on either side.","Ask the user to close the browser or clear cache and retry.","If it persists, raise a case with the login ID, a screenshot and the correlation ID."],[["SAP Concur Community: UPN must match","https://community.concur.com/t5/Concur-Expense-Forum/Error-with-Single-sign-on/td-p/59509"],KB(3815218)],["SSO","UPN","login ID"]),
+F("usr-sso-sp","usr","Sign-in & SSO","fix",2,10,"🚪","SSO works from the portal, not from the Concur sign-in page","IdP-initiated sign-in works; SP-initiated fails.",null,["Service-provider-initiated SSO is not set up for that identity provider"],["Test from the company portal and from the Concur sign-in page to confirm.","Check the identity provider metadata and settings in Manage Single Sign-On.","A message saying the account is locked may come from the IdP, not Concur; check there too."],[["Guide: Concur login troubleshooting (third-party)","https://book.st-hakky.com/en/business/concur-login-troubleshooting-sso-lock-errors"],["SAP Learning: configuring the SSO service","https://learning.sap.com/courses/setting-up-self-activated-single-sign-on-for-sap-concur/configuring-the-sso-service"]],["SSO","SP-initiated","IdP"]),
+/* ---------- Integration (ICS error codes) ---------- */
+...[
+["int-ki222","KI222: cost center does not exist","Cash advance or report fails on a cost center that exists.","Cost center format, for example missing leading zeros",3534532,"cost center","KI222"],
+["int-ki235","KI235: account requires a cost object","G/L account needs a CO assignment that the posting does not carry.","Cost object not mapped, or clearing account set up as cost-relevant",3382311,"KI235","cost object"],
+["int-ki100","KI100: cost object belongs to another company code","Internal order or other object is in a different company code.","Report company code and the order's company code differ",3474719,"KI100","company code"],
+["int-ki260","KI260: cost center blocked against direct postings","The cost center is locked for actual primary costs.","Cost center lock indicator in SAP",3450132,"KI260","blocked"],
+["int-f5113","F5113: account determination not defined","Missing account determination for the transaction in the chart of accounts.","Account determination missing in SAP",3578165,"F5113","account determination"],
+["int-ff769","FF769: system error in tax routine","Tax data in the report is incomplete for SAP.","Tax bypass mandatory or reclaim data missing",3622216,"FF769","tax"],
+["int-f5704","F5704: inconsistent amounts","Amounts in the posting do not balance.","Rounding or allocation differences",3643037,"F5704","amounts"],
+["int-glt2","GLT2002: item category is missing","Document splitting needs an item category for the document type.","Document splitting setup for the Concur document type",3422102,"GLT2002","document splitting"],
+["int-fnd069","CTE_FND069: posting fails with a timeout","Posting delayed or failed with a 504 timeout.","Communication timeout between SAP and Concur",3575782,"CTE_FND069","timeout"],
+["int-fnd000","CTE_FND000 / FND075: document not in a known state","Posting confirmation to Concur fails.","Confirmation status mismatch; check the HTTP log and correlation ID",3445431,"CTE_FND000","confirmation"],
+["int-post025","CTE_FND_POSTING025: no posting documents found","SAP cannot find the FI document for the report.","Custom modifications to AWTYP/AWKEY in BKPF",3450749,"CTE_FND_POSTING025","BKPF"],
+["int-ppaid","Confirmation error: incorrect payment status P_PAID","Send confirmation fails because the report is already paid.","Report payment status in Concur",3626532,"P_PAID","confirmation"],
+["int-recall","Failed report cannot be recalled","Recall gives “Expense claim cannot be recalled”.","Document older than six months or confirmation already sent",3598250,"recall","CTE_DOC_MONI"],
+["int-fx","Wrong exchange rate on foreign currency postings","Gain or loss because SAP picks another rate; SG111 or SG105.","SAP uses its own rate, not the Concur rate",3338045,"exchange rate","SG111"],
+["int-image","Receipt images missing in SAP","Receipts attached in Concur do not show in SAP.","Receipt image link (Business Document Navigator) setup",3777582,"receipt image","BDN"],
+["int-moni","CTE_MONI shows wrong replication counts","Replicated and successful object counts look wrong.","Known error in the Communication Monitor",3324950,"CTE_MONI","known error"],
+["int-badi","Errors from custom BAdI logic","Exports or imports in CTE_SETUP fail after custom code.","Custom logic in Concur integration BAdIs",3642311,"BAdI","custom code"],
+["int-km183","KM183: profit center error","Profit center derivation fails during posting.","BAdI BADI_CTE_FIN_POST_ADJUST_DOC implementation",3557844,"KM183","profit center"],
+["int-cbcp","CTE_FIN_POSTING024: partly approved company card expenses","Partly approved company-billed card expenses are not supported.","Posting use case not supported",3575875,"CBCP","CTE_FIN_POSTING024"],
+["int-vendor063","“No vendor found for Concur employee ID”","Posting needs an employee vendor in the company code.","Employee vendor missing in SAP (CTE_FIN_POSTING063)",3316046,"vendor","CTE_FIN_POSTING063"],
+["int-s4c-ki211","S/4HANA Cloud: KI211 on posting","Posting date setting causes a period error.","Posting Date set to Concur Submit Date in Concur Integration Setup",3367244,"KI211","posting date"],
+["int-s4c-011","S/4HANA Cloud: CTE_FND_POSTING011","Error in the Concur Posting Documents Monitor app.","Integration configuration, often posting date",3726859,"CTE_FND_POSTING011","S/4HANA Cloud"],
+["int-s4c-pernr","S/4HANA Cloud: “Personnel number invalid”","Posting fails on the employee.","Employee not valid on the transaction date",3575460,"personnel number","S/4HANA Cloud"]
+].map(([id,t,s,c,kba,tg1,tg2])=>F(id,"int",/S\/4HANA Cloud/.test(t)?"S/4HANA Cloud":"Posting errors","fix",3,20,"⚙️",t,s,[s],[c],["Open the document in CTE_DOC_MONI (or the Posting Documents Monitor app in S/4HANA Cloud) and note the full message.","Read SAP KBA "+kba+" for the cause and fix; the likely area is: "+c+".","Correct master data or setup in SAP, then repost the document."],[KB(kba)],[tg1,tg2,"ICS"],"Professional"))
+].forEach(a=>ARTICLES.push(a));
+
+/* ---------- topic grouping: area → topic per product ---------- */
+const TOPIC_MAP={
+exp:{"Configuration basics":"Configuration basics","Expense types & policies":"Expense types & policies","Workflow":"Workflows & approvals","Compliance":"Audit rules & compliance","Receipts":"Receipts","Company cards":"Company cards","Mileage":"Mileage","Tax":"Tax & VAT","Travel allowance":"Travel allowance","Payments":"Payments & extract","Exchange rates":"Exchange rates","Attendees & itemization":"Attendees & itemization","Allocations":"Allocations"},
+trv:{"Traveller profile":"Profile & arrangers","Arrangers":"Profile & arrangers","Travel policy":"Travel policy & rules","Trip approval":"Trip approval","Air":"Booking content","Travel to Expense":"Travel to Expense","Travel setup":"Travel setup","Reporting":"Trips & reporting"},
+inv:{"Vendors":"Vendors","Capture":"Capture & e-invoicing","Workflow":"Workflows & approvals","Purchase orders":"Purchase orders","Payments":"Payments","Audit":"Audit rules","Extract":"Extract & ERP","Invoice setup":"Invoice setup"},
+req:{"Request setup":"Policies & setup","Request workflow":"Workflows & approvals","Request and Expense":"Request to Expense","Request and Travel":"Request and Travel","Delegates":"Delegates","Cash advance":"Cash advance","Budget":"Budget"},
+int:{"SAP ERP / S/4HANA":"SAP ERP & S/4HANA","Posting errors":"Posting error codes","S/4HANA Cloud":"S/4HANA Cloud","APIs":"APIs & extracts","HR integration":"HR integration"},
+usr:{"User provisioning":"User provisioning","Sign-in":"Sign-in & SSO","Sign-in & SSO":"Sign-in & SSO","APIs":"APIs & tokens","Permissions":"Permissions"},
+mob:{},rep:{}
+};
+ARTICLES.forEach(a=>{const m=TOPIC_MAP[a.p]||{};a.tp=m[a.a]||a.a});
+
+/* ---------- configuration guides (official setup and admin guides) ---------- */
+[
+["Expense: Audit Rules Setup Guide (PDF)","exp","https://community.concur.com/marav43842/attachments/marav43842/ConcurExpense/25514/1/Exp_SG_Audit_Rules.pdf"],
+["Expense: Receipt Handling – Receipt Limits Setup Guide (PDF)","exp","https://community.concur.com/marav43842/attachments/marav43842/ConcurExpense/25540/1/Exp_SG_Rec_Hand_Receipt_Limits.pdf"],
+["Expense: Expense Payment Manager Setup Guide (PDF)","exp","https://community.concur.com/marav43842/attachments/marav43842/ConcurExpense/31903/1/Exp_SG_ExpPaymentManager.pdf"],
+["Expense: Entity Relationship Diagram (PDF)","exp","https://community.concur.com/marav43842/attachments/marav43842/USSMBCustomerHub/106/1/SAP%20Concur%20Expense%20Entity%20Relationship%20Diagram.pdf"],
+["Expense Standard admin help: Travel Allowance (2026)","exp","https://help.sap.com/docs/concur-expense/concur-expense-standard-edition-administration-help/travel-allowance?locale=en-GB&version=2026_02"],
+["Travel Allowance Configuration Guide – Germany (PDF)","exp","https://community.concur.com/marav43842/attachments/marav43842/ConcurExpense/25665/1/Germany-TA_Config_Guide(CTE).pdf"],
+["Travel Allowance Configuration Guide – Norway (PDF)","exp","https://community.concur.com:443/marav43842/attachments/marav43842/ConcurExpense/30623/1/Norway-TA_Config_Guide(CTE).pdf"],
+["ExpenseIt welcome pack for admins (PDF)","exp","https://community.concur.com:443/marav43842/attachments/marav43842/USSMBCustomerHub/77/2/AdditionalProductGuide__ExpenseIt_ForAdmins.pdf"],
+["Travel: Approvals, Rules and Classes/Policies Service Guide (PDF)","trv","https://community.concur.com/marav43842/attachments/marav43842/ConcurTravel/5431/1/Trip_Approval_TSG%20(3).pdf"],
+["TripLink welcome pack (PDF)","trv","https://community.concur.com/marav43842/attachments/marav43842/USSMBCustomerHub/114/2/Additional%20Product%20Guide%20-%20TripLink-v2.pdf"],
+["Concur Invoice Professional Administration Help","inv","https://help.sap.com/doc/a42953e63bbd46e9a503f6bebbaf7083/2022_02/en-GB/index.html"],
+["Invoice Standard admin help: PO matching","inv","https://help.sap.com/doc/7d29bbe39d844af8bd37f897455710e8/2022_02/en-US/c4760b3151c31015b16587dbde8b8c72.html"],
+["Invoice Standard admin help: manage vendors","inv","https://help.sap.com/doc/7d29bbe39d844af8bd37f897455710e8/2021_08/en-US/c478948851c3101595fbbf31eb30d0bf.html"],
+["Request: primary configuration tools (SAP Learning)","req","https://learning.sap.com/courses/getting-started-with-concur-request-professional-for-administrators/describing-the-primary-configuration-tools"],
+["Request: configuring workflows (SAP Learning)","req","https://learning.sap.com/courses/integrating-concur-request-with-concur-expense-professional-configuration/working-with-workflows_ef6635cc-9ba0-490f-b64a-ac82db1a40a7"],
+["Shared: Employee Import Specification (PDF)","usr","https://community.concur.com/marav43842/attachments/marav43842/Support/157/1/Employee_Import.pdf"],
+["User Provisioning Service implementation guide","usr","https://developer.concur.com/api-guides/user-provisioning/user-provisioning.html"],
+["Identity v4 API reference","usr","https://developer.concur.com/api-reference/profile/v4.identity.html"],
+["OAuth 2.0 Application Management Tool","usr","https://developer.concur.com/api-reference/authentication/oauth2-app-mgmt-tool.html"],
+["Company Request Token self-service tool","usr","https://developer.concur.com/api-reference/authentication/company-refresh-tool.html"],
+["SSO for SAP Concur – overview (KBA 3815218)","usr","https://userapps.support.sap.com/sap/support/knowledge/en/3815218"],
+["SuccessFactors Employee Data to SAP Concur integration guide","int","https://api.sap.com/odata/1.0/catalog.svc/Files('fadaa44fc6b2486ea501a2e3eb042233')/$value"],
+["SAE file to SAP Fieldglass integration guide","int","https://api.sap.com/odata/1.0/catalog.svc/Files('d38fca459fe24b4f8a10f723caf1605d')/$value"],
+["New admin kit (PDF)","usr","https://go.concur.com/rs/013-GAX-394/images/New%20Admin%20Kit%20UK%202020.pdf"],
+["Admin tips: spend management (PDF)","exp","https://community.concur.com:443/marav43842/attachments/marav43842/Resources/573/1/AdminTips_SpendManagement_2023.pdf"],
+["Program setup overview (SAP Concur Community)","usr","https://community.concur.com/t5/Program-Setup/Program-Setup-Overview/ba-p/118089"]
+].forEach(([t,p,u])=>LEARN.push({t,p,kind:"guide",m:30,u}));
+[
+["SAP Concur release notes and roadmap (Community guide)","usr","https://community.concur.com/t5/Welcome-to-SAP-Concur/Product-Updates/ba-p/118080"],
+["Release highlights: quarterly digest","usr","https://community.concur.com/t5/What-s-New-in-Product/Release-Highlights-amp-Product-Tips-Your-Quarterly-Digest/ba-p/80243"],
+["Developer platform release notes","usr","https://developer.concur.com/tools-support/release-notes/"],
+["New Concur Travel: Q1 2026 release recap","trv","https://community.concur.com/t5/What-s-New-in-Product/Q1-2026-New-Concur-Travel-Release-Recap/ba-p/112511"],
+["Miles Ahead: monthly Concur Travel updates","trv","https://community.concur.com/t5/What-s-New-in-Product/Miles-Ahead-What-s-New-with-Concur-Travel/ba-p/97758"]
+].forEach(([t,p,u])=>LEARN.push({t,p,kind:"notes",m:15,u}));
+
+/* ---------- travel allowance countries ---------- */
+const TA={
+supported:["Austria","Czech Republic","Denmark","Finland","Germany","Italy","Norway","Poland","Portugal","Russia","Slovakia","Spain","Sweden","United States"],
+notes:[
+["Supported","SAP Concur maintains statutory rate bundles for these 14 countries and updates the rates centrally, so you do not raise a ticket when statutory rates change."],
+["Not supported","Every other country has no SAP Concur-managed bundle. You build a client rate bundle and maintain the rates yourself (India is a common example)."],
+["Mixing","You can attach a client rate bundle on top of a statutory one; where rates differ, the client bundle wins. Useful to change the US first and last day factor or specific locations."],
+["United States","US CONUS and OCONUS rates are taken from DTMO and updated monthly or ad hoc."],
+["Deadline","Legacy travel allowance retires on 15 April 2027. Sites that have not upgraded will manage rate accuracy manually with no SAP Concur help."],
+["Upgrade paths","Self-service with the upgrade toolkit, or an assisted upgrade by support case per country (one at a time per client). Custom configurations need a custom upgrade."],
+["Rate change news","SAP Concur posts a quarterly overview of statutory rate changes for travel allowance and mileage on the Community."]
+],
+src:[["SAP Learning: Travel Allowance Service (supported countries)","https://learning.sap.com/courses/getting-started-with-concur-expense-professional-edition-for-administrators/introducing-travel-allowance-service_f26c1adc-cb72-40a4-a48b-95f915386a41"],["SAP Concur Community: Travel Allowance upgrade","https://community.concur.com/t5/What-s-New-in-Product/Travel-Allowance-Upgrade-for-Concur-Expense/ba-p/78326"],["SAP Concur Community: upgrade AMA (custom and US rates)","https://community.concur.com/t5/Events-Hub/Travel-Allowance-Upgrade-AMA-2025/ec-p/101054"],["SAP Concur Community: Q4 2025 statutory rate changes","https://community.concur.com/t5/Exploring-Solutions/Q4-2025-Overview-of-Rates-Changes-for-Statutory-Products/ba-p/109355"]]
+};
+
+/* ---------- what's new (latest first) ---------- */
+const NEWS=[
+["2026-12-11","Expense","Amex GBT e-receipts arrive automatically for Complete bookings","From the December 2026 release, travellers booking in Complete get Amex GBT e-receipts straight in Concur Expense. Customers can opt out.","https://community.concur.com/t5/What-s-New-in-Product/Product-Update-Receipts-integration-for-Complete-by-SAP-Concur/ba-p/120590"],
+["2026-11-10","Expense","Approval Management Agent with Joule","Surfaces high-risk items to approvers with AI reasoning and can auto-approve when configured. First for Joule Premium customers with US approvers.","https://community.concur.com/t5/What-s-New-in-Product/Travel-and-Expense-Approval-Management-Agent-with-Joule/ba-p/120337"],
+["2026-11-03","All","Control Center: Program Overview, Benchmarking Insights, Policy Management","Three new admin tabs with peer benchmarks and automated policy gap analysis.","https://community.concur.com/t5/What-s-New-in-Product/Introducing-Control-Center-Enhancements/ba-p/119946"],
+["2026-Q4","Expense","AI-assisted corporate card management","Planned general availability in Q4 2026 for US Concur Expense customers using Amex virtual cards.","https://www.concur.com/blog/article/sap-concur-sets-new-standard-for-what-ai-can-do-for-travel-and-finance-teams"],
+["2026-GBTA","Travel","AI delegates dashboard, leakage reporting and disruption management","Announced at GBTA 2026. Leakage reporting and disruption management are with early adopters; GA planned by Q1 2027.","https://community.concur.com/t5/What-s-New-in-Product/SAP-Concur-Unveils-New-AI-Innovations-at-GBTA-2026/ba-p/117295"],
+["2026-07","Travel","New Concur Travel release details move to the Community","From July 2026 quarterly release details are posted only on the Community; feature emails stop.","https://community.concur.com/t5/What-s-New-in-Product/Q1-2026-New-Concur-Travel-Release-Recap/ba-p/112511"],
+["2026-03-14","Travel","New Concur Travel Q1 2026","NDC fares, direct hotel content, rail alternatives for flights (Amtrak first) and more flexible flight changes.","https://community.concur.com/t5/What-s-New-in-Product/Q1-2026-New-Concur-Travel-Release-Recap/ba-p/112511"],
+["2026-03","All","Fusion 2026: Joule in Microsoft 365 Copilot and new Joule agents","Create and submit reports and book travel from Microsoft apps; admins can upload a travel policy to generate rules.","https://www.concur.com/blog/article/sap-showcases-new-ai-integrated-travel-and-expense-enhancements-and-global"],
+["2026","Expense","Receipts by SMS/MMS","Users in the US, Canada and Australia can text receipts with a local mobile number.","https://community.concur.com/t5/What-s-New-in-Product/Release-Highlights-and-Product-Tips-Your-Quarterly-Digest/ba-p/80243"],
+["2027-04-15","Expense","Legacy travel allowance retires","All configurations must move to Travel Allowance Service by this date.","https://community.concur.com/t5/What-s-New-in-Product/Travel-Allowance-Upgrade-for-Concur-Expense/ba-p/78326"],
+["2025","All","2025 recap: Joule GA, NetSuite connector, new Spend Administration page","Joule became generally available across SAP Concur solutions in 2025.","https://community.concur.com/t5/What-s-New-in-Product/SAP-Concur-2025-Recap-Innovations-in-travel-and-expense/ba-p/111269"]
+];
+
 </script>
 <script id="cw-app">
 /* SAP Concur Consultant Wiki: app logic. Reuses the existing v3 shell classes (v3-top, v3-nav, v3-hub, gocard, itBox, sv-sheet, v3-sheet). */
@@ -2619,7 +2846,7 @@ function ref(r){
  const a=BYID[r];if(!a)return null;
  return{r,t:a.t,ic:a.ic,p:a.p,meta:PRODUCTS[a.p].n+" · "+KINDS[a.k].n+" · "+LV[a.lv],m:a.m,art:a}
 }
-const KN={journey:"Learning journey",course:"Course",cert:"Certification",hub:"Resource hub"};
+const KN={journey:"Learning journey",course:"Course",cert:"Certification",hub:"Resource hub",guide:"Configuration guide",notes:"Release notes"};
 const fmtM=m=>m<60?m+" min":(Math.floor(m/60)+" h"+(m%60?" "+(m%60)+" min":""));
 const addMin=(hm,m)=>{const[h,mi]=hm.split(":").map(Number);const t=(h*60+mi+m)%1440;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 
@@ -2634,7 +2861,7 @@ const SVG={
  share:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
  close:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  target:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
- tile:{exp:'<path d="M3 7h18v10H3z"/><path d="M3 11h18M7 15h3"/>',trv:'<path d="M2 16l20-8-7 12-3-5z"/><path d="M12 15l-4 4"/>',inv:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',req:'<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>',int:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',usr:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',cert:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',gloss:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',src:'<path d="M4 6h16M4 12h16M4 18h10"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'}
+ tile:{exp:'<path d="M3 7h18v10H3z"/><path d="M3 11h18M7 15h3"/>',trv:'<path d="M2 16l20-8-7 12-3-5z"/><path d="M12 15l-4 4"/>',inv:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',req:'<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>',int:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',usr:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',cert:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',gloss:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',src:'<path d="M4 6h16M4 12h16M4 18h10"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',mob:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',rep:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',ta:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',guide:'<path d="M14 3l7 7-9 9H5v-7z"/><path d="M12 5l7 7"/>'}
 };
 const tileIc=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SVG.tile[k]+'</svg>';
 
@@ -2644,7 +2871,7 @@ function shell(){
  $("v3-nav").innerHTML='<button type="button" data-tab="plan" aria-current="false">'+SVG.plan+'<span>Plan</span></button><button type="button" data-tab="tonight" aria-current="page"><span class="v3-orb">'+SVG.bulb+'</span><span>Solve</span></button><button type="button" data-tab="explore" aria-current="false">'+SVG.explore+'<span>Explore</span></button>';
  $("v3-nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;if(b.dataset.tab==="tonight"){toggleTm();return}closeTm();go(b.dataset.tab)};
  $("v3-back").onclick=()=>{if(S.tab==="explore"&&S.sec)go("explore");else go(S.tab)};
- $("vcSr").onclick=()=>{go("tonight");setTimeout(()=>{const q=$("goQ");q&&q.focus()},60)};
+ $("vcSr").onclick=()=>{searchAll("");setTimeout(()=>{const q=$("goQ");q&&q.focus()},60)};
  $("svFab").onclick=openSaved;
  $("v3-more").onclick=openSettings;
  updFab();
@@ -2659,16 +2886,17 @@ function go(tab){
  if(tab==="explore"){H.classList.add("v3-hub");S.sec=null;renderHub();setTitle("Concur <i>Wiki</i>");window.scrollTo(0,0);setHash("explore");return}
  H.classList.remove("v3-hub");
  if(tab==="plan"){showSec("s-weekend");setTitle("Session <i>planner</i>");renderPlan();setHash("plan")}
- else{showSec("s-go");setTitle("Concur <i>Wiki</i>");renderGo();setHash("")}
+ else{if(!TM.includes(S.f.p)){S.f={p:S.solveP||"exp",k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value=""}showSec("s-go");setTitle(esc(PRODUCTS[S.f.p].n)+" <i>solutions</i>");renderGo();setHash("")}
 }
 function openSec(id,title){S.tab="explore";navCur();H.classList.remove("v3-hub");H.classList.add("v3-insec");showSec(id);setTitle(title)}
+function searchAll(q){S.f={p:"all",pp:"all",k:"all",q:q||"",t:"all"};$("goQ").value=q||"";openSec("s-go","Search <i>everything</i>");renderGo()}
 function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
 
 /* ---------- Solve round menu: Expense, Travel, Invoice, Request ---------- */
 const TM=["exp","trv","inv","req"];
 function renderTm(){
  const n=k=>ARTICLES.filter(a=>a.p===k).length;
- $("v3-tmenu").innerHTML='<div class="v3-dim" data-tmx="1"></div><div class="tm-pane" role="menu" aria-label="Solve by product"><div class="tm-grid">'+TM.map(k=>'<button type="button" role="menuitem" data-tmp="'+k+'"'+(S.tab==="tonight"&&S.sec==="s-go"&&S.f.p===k?' class="on"':"")+'><span class="v3-ic">'+tileIc(k)+'</span><b>'+esc(PRODUCTS[k].n)+'</b><small>'+(ARTICLES.some(a=>a.p===k&&a.top)?'Top 10 issues':n(k)+' articles')+'</small></button>').join("")+'</div></div>';
+ $("v3-tmenu").innerHTML='<div class="v3-dim" data-tmx="1"></div><div class="tm-pane" role="menu" aria-label="Solve by product"><div class="tm-grid">'+TM.map(k=>'<button type="button" role="menuitem" data-tmp="'+k+'"'+(S.tab==="tonight"&&S.sec==="s-go"&&S.f.p===k?' class="on"':"")+'><span class="v3-ic">'+tileIc(k)+'</span><b>'+esc(PRODUCTS[k].n)+'</b><small>'+(ARTICLES.some(a=>a.p===k&&a.top)?'Top 10 solutions':n(k)+' articles')+'</small></button>').join("")+'</div></div>';
 }
 function toggleTm(){H.classList.contains("v3-tm")?closeTm():openTm()}
 function openTm(){if(S.tab!=="tonight")go("tonight");renderTm();H.classList.add("v3-tm")}
@@ -2676,17 +2904,25 @@ function closeTm(){H.classList.remove("v3-tm")}
 document.addEventListener("click",e=>{
  if(e.target.closest("[data-tmx]")){closeTm();return}
  const b=e.target.closest("[data-tmp]");if(!b)return;
- closeTm();S.f={p:b.dataset.tmp,k:"all",q:""};const q=$("goQ");if(q)q.value="";go("tonight");setTitle(esc(PRODUCTS[b.dataset.tmp].n)+" <i>solutions</i>");
+ closeTm();S.solveP=b.dataset.tmp;LS.set("cw-solve",S.solveP);S.f={p:b.dataset.tmp,k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value="";go("tonight");
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H.classList.contains("v3-tm"))closeTm()});
 
 /* ---------- Solve (center tab) ---------- */
+const TOPIC_IC={"Configuration basics":"🧱","Expense types & policies":"🗃️","Workflows & approvals":"✅","Audit rules & compliance":"🚩","Receipts":"🧾","Company cards":"💳","Mileage":"🚗","Tax & VAT":"🏛️","Travel allowance":"🍽️","Payments & extract":"🏦","Exchange rates":"💱","Attendees & itemization":"👥","Allocations":"📐","Profile & arrangers":"🪪","Travel policy & rules":"📐","Trip approval":"⏰","Booking content":"🎫","Travel to Expense":"🔁","Travel setup":"🧳","Trips & reporting":"🗂️","Vendors":"🏢","Capture & e-invoicing":"📷","Purchase orders":"🔁","Payments":"🏦","Audit rules":"🚩","Extract & ERP":"📤","Invoice setup":"🗂️","Policies & setup":"🧩","Request to Expense":"🔗","Request and Travel":"✈️","Delegates":"🤝","Cash advance":"💵","Budget":"📊","SAP ERP & S/4HANA":"🔗","Posting error codes":"⚠️","S/4HANA Cloud":"☁️","APIs & extracts":"🧪","HR integration":"🧑‍💼","User provisioning":"📇","Sign-in & SSO":"🔐","APIs & tokens":"🗝️","Permissions":"🎓","Receipts & ExpenseIt":"📤","App setup":"📱","Sign-in":"🔑","Analysis & Intelligence":"📈"};
+const CHIPS={exp:[["card","💳 Card feed"],["approver","⛔ Approvals"],["receipt","🧾 Receipts"],["VAT","🏛️ VAT"],["per diem","🍽️ Per diem"],["mileage","🚗 Mileage"]],trv:[["profile","🪪 Profile"],["hotel","🏨 Hotel"],["arranger","🧑‍💼 Arranger"],["approval","⏰ Approval"],["rule class","📐 Rule class"]],inv:[["vendor","🏢 Vendor"],["duplicate","👯 Duplicate"],["recall","↩️ Recall"],["funding","🏦 Payment"],["PO","🔁 PO matching"]],req:[["closed","🚪 Closed request"],["recall","✏️ Recall"],["cash advance","💵 Cash advance"],["segment","🚆 Segments"],["budget","📊 Budget"]],int:[["CTE_DOC_MONI","⚠️ CTE_DOC_MONI"],["cost center","🧱 Cost center"],["tax","🏛️ Tax"],["exchange rate","💱 Exchange rate"]],usr:[["305","📇 Employee import"],["SSO","🔐 SSO"],["OAuth2","🗝️ API token"]],mob:[["ExpenseIt","📤 ExpenseIt"]],rep:[["Cognos","📈 Cognos"]],all:[["card","💳 Card feed"],["approver","⛔ Approvals"],["VAT","🏛️ VAT"],["305","📇 Employee import"],["posting","🔗 SAP posting"],["SSO","🔐 SSO"]]};
+const topicsOf=p=>{const o=[];ARTICLES.forEach(a=>{if(a.p===p&&!o.includes(a.tp))o.push(a.tp)});return o};
 function goSort(){
- const pr=[["all","📚","All"]].concat(PKEYS.map(k=>[k,PRODUCTS[k].ic,PRODUCTS[k].n]));
- const cnt=(p,k)=>ARTICLES.filter(a=>(p==="all"||a.p===p)&&(k==="all"||a.k===k)&&match(a,S.f.q)).length;
- let h='<div class="cl-row"><span>Product</span>'+pr.map(([v,ic,n])=>'<button type="button" data-so="'+v+'" aria-pressed="'+(S.f.p===v)+'" aria-label="'+esc(n)+'"><i>'+ic+'</i><span>'+esc(n)+'</span></button>').join("")+'</div>';
- h+='<div class="cl-row"><span>Type</span>'+[["all","All"],["fix","Fixes"],["howto","How-to"],["concept","Concepts"]].map(([v,n])=>'<button type="button" data-gs="'+v+'" aria-pressed="'+(S.f.k===v)+'" aria-label="'+n+'"><span>'+n+'</span><em>'+cnt(S.f.p,v)+'</em></button>').join("")+'</div>';
+ const p=S.f.p,base=ARTICLES.filter(a=>(p==="all"||a.p===p)&&match(a,S.f.q));
+ let h="";
+ if(p==="all"){const pr=[["all","📚","All"]].concat(PKEYS.map(k=>[k,PRODUCTS[k].ic,PRODUCTS[k].n]));h+='<div class="cl-row"><span>Product</span>'+pr.map(([v,ic,n])=>'<button type="button" data-so="p:'+v+'" aria-pressed="'+(S.f.pp===v||(!S.f.pp&&v==="all"))+'" aria-label="'+esc(n)+'"><i>'+ic+'</i><span>'+esc(n)+'</span></button>').join("")+'</div>'}
+ else{const tps=topicsOf(p),hasTop=base.some(a=>a.top);const opts=[["all","📚","All topics"]].concat(hasTop?[["top","⭐","Top 10"]]:[]).concat(tps.map(t=>[t,TOPIC_IC[t]||"📂",t]));h+='<div class="cl-row wk-topics"><span>Topic</span>'+opts.map(([v,ic,n])=>'<button type="button" data-so="t:'+esc(v)+'" aria-pressed="'+(S.f.t===v)+'" aria-label="'+esc(n)+'"><i>'+ic+'</i><span>'+esc(n)+'</span></button>').join("")+'</div>'}
+ const inT=a=>!S.f.t||S.f.t==="all"||(S.f.t==="top"?a.top:a.tp===S.f.t);
+ const inP=a=>p!=="all"||!S.f.pp||S.f.pp==="all"||a.p===S.f.pp;
+ const cnt=k=>base.filter(a=>inT(a)&&inP(a)&&(k==="all"||a.k===k)).length;
+ h+='<div class="cl-row"><span>Type</span>'+[["all","All"],["fix","Fixes"],["howto","How-to"],["concept","Concepts"]].map(([v,n])=>'<button type="button" data-gs="'+v+'" aria-pressed="'+(S.f.k===v)+'" aria-label="'+n+'"><span>'+n+'</span><em>'+cnt(v)+'</em></button>').join("")+'</div>';
  $("goSort").innerHTML=h;
+ const ch=CHIPS[p]||CHIPS.all;$("goChips").innerHTML=ch.map(([q,l])=>'<button type="button" class="chip" data-q="'+esc(q)+'">'+l+'</button>').join("");
 }
 function match(a,q){
  if(!q)return true;
@@ -2697,28 +2933,33 @@ function score(a,q){if(!q)return 0;const t=a.t.toLowerCase(),w=q.toLowerCase();r
 function card(a){
  const P=PRODUCTS[a.p],K=KINDS[a.k],on=S.saved.has(a.id),inPlan=S.plan.items.some(i=>i.r===a.id);
  return '<div class="gocard" data-id="'+a.id+'"><span class="pk-th" aria-hidden="true" style="background:linear-gradient(135deg,'+P.g[0]+','+P.g[1]+')"><i>'+a.ic+'</i><b>'+esc(P.n[0])+'</b></span>'
- +'<div class="gc-main"><b>'+esc(a.t)+'</b><small>'+esc(P.n)+' · '+esc(a.a)+' · '+esc(a.ed)+'</small>'
+ +'<div class="gc-main"><b>'+esc(a.t)+'</b><small>'+esc(P.n)+' · '+esc(a.tp||a.a)+' · '+esc(a.ed)+'</small>'
  +'<div class="pnt-px"><span class="hh"><i class="hhe">'+K.ic+'</i>'+K.n+'</span><span>⏱ '+fmtM(a.m)+'</span><span>'+"●".repeat(a.lv)+"○".repeat(3-a.lv)+' '+LV[a.lv]+'</span></div>'
  +'<p class="gc-d">'+esc(a.s)+'</p>'
  +'<button type="button" class="pk-share" data-sh="'+a.id+'" aria-label="Share" title="Share">'+SVG.share+'</button>'
  +'<button type="button" class="pk-heart'+(on?" on":"")+'" data-pk="'+a.id+'" aria-pressed="'+on+'" aria-label="Save">'+(on?"♥":"♡")+'</button>'
  +'<button type="button" class="pk-plan" data-pka="'+a.id+'" aria-label="Add to plan" title="Add to plan">'+(inPlan?"✓":"＋")+'</button>'
  +'<small class="chk">'+a.src.length+' source'+(a.src.length>1?"s":"")+'</small></div>'
- +'<span class="gc-pill">'+(a.top?'Top issue #'+a.top:K.n+' · '+fmtM(a.m))+'</span><a class="gc-go" href="#a/'+a.id+'" data-open="'+a.id+'">Open</a></div>';
+ +'<span class="gc-pill">'+(a.top?'Top solution #'+a.top:K.n+' · '+fmtM(a.m))+'</span><a class="gc-go" href="#a/'+a.id+'" data-open="'+a.id+'">Open</a></div>';
 }
 function renderGo(){
  goSort();
- const q=S.f.q.trim();
- let list=ARTICLES.filter(a=>(S.f.p==="all"||a.p===S.f.p)&&(S.f.k==="all"||a.k===S.f.k)&&match(a,q));
- if(q)list.sort((x,y)=>score(y,q)-score(x,q));else if(S.f.p!=="all")list.sort((x,y)=>(x.top||99)-(y.top||99));
- const tops=list.filter(a=>a.top).length;$("goHead").textContent=list.length?((!q&&tops?"Top "+tops+" issues first · ":"")+list.length+" "+(list.length===1?"article":"articles")+(q?" for “"+q+"”":"")):"";
- $("goList").innerHTML=list.length?list.map(card).join(""):'<div class="wk-empty"><b>No match.</b> Try fewer words, or search by menu name, error text or a tag such as “305”, “VAT” or “CTE_DOC_MONI”.</div>';
- $("goNote").textContent="Content is drawn from SAP Learning, the SAP Help Portal, SAP Concur Community and the Developer Center. Menus differ by edition and UI, so check the source links on each article.";
+ const q=S.f.q.trim(),p=S.f.p,t=S.f.t||"all";
+ let list=ARTICLES.filter(a=>(p==="all"?(!S.f.pp||S.f.pp==="all"||a.p===S.f.pp):a.p===p)&&(S.f.k==="all"||a.k===S.f.k)&&match(a,q)&&(p==="all"||t==="all"||(t==="top"?a.top:a.tp===t)));
+ const byTop=(x,y)=>(x.top||99)-(y.top||99);
+ let html="";
+ if(q){list.sort((x,y)=>score(y,q)-score(x,q));html=list.map(card).join("")}
+ else if(p!=="all"&&t==="all"){const tps=topicsOf(p);tps.forEach(tp=>{const g=list.filter(a=>a.tp===tp).sort(byTop);if(g.length)html+='<h3 class="wk-grp"><span>'+(TOPIC_IC[tp]||"📂")+'</span>'+esc(tp)+'<em>'+g.length+'</em></h3>'+g.map(card).join("")})}
+ else{list.sort(byTop);html=list.map(card).join("")}
+ const label=p==="all"?"":(t==="all"?"Grouped by topic · ":t==="top"?"Top 10 solutions · ":t+" · ");
+ $("goHead").textContent=list.length?(label+list.length+" "+(list.length===1?"article":"articles")+(q?" for “"+q+"”":"")):"";
+ $("goList").innerHTML=list.length?html:'<div class="wk-empty"><b>No match.</b> Try fewer words, another topic, or search by menu name, error text or a tag.</div>';
+ $("goNote").textContent="Content is drawn from SAP Learning, the SAP Help Portal, SAP knowledge-base articles, SAP Concur Community and the Developer Center. Menus differ by edition and UI, so check the source links on each article.";
 }
 function bindGo(){
  const q=$("goQ");let tmr;
  q.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{S.f.q=q.value;renderGo()},120)});
- $("goSort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.so)S.f.p=b.dataset.so;if(b.dataset.gs)S.f.k=b.dataset.gs;renderGo()});
+ $("goSort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const so=b.dataset.so;if(so&&so.startsWith("t:"))S.f.t=so.slice(2);if(so&&so.startsWith("p:"))S.f.pp=so.slice(2);if(b.dataset.gs)S.f.k=b.dataset.gs;renderGo()});
  $("goChips").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;q.value=b.dataset.q;S.f.q=b.dataset.q;renderGo()});
 }
 
@@ -2774,7 +3015,7 @@ function slides(a,li){
   ["🛠️","How to fix it",(a.scr?screens(a):ol(a.steps))+tips]];
  else if(a.k==="howto")S3=[
   ["🎯","Before you start",'<p class="wk-sl-lead">'+esc(a.s)+'</p>'+path],
-  ["🧭","Steps",ol(a.steps)],
+  ["🧭","Steps",a.scr?screens(a):ol(a.steps)],
   ["✅","Check and tips",(tips||'<p class="wk-sl-lead">Test with a test user before you change production.</p>')+more]];
  else S3=[
   ["💡","In short",'<p class="wk-sl-lead">'+esc(a.s)+'</p>'+path],
@@ -2793,7 +3034,7 @@ function screen(x,n,id){
  else if(x.ty==="row")body='<div class="sc-tbl">'+o.slice(0,2).map(v=>'<span>'+v+'</span>').join("")+'<span class="sc-hi">'+esc(x.g)+'</span>'+o.slice(2).map(v=>'<span>'+v+'</span>').join("")+'</div>';
  else if(x.ty==="check")body='<div class="sc-form">'+o.slice(0,2).map(v=>'<label><i class="sc-cb"></i>'+v+'</label>').join("")+'<label class="sc-hi"><i class="sc-cb on">✓</i>'+esc(x.g)+'</label>'+o.slice(2).map(v=>'<label><i class="sc-cb"></i>'+v+'</label>').join("")+'</div>';
  else if(x.ty==="field")body='<div class="sc-form">'+o.slice(0,2).map(v=>'<label><small>'+v+'</small><i class="sc-in"></i></label>').join("")+'<label class="sc-hi"><small>'+esc(x.g)+'</small><i class="sc-in on"></i></label>'+o.slice(2).map(v=>'<label><small>'+v+'</small><i class="sc-in"></i></label>').join("")+'</div>';
- else if(x.ty==="link")body='<div class="sc-form"><label><small>Search</small><i class="sc-in"></i></label><p class="sc-link sc-hi">KBA '+esc(x.g)+' ›</p></div>';
+ else if(x.ty==="link")body='<div class="sc-form"><label><small>Search</small><i class="sc-in"></i></label><p class="sc-link sc-hi">'+(/^\d+$/.test(x.g)?'KBA ':'')+esc(x.g)+' ›</p></div>';
  else body='<div class="sc-form">'+o.map(v=>'<label><small>'+v+'</small><i class="sc-in"></i></label>').join("")+'<div class="sc-btns"><span class="sc-btn">Cancel</span><span class="sc-btn pri sc-hi">'+esc(x.g)+'</span></div></div>';
  return '<figure class="wk-scr" aria-label="Screen for step '+n+': '+esc(x.t)+', '+esc(x.g)+'"><div class="sc-win"><div class="sc-bar"><i></i><i></i><i></i><span>'+esc(x.c)+'</span></div><div class="sc-page"><b class="sc-t">'+esc(x.t)+'</b>'+body+'</div><span class="sc-tag">Illustration</span></div><img class="sc-real" alt="Screenshot for step '+n+'" src="shots/'+id+'-'+n+'.png" loading="lazy" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.remove()"></figure>';
 }
@@ -2814,42 +3055,51 @@ function closeSheet(sh){sh.hidden=true;if(!document.querySelector(".sv-sheet:not
 document.addEventListener("click",e=>{
  const x=e.target.closest("[data-x]");if(x){closeSheet(x.closest(".sv-sheet"));return}
  if(e.target.classList&&e.target.classList.contains("sv-sheet")){closeSheet(e.target);return}
- const t=e.target.closest("[data-tag]");if(t){closeSheet($("artSheet"));go("tonight");$("goQ").value=t.dataset.tag;S.f={p:"all",k:"all",q:t.dataset.tag};renderGo()}
+ const t=e.target.closest("[data-tag]");if(t){closeSheet($("artSheet"));searchAll(t.dataset.tag)}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=[...document.querySelectorAll(".sv-sheet:not([hidden])")].pop();if(o)closeSheet(o);else if($("v3-sheet").classList.contains("on"))$("v3-sheet").classList.remove("on")}});
 
 /* ---------- Explore hub ---------- */
 function renderHub(){
- const n=k=>ARTICLES.filter(a=>a.p===k).length;
- const fixes=ARTICLES.filter(a=>a.k==="fix").length;
- let h='<h1>Explore</h1><p class="v3-sub">'+ARTICLES.length+' articles, '+fixes+' fixes and '+LEARN.length+' official learning resources for SAP Concur consultants.</p>';
- h+='<div class="v3-grid">'+PKEYS.map(k=>'<button type="button" class="v3-tile" data-hub="p:'+k+'"><span class="v3-ic">'+tileIc(k)+'</span><span><b>'+esc(PRODUCTS[k].n)+'</b><small>'+n(k)+' articles</small></span></button>').join("")+'</div>';
- h+='<h2 class="v3-h">Learn</h2><div class="v3-grid">'
- +'<button type="button" class="v3-tile wide" data-hub="learn:all"><span class="v3-ic">'+tileIc("learn")+'</span><span><b>Courses and learning journeys</b><small>'+LEARN.filter(l=>l.kind==="course"||l.kind==="journey").length+' on SAP Learning</small></span></button>'
- +'<button type="button" class="v3-tile wide" data-hub="plan"><span class="v3-ic">'+tileIc("plan")+'</span><span><b>Plan a working or study session</b><small>'+(S.plan.items.length?S.plan.items.length+" steps planned":"Build one from a goal")+'</small></span></button>'
- +'<button type="button" class="v3-tile" data-hub="learn:cert"><span class="v3-ic">'+tileIc("cert")+'</span><span><b>Certifications</b><small>'+LEARN.filter(l=>l.kind==="cert").length+' links</small></span></button>'
- +'<button type="button" class="v3-tile" data-hub="learn:hub"><span class="v3-ic">'+tileIc("src")+'</span><span><b>Official hubs</b><small>'+LEARN.filter(l=>l.kind==="hub").length+' sites</small></span></button>'
- +'<button type="button" class="v3-tile" data-hub="gloss"><span class="v3-ic">'+tileIc("gloss")+'</span><span><b>Glossary</b><small>'+GLOSSARY.length+' terms</small></span></button>'
- +'<button type="button" class="v3-tile" data-hub="saved"><span class="v3-ic">'+tileIc("heart")+'</span><span><b>Saved</b><small>'+S.saved.size+' articles</small></span></button>'
- +'</div>';
+ const n=k=>ARTICLES.filter(a=>a.p===k).length,L=k=>LEARN.filter(l=>l.kind===k).length;
+ const tile=(v,ic,b,sm,wide)=>'<button type="button" class="v3-tile'+(wide?" wide":"")+'" data-hub="'+v+'"><span class="v3-ic">'+tileIc(ic)+'</span><span><b>'+b+'</b><small>'+sm+'</small></span></button>';
+ let h='<h1>Explore</h1><p class="v3-sub">Everything beyond the four Solve products, grouped by topic. '+ARTICLES.length+' articles and '+LEARN.length+' official links in total.</p>';
+ h+='<h2 class="v3-h">Integrations and platform</h2><div class="v3-grid">'+["int","usr","mob","rep"].map(k=>tile("p:"+k,k,esc(PRODUCTS[k].n),n(k)+" articles · "+topicsOf(k).length+" topics")).join("")+tile("all","search","Search everything",ARTICLES.length+" articles, all products",true)+'</div>';
+ h+='<h2 class="v3-h">Learn and configure</h2><div class="v3-grid">'+tile("learn:guide","guide","Configuration guides",L("guide")+" official setup and admin guides",true)+tile("learn:all","learn","Courses and learning journeys",(L("course")+L("journey"))+" on SAP Learning",true)+tile("learn:cert","cert","Certifications",L("cert")+" links")+tile("learn:hub","src","Official hubs",L("hub")+" sites")+tile("gloss","gloss","Glossary",GLOSSARY.length+" terms")+'</div>';
+ h+='<h2 class="v3-h">Updates</h2><div class="v3-grid">'+tile("news","news","What's new and release notes",NEWS.length+" updates · "+L("notes")+" release note sources",true)+tile("ta","ta","Travel allowance countries",TA.supported.length+" supported, the rest client-managed",true)+'</div>';
+ h+='<h2 class="v3-h">Your work</h2><div class="v3-grid">'+tile("plan","plan","Plan a working or study session",S.plan.items.length?S.plan.items.length+" steps planned":"Build one from a goal",true)+tile("saved","heart","Saved",S.saved.size+" articles")+'</div>';
  $("v3-hub").innerHTML=h;
 }
+function renderNews(){
+ const prods=["All","Expense","Travel"];
+ $("nwList").innerHTML=NEWS.map(([d,p,t,x,u])=>'<div class="wk-gl wk-news"><small>'+esc(d)+' · '+esc(p)+'</small><b>'+esc(t)+'</b><span>'+esc(x)+'</span><a class="wk-a" href="'+esc(u)+'" target="_blank" rel="noopener">Read the announcement ›</a></div>').join("");
+ $("nwSrc").innerHTML=LEARN.filter(l=>l.kind==="notes").map(l=>'<li><a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+'</a></li>').join("");
+}
+function renderTA(){
+ $("taSup").innerHTML=TA.supported.map(c=>'<span class="chip on">✓ '+esc(c)+'</span>').join("");
+ $("taNotes").innerHTML=TA.notes.map(([k,v])=>'<div class="wk-gl"><b>'+esc(k)+'</b><span>'+esc(v)+'</span></div>').join("");
+ $("taSrc").innerHTML=TA.src.map(([l,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(l)+'</a></li>').join("");
+}
 function bindHub(){$("v3-hub").addEventListener("click",e=>{const b=e.target.closest("[data-hub]");if(!b)return;const v=b.dataset.hub;
- if(v.startsWith("p:")){S.f={p:v.slice(2),k:"all",q:""};$("goQ").value="";openSec("s-go",esc(PRODUCTS[v.slice(2)].n));renderGo();return}
- if(v.startsWith("learn:")){renderLearn(v.slice(6));openSec("s-learn",v==="learn:cert"?"Certifications":v==="learn:hub"?"Official hubs":"Learning");return}
+ if(v.startsWith("p:")){S.f={p:v.slice(2),k:"all",q:"",t:"all"};$("goQ").value="";openSec("s-go",esc(PRODUCTS[v.slice(2)].n));renderGo();return}
+ if(v==="all"){searchAll("");return}
+ if(v==="news"){renderNews();openSec("s-news","What's <i>new</i>");return}
+ if(v==="ta"){renderTA();openSec("s-ta","Travel <i>allowance</i>");return}
+ if(v.startsWith("learn:")){renderLearn(v.slice(6));openSec("s-learn",LT[v.slice(6)]);return}
  if(v==="gloss"){renderGloss();openSec("s-gloss","Glossary");return}
  if(v==="saved"){openSaved();return}
  if(v==="plan")go("plan");
 })}
 
 /* ---------- learning list ---------- */
+const LT={guide:"Configuration <i>guides</i>",all:"Learning",cert:"Certifications",hub:"Official hubs",notes:"Release <i>notes</i>"};
 function renderLearn(kind){
  S.learnKind=kind;
  const list=LEARN.map((l,i)=>Object.assign({i},l)).filter(l=>kind==="all"?(l.kind==="course"||l.kind==="journey"):l.kind===kind);
- const tabs=[["all","Courses"],["cert","Certifications"],["hub","Hubs"]];
+ const tabs=[["guide","Config guides"],["all","Courses"],["cert","Certifications"],["hub","Hubs"],["notes","Release notes"]];
  $("lnTabs").innerHTML=tabs.map(([v,n])=>'<button type="button" class="chip'+(v===kind?" on":"")+'" data-ln="'+v+'">'+n+'</button>').join("");
- $("lnList").innerHTML=list.map(l=>{const P=PRODUCTS[l.p],r="L"+l.i,inPlan=S.plan.items.some(x=>x.r===r);
-  return '<div class="gocard"><span class="pk-th" aria-hidden="true"><i>'+(l.kind==="cert"?"🎓":l.kind==="hub"?"🧭":"📘")+'</i></span><div class="gc-main"><b>'+esc(l.t)+'</b><small>'+esc(P.n)+' · '+KN[l.kind]+'</small><div class="pnt-px"><span class="hh"><i class="hhe">'+P.ic+'</i>'+esc(P.n)+'</span><span>⏱ about '+fmtM(l.m)+'</span></div><button type="button" class="pk-plan" data-pka="'+r+'" aria-label="Add to plan" title="Add to plan">'+(inPlan?"✓":"＋")+'</button><small class="chk">'+esc(new URL(l.u).hostname)+'</small></div><a class="gc-go" href="'+esc(l.u)+'" target="_blank" rel="noopener">Open</a></div>'}).join("");
+ let lastP="";$("lnList").innerHTML=list.sort((a,b)=>PKEYS.indexOf(a.p)-PKEYS.indexOf(b.p)).map(l=>{const hd=l.p!==lastP?'<h3 class="wk-grp"><span>'+PRODUCTS[l.p].ic+'</span>'+esc(PRODUCTS[l.p].n)+'<em>'+list.filter(x=>x.p===l.p).length+'</em></h3>':"";lastP=l.p;return hd+(()=>{const P=PRODUCTS[l.p],r="L"+l.i,inPlan=S.plan.items.some(x=>x.r===r);
+  return '<div class="gocard"><span class="pk-th" aria-hidden="true"><i>'+({cert:"🎓",hub:"🧭",guide:"🛠️",notes:"📰"}[l.kind]||"📘")+'</i></span><div class="gc-main"><b>'+esc(l.t)+'</b><small>'+esc(P.n)+' · '+KN[l.kind]+'</small><div class="pnt-px"><span class="hh"><i class="hhe">'+P.ic+'</i>'+esc(P.n)+'</span><span>⏱ about '+fmtM(l.m)+'</span></div><button type="button" class="pk-plan" data-pka="'+r+'" aria-label="Add to plan" title="Add to plan">'+(inPlan?"✓":"＋")+'</button><small class="chk">'+esc(new URL(l.u).hostname)+'</small></div><a class="gc-go" href="'+esc(l.u)+'" target="_blank" rel="noopener">Open</a></div>'})()}).join("");
 }
 function renderGloss(){$("glList").innerHTML=GLOSSARY.map(([t,d])=>'<div class="wk-gl"><b>'+esc(t)+'</b><span>'+esc(d)+'</span></div>').join("")}
 
@@ -2863,7 +3113,7 @@ function openSaved(){
 document.addEventListener("click",e=>{
  if(e.target.closest("[data-svall]")){[...S.saved].forEach(i=>{if(!S.plan.items.some(x=>x.r===i))S.plan.items.push({r:i,m:BYID[i].m})});savePlan();closeSheet($("svSheet"));go("plan");toast("Saved articles added to your plan");return}
  if(e.target.closest("#svSheet [data-pk]"))setTimeout(()=>{if(!$("svSheet").hidden)openSaved()},0);
- const ln=e.target.closest("[data-ln]");if(ln){renderLearn(ln.dataset.ln);setTitle(ln.dataset.ln==="cert"?"Certifications":ln.dataset.ln==="hub"?"Official hubs":"Learning")}
+ const ln=e.target.closest("[data-ln]");if(ln){renderLearn(ln.dataset.ln);setTitle(LT[ln.dataset.ln])}
 });
 
 /* ---------- settings (themes) ---------- */
@@ -3003,7 +3253,7 @@ function refreshPick(first){
 
 /* ---------- boot ---------- */
 function boot(){
- const th=LS.get("cw-theme",null);if(th)H.dataset.theme=th;
+ const th=LS.get("cw-theme",null);if(th)H.dataset.theme=th;S.solveP=LS.get("cw-solve","exp");S.f={p:S.solveP,k:"all",q:"",t:"all"};
  shell();bindGo();bindHub();bindPlan();
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==="plan")go("plan");else if(h==="explore")go("explore");else go("tonight");
