@@ -1820,6 +1820,35 @@ html.v3.v3 #goSort .cl-row.wk-topics>button>span{font-size:8.6px!important;lette
 html.v3.v3 #goSort .cl-row.wk-topics.wk-open{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px!important;border-radius:26px!important}
 html.v3.v3 #goSort .cl-row.wk-topics>button.wk-more>i{font:300 22px/1 var(--f-display,inherit)!important;font-style:normal!important;color:var(--amber-tx,var(--amber))}
 html.v3.v3 #goSort .cl-row.wk-topics>button.wk-more>span{color:var(--amber-tx,var(--amber))!important}
+/* header filter button (centre) and topic panel */
+
+html.v3 #v3-top #wkFilt.wk-ftb{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:42px;height:42px;color:#fff;background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74 62%,#075a55);box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40;transition:transform .25s,box-shadow .25s;animation:wkPulse 3.2s ease-in-out infinite}
+html.v3 #v3-top #wkFilt.wk-ftb:hover{transform:translate(-50%,-50%) scale(1.06)}
+html.v3 #v3-top #wkFilt.wk-ftb:active{transform:translate(-50%,-50%) scale(.94)}
+html.wk-fp-on #v3-top #wkFilt.wk-ftb{transform:translate(-50%,-50%) rotate(180deg);animation:none}
+html.v3 #v3-top #wkFilt.act::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff7a9c;box-shadow:0 0 0 2px var(--bg)}
+@keyframes wkPulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40}50%{box-shadow:0 0 0 7px color-mix(in srgb,#0b7a74 12%,transparent),0 8px 26px -4px #0b7a74ee,inset 0 1px 0 #ffffff40}}
+@media(prefers-reduced-motion:reduce){html.v3 #v3-top #wkFilt.wk-ftb{animation:none}}
+#wkFP{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,#000 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 12px 96px}
+#wkFP.on{display:flex;animation:ppIn .35s ease both}
+#wkFP .fp-pane{width:100%;max-width:760px;max-height:100%;overflow:auto;background:var(--surface);border:1px solid var(--line-strong,var(--line));border-radius:26px;padding:16px 12px 20px;box-shadow:0 30px 60px -20px #000c}
+#wkFP .fp-h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:0 6px 12px}
+#wkFP .fp-h b{font:800 19px var(--f-display,inherit);color:var(--text)}
+#wkFP .fp-h b i{font-style:normal;color:#19b3a8}
+#wkFP .fp-h small{grid-column:1;font-size:12px;color:var(--muted)}
+#wkFP .fp-x{grid-row:1/3;grid-column:2;all:unset;width:42px;height:42px;border-radius:99px;display:grid;place-items:center;cursor:pointer;color:var(--text);background:var(--surface-2)}
+#wkFP .fp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 4px;justify-items:center}
+@media(min-width:560px){#wkFP .fp-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#wkFP .fp-grid>button.chip{all:unset;box-sizing:border-box;display:grid;justify-items:center;align-content:start;gap:7px;width:100%;color:var(--muted);font:600 10.5px/1.15 var(--f-body,inherit);text-align:center;cursor:pointer;animation:ppFl 6s ease-in-out infinite;animation-delay:var(--d,0s);will-change:transform}
+#wkFP .fp-grid>button.chip .ic{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--surface) 70%,#fff 12%),var(--surface-2,var(--surface)));border:1px solid var(--line-strong,var(--line));box-shadow:0 10px 22px -10px #000a,inset 0 1px 0 #ffffff1f;transition:transform .25s}
+#wkFP .fp-grid>button.chip .ic em{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:#0b7a74;color:#fff;font:800 10px/20px var(--f-mono,inherit);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--surface)}
+#wkFP .fp-grid>button.chip .lb{max-width:96px;overflow-wrap:break-word}
+#wkFP .fp-grid>button.chip:hover .ic{transform:scale(1.07)}
+#wkFP .fp-grid>button.chip:active .ic{transform:scale(.94)}
+#wkFP .fp-grid>button.chip.on{color:#19b3a8}
+#wkFP .fp-grid>button.chip.on .ic{background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74);border-color:#19b3a8;box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 35%,transparent)}
+#wkFP .fp-grid>button.chip:focus-visible{outline:2px solid #19b3a8;outline-offset:4px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){#wkFP .fp-grid>button.chip{animation:none}}
 @media print{.wk-sl-tabs,.wk-sl-nav{display:none!important}.wk-sl-track{display:block!important;overflow:visible!important}.wk-slide{min-height:0}}
 @media print{#v3-top,#v3-nav,#plfRow,.pp-set,.it-bar,.it-sugs,.it-act,.pnt-top,.it-dock,.it-dr button,.it-x,.it-go{display:none!important}html,body{background:#fff!important;color:#000!important}}
 </style>
@@ -3020,17 +3049,17 @@ const tileIc=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" str
 
 /* ---------- shell ---------- */
 function shell(){
- $("v3-top").innerHTML='<button type="button" class="v3-ib" id="v3-back" aria-label="Back">'+SVG.back+'</button><span class="v3-t" id="v3-title">Concur <i>Wiki</i></span><span id="v3-slot" style="display:flex;align-items:center;gap:4px"><button type="button" id="svFab" class="sv-fab sv-hd" aria-label="My saved">♥ <b>0</b></button><button type="button" id="vcSr" class="vc-sr" aria-label="Search solutions" title="Search solutions">'+SVG.search+'</button></span><button type="button" class="v3-ib" id="v3-more" aria-label="Settings">'+SVG.gear+'</button>';
+ $("v3-top").innerHTML='<button type="button" class="v3-ib" id="v3-back" aria-label="Back">'+SVG.back+'</button><span class="v3-t" id="v3-title">Concur <i>Wiki</i></span><button type="button" class="v3-ib wk-ftb" id="wkFilt" aria-label="Filter by topic" aria-expanded="false" title="Filter by topic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg><em hidden></em></button><span id="v3-slot" style="display:flex;align-items:center;gap:4px"><button type="button" id="svFab" class="sv-fab sv-hd" aria-label="My saved">♥ <b>0</b></button><button type="button" id="vcSr" class="vc-sr" aria-label="Search solutions" title="Search solutions">'+SVG.search+'</button></span><button type="button" class="v3-ib" id="v3-more" aria-label="Settings">'+SVG.gear+'</button>';
  $("v3-nav").innerHTML='<button type="button" data-tab="plan" aria-current="false">'+SVG.plan+'<span>Plan</span></button><button type="button" data-tab="tonight" aria-current="page"><span class="v3-orb">'+SVG.bulb+'</span><span>Solve</span></button><button type="button" data-tab="explore" aria-current="false">'+SVG.explore+'<span>Explore</span></button>';
  $("v3-nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;if(b.dataset.tab==="tonight"){toggleTm();return}closeTm();go(b.dataset.tab)};
  $("v3-back").onclick=()=>{if(S.tab==="explore"&&S.sec)go("explore");else go(S.tab)};
  $("vcSr").onclick=()=>{searchAll("");setTimeout(()=>{const q=$("goQ");q&&q.focus()},60)};
  $("svFab").onclick=openSaved;
- $("v3-more").onclick=openSettings;
+ $("v3-more").onclick=openSettings;$("wkFilt").onclick=()=>H.classList.contains("wk-fp-on")?closeFilt():openFilt();
  updFab();
 }
 function updFab(){const f=$("svFab");if(!f)return;f.querySelector("b").textContent=S.saved.size;f.classList.toggle("has",S.saved.size>0)}
-function setTitle(t){$("v3-title").innerHTML=t}
+function setTitle(t){$("v3-title").innerHTML=t;setTimeout(()=>{try{syncFilt()}catch(e){}},0)}
 function showSec(id){document.querySelectorAll(".main>.sec").forEach(s=>s.classList.toggle("cur",s.id===id));S.sec=id;window.scrollTo(0,0)}
 function navCur(){$("v3-nav").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===S.tab?"page":"false"))}
 
@@ -3044,6 +3073,22 @@ function go(tab){
 function openSec(id,title){S.tab="explore";navCur();H.classList.remove("v3-hub");H.classList.add("v3-insec");showSec(id);setTitle(title)}
 function searchAll(q){S.f={p:"all",pp:"all",k:"all",q:q||"",t:"all"};$("goQ").value=q||"";openSec("s-go","Search <i>everything</i>");renderGo()}
 function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
+
+/* ---------- header filter: every topic in the app as floating circles ---------- */
+function allTopics(){const m=new Map();ARTICLES.forEach(a=>{if(a.tp)m.set(a.tp,(m.get(a.tp)||0)+1)});return [...m.entries()].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0]))}
+function renderFilt(){
+ let el=$("wkFP");if(!el||!el.isConnected){el=document.createElement("div");el.id="wkFP";el.setAttribute("role","dialog");el.setAttribute("aria-label","Filter by topic");document.body.appendChild(el);
+  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-fx]")){closeFilt();return}const b=e.target.closest("[data-ft]");if(b)pickTopic(b.dataset.ft)})}
+ const cur=S.f.p==="all"&&S.f.t&&S.f.t!=="all"?S.f.t:"";
+ const items=[["all","🌐","All topics",ARTICLES.length],["top","⭐","Top 10",ARTICLES.filter(a=>a.top).length]].concat(allTopics().map(([t,n])=>[t,TOPIC_IC[t]||"📂",t,n]));
+ el.innerHTML='<div class="fp-pane"><div class="fp-h"><b>Filter by <i>topic</i></b><small>'+(items.length-2)+' topics across the app</small><button type="button" class="v3-ib fp-x" data-fx="1" aria-label="Close">'+SVG.close+'</button></div><div class="fp-grid">'+items.map(([v,ic,n,c],i)=>'<button type="button" class="chip'+((cur||"all")===v?" on":"")+'" data-ft="'+esc(v)+'" style="--d:'+(-(i*.37)%6).toFixed(2)+'s"><span class="ic" aria-hidden="true">'+ic+'<em>'+c+'</em></span><span class="lb">'+esc(n)+'</span></button>').join("")+'</div></div>';
+ return el}
+function openFilt(){closeTm&&closeTm();const el=renderFilt();el.classList.add("on");H.classList.add("wk-fp-on");$("wkFilt").setAttribute("aria-expanded","true")}
+function closeFilt(){const el=$("wkFP");if(el&&el.classList)el.classList.remove("on");H.classList.remove("wk-fp-on");$("wkFilt").setAttribute("aria-expanded","false")}
+function pickTopic(t){closeFilt();if(t==="all"){searchAll("");syncFilt();return}
+ S.f={p:"all",pp:"all",k:"all",q:"",t};$("goQ").value="";openSec("s-go",t==="top"?"Top <i>10</i>":esc(t));renderGo();syncFilt();window.scrollTo(0,0)}
+function syncFilt(){const on=S.f.p==="all"&&S.f.t&&S.f.t!=="all"&&S.sec==="s-go"&&!H.classList.contains("v3-hub"),b=$("wkFilt");if(b.classList){b.classList.toggle("act",!!on)}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H.classList.contains("wk-fp-on"))closeFilt()});
 
 /* ---------- Solve round menu: Expense, Travel, Invoice, Request ---------- */
 const TM=["exp","trv","inv","req"];
@@ -3099,13 +3144,13 @@ function card(a){
 function renderGo(){document.querySelectorAll("#goChips [data-q]").forEach(b=>b.classList.toggle("on",!!S.f.q&&b.dataset.q.toLowerCase()===S.f.q.toLowerCase()));
  goSort();
  const q=S.f.q.trim(),p=S.f.p,t=S.f.t||"all";
- let list=ARTICLES.filter(a=>(p==="all"?(!S.f.pp||S.f.pp==="all"||a.p===S.f.pp):a.p===p)&&(S.f.k==="all"||a.k===S.f.k)&&match(a,q)&&(p==="all"||t==="all"||(t==="top"?a.top:a.tp===t)));
+ let list=ARTICLES.filter(a=>(p==="all"?(!S.f.pp||S.f.pp==="all"||a.p===S.f.pp):a.p===p)&&(S.f.k==="all"||a.k===S.f.k)&&match(a,q)&&(t==="all"||(t==="top"?a.top:a.tp===t)));
  const byTop=(x,y)=>(x.top||99)-(y.top||99);
  let html="";
  if(q){list.sort((x,y)=>score(y,q)-score(x,q));html=list.map(card).join("")}
  else if(p!=="all"&&t==="all"){const tps=topicsOf(p);tps.forEach(tp=>{const g=list.filter(a=>a.tp===tp).sort(byTop);if(g.length)html+='<h3 class="wk-grp"><span>'+(TOPIC_IC[tp]||"📂")+'</span>'+esc(tp)+'<em>'+g.length+'</em></h3><div class="golist wk-cards">'+g.map(card).join("")+'</div>'})}
  else{list.sort(byTop);html=list.map(card).join("")}
- const label=p==="all"?"":(t==="all"?"Grouped by topic · ":t==="top"?"Top 10 solutions · ":t+" · ");
+ const label=p==="all"?(t==="all"?"":(t==="top"?"Top 10 solutions":t)+" · "):(t==="all"?"Grouped by topic · ":t==="top"?"Top 10 solutions · ":t+" · ");
  $("goHead").textContent=list.length?(label+list.length+" "+(list.length===1?"article":"articles")+(q?" for “"+q+"”":"")):"";
  $("goList").innerHTML=list.length?html:'<div class="wk-empty"><b>No match.</b> Try fewer words, another topic, or search by menu name, error text or a tag.</div>';
  $("goNote").textContent="Content is drawn from SAP Learning, the SAP Help Portal, SAP knowledge-base articles, SAP Concur Community and the Developer Center. Menus differ by edition and UI, so check the source links on each article.";
