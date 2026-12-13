@@ -1822,12 +1822,13 @@ html.v3.v3 #goSort .cl-row.wk-topics>button.wk-more>i{font:300 22px/1 var(--f-di
 html.v3.v3 #goSort .cl-row.wk-topics>button.wk-more>span{color:var(--amber-tx,var(--amber))!important}
 /* header filter button (centre) and topic panel */
 
-html.v3 #v3-top #wkFilt.wk-ftb{position:relative!important;margin:0 auto!important;z-index:3;width:42px;height:42px;color:#fff;background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74 62%,#075a55);box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40;transition:transform .25s,box-shadow .25s;animation:wkPulse 3.2s ease-in-out infinite}
+html.v3 #v3-top #wkFilt.wk-ftb{position:absolute!important;left:50%!important;top:50%!important;margin:-21px 0 0 -21px!important;z-index:3;width:42px;height:42px;color:#fff;background:radial-gradient(circle at 30% 25%,#19b3a8,#0b7a74 62%,#075a55);box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40;transition:transform .25s,box-shadow .25s;animation:wkPulse 3.2s ease-in-out infinite}
 html.v3 #v3-top #wkFilt.wk-ftb:hover{transform:scale(1.06)}
 html.v3 #v3-top #wkFilt.wk-ftb:active{transform:scale(.94)}
 html.wk-fp-on #v3-top #wkFilt.wk-ftb{transform:rotate(180deg);animation:none}
-html.v3.v3 #v3-top #v3-title{flex:0 1 auto!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.v3.v3 #v3-top #v3-slot{margin-left:0!important}
+html.v3.v3 #v3-top #v3-title{flex:0 1 auto!important;min-width:0!important;max-width:calc(50vw - 80px)!important;display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+@media(max-width:480px){html.v3.v3 #v3-top #v3-title,html.v3.v3 #v3-top #v3-title i{font-size:16.5px!important;letter-spacing:-.01em}}
+html.v3.v3 #v3-top #v3-slot{margin-left:auto!important}
 html.v3 #v3-top #wkFilt.act::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff7a9c;box-shadow:0 0 0 2px var(--bg)}
 @keyframes wkPulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,#0b7a74 30%,transparent),0 8px 22px -6px #0b7a74cc,inset 0 1px 0 #ffffff40}50%{box-shadow:0 0 0 7px color-mix(in srgb,#0b7a74 12%,transparent),0 8px 26px -4px #0b7a74ee,inset 0 1px 0 #ffffff40}}
 @media(prefers-reduced-motion:reduce){html.v3 #v3-top #wkFilt.wk-ftb{animation:none}}
@@ -1865,6 +1866,38 @@ html.v3.v3 .chips.wk-circ>button.chip.on .ic{transform:scale(1.04);background:ra
 html.v3.v3 .chips.wk-circ>button.chip:active .ic{transform:scale(.94)}
 html.v3.v3 .chips.wk-circ>button.chip:focus-visible{outline:2px solid var(--amber)!important;outline-offset:4px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){html.v3.v3 .chips.wk-circ>button.chip{animation:none}}
+/* planner upgrades: progress, done steps, next up, goal switch */
+#itBox .wk-prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px;padding:14px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+#itBox .wk-pr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+#itBox .wk-pr b{font:800 20px/1.1 var(--f-display,inherit);color:var(--text)}
+#itBox .wk-pr b small{font-size:13px;color:var(--muted);font-weight:700}
+#itBox .wk-pr span{font-size:11px;color:var(--muted);line-height:1.2}
+#itBox .wk-pr.over b{color:var(--bad,#ff6b6b)}
+#itBox .wk-bars{grid-column:1/-1;display:grid;gap:6px;margin-top:6px}
+#itBox .wk-bar{height:7px;border-radius:99px;background:var(--surface-2,color-mix(in srgb,var(--text) 10%,transparent));overflow:hidden}
+#itBox .wk-bar>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0b7a74,#19b3a8);transition:width .4s}
+#itBox .wk-bar.fit>i{background:linear-gradient(90deg,color-mix(in srgb,var(--amber) 55%,transparent),var(--amber))}
+#itBox .wk-bar.fit.over>i{background:var(--bad,#ff6b6b)}
+html.v3 #itBox .it-st .it-tp{display:flex;align-items:center;gap:10px}
+#itBox .wk-chk{all:unset;box-sizing:border-box;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:2px solid var(--line-strong,var(--line));color:#fff;font:800 14px/1 var(--f-body,inherit);transition:background .2s,border-color .2s,transform .15s}
+#itBox .wk-chk:hover{border-color:#19b3a8}
+#itBox .wk-chk:active{transform:scale(.9)}
+#itBox .wk-chk[aria-pressed=true]{background:#0b7a74;border-color:#0b7a74}
+#itBox .wk-chk:focus-visible{outline:2px solid #19b3a8;outline-offset:2px}
+html.v3 #itBox .it-st.wk-done{opacity:.55}
+html.v3 #itBox .it-st.wk-done .it-b>b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--text) 45%,transparent)}
+html.v3 #itBox .it-st.wk-next{box-shadow:0 0 0 2px #0b7a74,0 14px 30px -18px #0b7a74aa!important}
+#itBox .wk-nxt{display:inline-block;align-self:flex-start;margin:0 0 6px;font-style:normal;font:800 10px/1 var(--f-mono,inherit);letter-spacing:.1em;text-transform:uppercase;color:#19b3a8;padding:5px 8px;border-radius:99px;background:color-mix(in srgb,#0b7a74 18%,transparent)}
+#itBox .wk-gh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#itBox .wk-gh .it-mh{flex:1}
+html.v3 #itBox button.wk-gsw{all:unset;box-sizing:border-box;flex:none;cursor:pointer;width:50px;height:30px;border-radius:99px;background:var(--line-strong,#555);position:relative;transition:background .2s}
+html.v3 #itBox button.wk-gsw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .2s}
+html.v3 #itBox button.wk-gsw[aria-checked=true]{background:#0b7a74}
+html.v3 #itBox button.wk-gsw[aria-checked=true] i{transform:translateX(20px)}
+html.v3 #itBox button.wk-gsw:focus-visible{outline:2px solid #19b3a8;outline-offset:2px}
+#itBox .it-mood.wk-goff{padding-bottom:4px}
+html.v3.v3 #itBox .it-act{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html.v3.v3 #itBox .it-act>.btn{width:100%!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;font-size:12.5px!important;white-space:nowrap;justify-content:center}
 @media print{.wk-sl-tabs,.wk-sl-nav{display:none!important}.wk-sl-track{display:block!important;overflow:visible!important}.wk-slide{min-height:0}}
 @media print{#v3-top,#v3-nav,#plfRow,.pp-set,.it-bar,.it-sugs,.it-act,.pnt-top,.it-dock,.it-dr button,.it-x,.it-go{display:none!important}html,body{background:#fff!important;color:#000!important}}
 </style>
@@ -3081,6 +3114,47 @@ HQ("int","S/4HANA Cloud","howto","🧾","Financial posting: check the processor 
 HQ("int","SAP ERP & S/4HANA","concept","💱","Exchange rate export from S/4HANA","Same rates in both systems.",["S/4HANA can export maintained currency pairs to Concur.","The exchange rate type is chosen in the integration setup wizard; existing Concur rates are updated."],"https://help.sap.com/doc/474a13c5e9964c849c3a14d6c04339b5/100/en-US/acdcddbe201e4bb58d69fcba9ad54dc3.html",["exchange rates","S/4HANA"],2,10)
 ].forEach(a=>ARTICLES.push(a));
 
+/* Batch 6: travel, invoice, integration, imports, budget (public SAP Help Portal) */
+let HPN3=0;const HR=(p,tp,k,ic,t,s,steps,u,tags,lv,m,ed)=>({id:"hr-"+(++HPN3)+"-"+p,p,a:tp,tp,k,lv:lv||1,m:m||10,ic,t,s,steps,src:[["SAP Help Portal: "+t,u]],tags:tags||[],ed:ed||"Both",hp:1});
+[
+/* ---- Travel ---- */
+HR("trv","Trip approval","concept","🔀","Active vs passive trip approval","What happens when nobody acts before the deadline.",["Require Approval (active): if the approver does nothing before the deadline, the trip is not ticketed.","Require Passive Approval: if the approver does not reject it in time, the trip is approved and ticketed.","Notify Manager: no restriction, the manager just gets an email."],"https://help.sap.com/docs/concur-travel/concur-travel-standard-edition-administration-guides/active-and-passive-approval?version=2026_06",["passive approval","deadline"]),
+HR("trv","Booking content","concept","🎫","Unused tickets / flight credits","Show travelers credits they can reuse.",["Unused tickets stored in the profile show a link next to Fare Rules in air results.","In the app they are called Flight Credits and show as a banner when a credit exists.","The company must import unused tickets for this to work."],"https://help.sap.com/docs/concur-travel/concur-travel-tmc-guides/unused-tickets",["unused tickets","flight credits"],1,10),
+HR("trv","Trips & reporting","concept","📄","Unused Tickets report","List active unused tickets.",["The Unused Tickets report shows login ID, email, fare, fees and expiry date.","Available in Professional and Standard."],"https://help.sap.com/docs/concur-travel/concur-travel-standard-edition-administration-guides/reports-travel-section",["report","unused tickets"],1,5),
+HR("trv","Travel setup","concept","🛡️","Travel Policy Administrator permission","What it opens up.",["Gives access to E-Receipt Admin, Travel Admin, Rule Builder, Travel Reporting, templates, card BIN restrictions and Unused Tickets.","Manage Corporate Discounts also needs the Company Discount Administrator permission."],"https://help.sap.com/docs/concur-expense/concur-expense-professional-edition-administration-help/travel-tab",["permission","travel policy"],1,5),
+HR("trv","Travel setup","concept","🗝️","Travel user permissions","Approval queue, Approve then Book, Company Administration.",["Administer Approval Queue lets a user reassign approval requests.","Approve then Book lets travel be booked from an approved request.","Company Administration bundles several admin permissions automatically."],"https://help.sap.com/docs/concur-travel/concur-travel-professional-edition-administration-guides/user-permissions",["permissions","approve then book"],1,10,"Professional"),
+HR("trv","Booking content","howto","🙈","Hide booking options (car, flight, hotel, rail)","Now also applies in the mobile app.",["Admins can hide the car, flight and hotel search tabs.","These settings now apply in the new Concur Travel mobile experience too.","Rail has no hide setting: the app hides rail when no rail content is configured."],"https://help.sap.com/docs/SAP_CONCUR/2a9586691be942a9a03cbfbc957eeb7c/d3ea1637052e4c349a13e7c2ea687903.html",["hide tabs","mobile"],1,5),
+HR("trv","Travel setup","howto","🚙","Car search options: delivery and collection","Car rentals delivered to the office or home.",["Travel System Admin › travel configuration › Car Search Options.","Pick the car rental chains allowed to deliver and collect at company locations or home addresses."],"https://help.sap.com/docs/concur-travel/concur-travel-tmc-guides/travel-system-admin-travel-configuration",["car rental","delivery"],2,10),
+HR("trv","Profile & arrangers","howto","⚙️","Travel preferences in the profile","Air, hotel, car and rail defaults.",["Profile › Profile Settings › Travel Preferences.","Add discount memberships, seat and meal preferences, and loyalty programs (choose the membership type first).","Sections shown depend on company configuration."],"https://help.sap.com/docs/CONCUR_EXPENSE/689cb9a7c11e40a1938a4181378c852e/c433075c51c31015bef5f732b417fe4e.html",["profile","preferences"],1,5),
+HR("trv","Booking content","concept","🧭","New Concur Travel: one search for the whole trip","Add flight, hotel, car or rail in one go.",["Travelers name the trip, then Add Travel for flight, hotel, rental car or rail.","Only for users fully on the new experience; legacy rail or car content hides the option.","Deutsche Bahn cards are still bought in the legacy Travel Wizard."],"https://help.sap.com/docs/concur-travel/concur-travel-release-notes/preview-new-concur-travel-enhanced-search-options-to-book-trip?version=2026_07&ai=true",["nCT","search"],1,10),
+HR("trv","Trip approval","concept","✔️","Finalize page and policy reasons","What travelers see before confirming.",["The Finalize page shows all bookings with confirmation numbers and lets users add more.","Out-of-policy bookings need a reason from the configured list, or free text if none are set up."],"https://help.sap.com/docs/concur-travel/concur-travel-standard-edition-end-user-help/finalize-and-confirm-booking?locale=en-US&state=PRODUCTION&version=2026_07",["finalize","violation reason"],1,5),
+HR("trv","Travel setup","concept","🏢","Company Administration section","Company-wide travel tools.",["Holds approval queues, billing, company locations, organization units and custom fields.","Manage Custom Fields creates fields for user records and trip bookings."],"https://help.sap.com/docs/COMPLETE/3483c8abdb4a4176950eee0d672a7198/df3e7f8e6dda1014964fd5feeb474057.html",["company admin","custom fields"],1,10),
+/* ---- Invoice ---- */
+HR("inv","Purchase orders","concept","🔁","Two-way vs three-way matching","How PO invoices are checked.",["Two-way: invoice against purchase order.","Three-way: invoice against purchase order and goods receipt.","When everything matches, the invoice can auto-submit and auto-approve."],"https://help.sap.com/doc/f33c7832099044af81f8844f9415d676/2022_02/en-US/3fdb9457dd1e447d9c49dbc169272372.html",["PO matching","three-way"],2,10),
+HR("inv","Purchase orders","howto","⚖️","PO matching rules and tolerances","Individual vs life-to-date rules.",["Individual rules compare this invoice with the PO; life-to-date rules compare all invoices on the PO.","Rules cover price, quantity, total and vendor address, each with a percentage or amount tolerance.","PO data comes in through the PO Import."],"https://help.sap.com/doc/7d29bbe39d844af8bd37f897455710e8/2021_08/en-us/c4760b3151c31015b16587dbde8b8c72.html",["tolerance","PO import"],2,15),
+HR("inv","Purchase orders","fix","🔗","Invoice line matched to the wrong PO line","Match and unmatch manually.",["Invoice lines auto-match to PO lines; if wrong, select the line and Unmatch.","Then select the right PO line and Match.","One invoice line matches one PO line, but several invoice lines can match one PO line."],"https://help.sap.com/doc/f33c7832099044af81f8844f9415d676/2022_03/en-us/c90a8621cd854d2e847db8ef25b91504.html",["match","unmatch"],1,10),
+HR("inv","Payments","concept","🏦","Invoice Pay: ACH moved to a payment provider","Classic Invoice Pay ACH was retired.",["Classic Invoice Pay ACH stopped paying suppliers from 15 November 2021.","Invoice Provider ACH (Bambora/Worldline) replaced it and became available to all direct clients in January 2022, for USD ACH."],"https://help.sap.com/doc/a42953e63bbd46e9a503f6bebbaf7083/2022_02/en-GB/f4e418768e7649909e9d75db1399bcbc.html",["Invoice Pay","ACH","Bambora"],2,10),
+HR("inv","Payments","howto","🔄","Change an invoice's payment method","Switch between ACH and check.",["Select the batch or invoices in the payment tool.","Actions › Change Pay Method to ACH, or to Check."],"https://help.sap.com/doc/7d29bbe39d844af8bd37f897455710e8/2021_08/en-us/c468e3db51c31015bd3bf111de088342.html",["ACH","check"],1,5,"Standard"),
+HR("inv","Payments","concept","📅","Standard edition Invoice Pay defaults","Fixed settings.",["Payment terms are fixed at 30 days (Net 30).","Vendor payment emails for check and ACH are always on."],"https://help.sap.com/docs/CONCUR_INVOICE/a6206255684440caa35c329b87b4945c/6f3afa68de7f4811bcca2506c5100db8.html",["Net 30","Standard"],1,5,"Standard"),
+HR("inv","Payments","concept","🧑‍💼","Invoice Payment Manager role","Who runs Invoice Pay.",["This role fully manages Invoice Pay: batches, invoices scheduled for payment and their settings."],"https://help.sap.com/doc/a42953e63bbd46e9a503f6bebbaf7083/2022_02/en-GB/0e8253e7dbe349ee8409fe73668ab081.html",["role","Invoice Pay"],1,5),
+HR("inv","Workflows & approvals","howto","🙋","Let processors process their own invoices (Standard)","For companies with one processor.",["On Approval Routing tick 'Allow Invoice Processors to process their own invoices'."],"https://help.sap.com/doc/7d29bbe39d844af8bd37f897455710e8/2021_08/en-US/c472c9b751c31015a136b29387ab1135.html",["processor","approval routing"],1,5,"Standard"),
+HR("inv","Extract & ERP","howto","🚨","Emergency check runs and daily SAE","Pay urgent invoices within 24 hours.",["Invoice Pay customers must run the SAE daily so pay and extract cycles line up.","Add the 'Is Emergency Check Run?' field to the payment request header to fast-track a late payment."],"https://help.sap.com/docs/CONCUR_EXPENSE/bb83754b1c5541808d50c09901e11475/1896c6c16f091014b5eeb9fd6bc32226.html",["emergency check","SAE schedule"],2,10,"Professional"),
+/* ---- Integration ---- */
+HR("int","APIs & extracts","concept","📤","Standard Accounting Extract (SAE) versions","v2, v3 and v4.",["Version 3 adds future-use and other fields; version 4 replaces Report Key with Report Number for new clients.","The file holds batch, employee, report, entry, card, journal, mileage, cash advance, allocation, travel allowance and tax data."],"https://help.sap.com/docs/CONCUR_EXPENSE/bb83754b1c5541808d50c09901e11475/188c24b06f09101492a9f7dd27d7275c.html",["SAE","extract"],2,15),
+HR("int","SAP ERP & S/4HANA","concept","🔄","Financial posting vs SAE","Why ICS posting lets you fix reports later.",["The SAE marks reports as extracted and locks them.","With ICS financial posting, approved reports, advances and invoices go to a queue, SAP pulls them and sends back posting status.","Financial posting is not available for anything extracted with the SAE."],"https://help.sap.com/docs/SAP_CONCUR/f959944ebe30460dbe11e7ccbec19319/188ab11d6f0910148aeadacb5c6cb0d4.html",["ICS","financial posting"],2,15),
+HR("int","SAP ERP & S/4HANA","howto","🧭","Cost objects into a connected list","SAP cost objects for allocations.",["New clients map ORG_UNIT_1–4 to System, Company, Cost Object Type and Cost Object ID.","Existing clients map the list to the fields they already use for cost objects.","Set it up under Forms and Fields › Connected List Definitions."],"https://help.sap.com/docs/sap-concur/sap-integration-with-concur-solutions-for-sap-s-4hana-cloud-setup-guide/source-data-replication-configuration",["connected list","cost object"],3,20),
+HR("int","APIs & extracts","howto","📋","List import with concur_standard.xml","Load connected list data.",["Each level of the connected list must be its own record in the file.","Add or delete items only at the bottom of a list tied to a hierarchy; never add or remove a level."],"https://help.sap.com/docs/SAP_CONCUR/8b3ff91b77d94c27a9a3132293deaf45/497904858cde41118edba3d142bd3664.html",["list import","connected list"],3,15),
+HR("int","HR integration","concept","📇","Employee import record types","100, 300, 305, 310, 350 and the rest.",["100 settings, 300/305 employee, 310 travel-only primary fields, 315 SAP global ID, 350 travel addendum, 360 invoice, 650 card accounts, 700/710/750 approvers.","Use 320 on its own to change employee IDs.","Since August 2023 passwords in the import are ignored; new users get a random password."],"https://help.sap.com/docs/sap-concur/employee-import-user-guide-for-concur-standard-edition/step-1-creating-import-data-file",["305","350","employee import"],2,15),
+HR("int","HR integration","concept","📊","User Import spreadsheet limits","1,000 rows per file.",["The User Import takes up to 1,000 records per spreadsheet; split bigger loads.","Login ID must contain @ and be unique across all SAP Concur products.","Employee ID is required when Expense User or Invoice User is ticked."],"https://help.sap.com/doc/7d29bbe39d844af8bd37f897455710e8/2021_08/en-US/c466a3cc51c310159b95dbec7b7c1d77.html",["user import","limits"],1,10),
+HR("int","APIs & extracts","howto","🧾","Add CFDI fields to the SAE (Mexico)","Receipt UUID and supplier tax ID.",["Two fields can be added: Report Entry XML Receipt UUID and Report Entry XML Receipt Supplier Tax ID."],"https://help.sap.com/docs/concur-expense/concur-expense-professional-edition-administration-guides/step-2-optional-modify-standard-accounting-extract-sae",["CFDI","Mexico","SAE"],2,5,"Professional"),
+/* ---- Budget ---- */
+HR("exp","Budget","howto","💰","Set up Budget step by step","Roles, fiscal calendar, items.",["Assign budget roles.","Create the fiscal calendar (years and periods).","Optional: budget categories, custom fields, manager hierarchy.","Create budget items with fiscal year, owner and currency."],"https://help.sap.com/docs/SAP_CONCUR/c9d0254de572452ca19405defa6021b2/9863c80371371014b1b8a2f66f04ca50.html",["budget","fiscal calendar"],2,20),
+HR("exp","Budget","concept","🎯","Budget tracking fields","Match spend to the right budget.",["Tracking fields are cost objects or org units (cost center, project, department) used to match spend to a budget.","Set them up after the fiscal calendar; they are optional."],"https://help.sap.com/docs/sap-concur/budget-admin-guide/budget-tracking-fields?version=2026_09&q=budget",["tracking fields"],2,10),
+HR("exp","Budget","concept","💳","How card transactions count against budget","Spent vs pending buckets.",["Card transactions and unsubmitted card expenses count as Spent straight away.","Out-of-pocket report amounts move from Pending to Spent when the processor approves."],"https://help.sap.com/docs/sap-concur/budget-admin-guide/credit-card-transactions-concur-expense-only?version=2026_09&q=budget",["spent","pending"],2,10),
+HR("exp","Budget","concept","👤","Budget roles","Administrator, approver, owner.",["Budget Administrator configures calendar, categories, tracking fields, items and settings but cannot see actuals.","Budget Approver/Manager approves and views dashboards; Budget Owner owns and views budgets.","Assign them in User Permissions on the Expense, Invoice or Request tab."],"https://help.sap.com/docs/CONCUR_INVOICE/f6cac210d2004057946defeb9cd6bc1b/c248ae7043324eab8157bb4d21630954.html",["roles","budget"],1,5),
+HR("rep","Analysis & Intelligence","howto","🗓️","Fiscal calendar for reporting","Needed for reporting budgets.",["Administration › Expense or Invoice › Reporting Configuration › Fiscal Calendar tab.","Define it even if your fiscal year is the calendar year, or reporting budgets won't work."],"https://help.sap.com/doc/a42953e63bbd46e9a503f6bebbaf7083/2022_02/en-GB/1aed17ac53bc4c3ea8b376f26361d72f.html",["fiscal calendar","reporting budget"],2,10)
+].forEach(a=>ARTICLES.push(a));
+
 </script>
 <script id="cw-app">
 /* SAP Concur Consultant Wiki: app logic. Reuses the existing v3 shell classes (v3-top, v3-nav, v3-hub, gocard, itBox, sv-sheet, v3-sheet). */
@@ -3151,7 +3225,7 @@ function go(tab){
  S.tab=tab;navCur();H.classList.remove("v3-insec");
  if(tab==="explore"){H.classList.add("v3-hub");S.sec=null;renderHub();setTitle("Concur <i>Wiki</i>");window.scrollTo(0,0);setHash("explore");return}
  H.classList.remove("v3-hub");
- if(tab==="plan"){showSec("s-weekend");setTitle("Session <i>planner</i>");renderPlan();setHash("plan")}
+ if(tab==="plan"){showSec("s-weekend");setTitle("Session <i>plan</i>");renderPlan();setHash("plan")}
  else{if(!TM.includes(S.f.p)){S.f={p:S.solveP||"exp",k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value=""}showSec("s-go");setTitle(esc(PRODUCTS[S.f.p].n));renderGo();setHash("")}
 }
 function openSec(id,title){S.tab="explore";navCur();H.classList.remove("v3-hub");H.classList.add("v3-insec");showSec(id);setTitle(title)}
@@ -3514,27 +3588,34 @@ function renderPlan(){
  +'<div class="chips it-sty wk-circ" style="--n:'+circN(PKEYS.length)+'"><span>Focus</span>'+PKEYS.map(k=>'<button type="button" class="chip'+(P.focus.includes(k)?" on":"")+'" data-a="foc" data-v="'+k+'" aria-label="'+esc(PRODUCTS[k].n)+'">'+circ(PRODUCTS[k].ic,esc(PRODUCTS[k].n))+'</button>').join("")+'</div>'
  +'<div class="chips it-sty wk-circ" style="--n:4"><span>Level</span>'+[0,1,2,3].map(l=>'<button type="button" class="chip'+(P.lvl===l?" on":"")+'" data-a="lvl" data-v="'+l+'" aria-label="'+(l?LV[l]:"Any level")+'">'+circ(LV_IC[l],l?LV[l]:"Any")+'</button>').join("")+'</div>'
  +'<p class="it-ss">Focus and level shape Surprise me and the suggested plans.</p></div></div>';
+ const done=P.items.filter(x=>x.done).length,left=P.items.filter(x=>!x.done).reduce((t,x)=>t+x.m,0),fit=Math.min(100,Math.round(tot/max*100)),pct=P.items.length?Math.round(done/P.items.length*100):0;
+ if(P.items.length)h+='<div class="wk-prog"><div class="wk-pr"><b>'+done+'<small>/'+P.items.length+'</small></b><span>steps done</span></div><div class="wk-pr"><b>'+fmtM(left)+'</b><span>left · ends '+addMin(P.start,tot)+'</span></div><div class="wk-pr'+(tot>max?' over':'')+'"><b>'+(tot>max?'+'+fmtM(tot-max):fmtM(max-tot))+'</b><span>'+(tot>max?'over '+MODES[P.mode].n.toLowerCase():'free in '+MODES[P.mode].n.toLowerCase())+'</span></div><div class="wk-bars"><div class="wk-bar" title="Progress"><i style="width:'+pct+'%"></i></div><div class="wk-bar fit'+(tot>max?' over':'')+'" title="Time used"><i style="width:'+fit+'%"></i></div></div></div>';
+ if(!P.items.length)h+=SUGS();
  h+='<div class="pnt-top"'+(P.items.length?"":" hidden")+'><button type="button" class="btn alt it-clr" data-a="clear">🗑 Clear this session</button></div>';
  h+='<div class="it-tl">';
  if(!P.items.length)h+='<p class="it-empty">Nothing planned yet. Tap Add to plan, pick a suggested plan below, or press ＋ on any article.</p>';
  let t=P.start;
+ const nx=P.items.findIndex(x=>!x.done);
  P.items.forEach((it,i)=>{const x=ref(it.r);if(!x)return;
-  h+='<div class="it-st"><div class="it-tp"><span class="it-t">'+t+' <i>→ '+addMin(t,it.m)+'</i></span></div><div class="it-r"><span class="it-dr"><button type="button" data-a="dm" data-i="'+i+'" aria-label="Shorter">−</button><b>'+fmtM(it.m)+'</b><button type="button" data-a="dp" data-i="'+i+'" aria-label="Longer">+</button></span><button type="button" class="it-x" data-a="rm" data-i="'+i+'" aria-label="Remove">✕</button></div>'
-  +'<div class="it-b"><b>'+x.ic+' '+esc(x.t)+'</b><small>'+esc(x.meta)+'</small><div class="it-ctl">'+(x.learn?'<a class="it-go" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open course</a>':'<a class="it-go" href="#a/'+x.r+'" data-open="'+x.r+'">Open</a>')+'<button type="button" class="it-x" data-a="up" data-i="'+i+'" aria-label="Move up"'+(i?"":" disabled")+'>↑</button><button type="button" class="it-x" data-a="dn" data-i="'+i+'" aria-label="Move down"'+(i<P.items.length-1?"":" disabled")+'>↓</button>'+(tot>max&&i===P.items.length-1?'<span class="it-hl" style="color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)">Over '+fmtM(max)+'</span>':"")+'</div></div></div>';
+  h+='<div class="it-st'+(it.done?' wk-done':'')+(i===nx?' wk-next':'')+'"><div class="it-tp"><button type="button" class="wk-chk" data-a="done" data-i="'+i+'" aria-pressed="'+!!it.done+'" aria-label="'+(it.done?'Mark as not done':'Mark as done')+'">'+(it.done?'✓':'')+'</button><span class="it-t">'+t+' <i>→ '+addMin(t,it.m)+'</i></span>'+'</div><div class="it-r"><span class="it-dr"><button type="button" data-a="dm" data-i="'+i+'" aria-label="Shorter">−</button><b>'+fmtM(it.m)+'</b><button type="button" data-a="dp" data-i="'+i+'" aria-label="Longer">+</button></span><button type="button" class="it-x" data-a="rm" data-i="'+i+'" aria-label="Remove">✕</button></div>'
+  +'<div class="it-b">'+(i===nx?'<em class="wk-nxt">Next up</em>':'')+'<b>'+x.ic+' '+esc(x.t)+'</b><small>'+esc(x.meta)+'</small><div class="it-ctl">'+(x.learn?'<a class="it-go" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open course</a>':'<a class="it-go" href="#a/'+x.r+'" data-open="'+x.r+'">Open</a>')+'<button type="button" class="it-x" data-a="up" data-i="'+i+'" aria-label="Move up"'+(i?"":" disabled")+'>↑</button><button type="button" class="it-x" data-a="dn" data-i="'+i+'" aria-label="Move down"'+(i<P.items.length-1?"":" disabled")+'>↓</button>'+(tot>max&&i===P.items.length-1?'<span class="it-hl" style="color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)">Over '+fmtM(max)+'</span>':"")+'</div></div></div>';
   t=addMin(t,it.m)});
  h+='</div>';
  h+='<div class="it-bar pnt-bar"><button type="button" class="btn it-addbtn" data-a="open">＋ Add a step</button><button type="button" class="pnt-dice-b" data-a="dice">🎲 Surprise me</button></div>';
- h+='<div class="it-sugs big"><span class="it-sh">✨ Suggest a plan</span><p class="it-ss">Not sure where to start? Pick how long you have, or a goal, and the planner fills the session.</p>';
- h+='<div class="chips it-sty it-time"><span>By time</span>'+TIMES.map(x=>'<button type="button" class="chip" data-a="sugt" data-v="'+x.v+'" aria-label="'+x.n+'"><span class="ic">'+x.ic+'</span><span class="lb">'+x.n+'</span></button>').join("")+'</div>';
- const G={proj:["🚀","Projects",["golive","close","ics","travel","request","invoice"]],fix:["🛠️","Troubleshoot",["card","approve","vat","users"]],learn:["🎓","Learn",["admin","cert"]]};
- const mg=S.mg||"proj";
- h+='<div class="it-mood it-vb it-cards"><span class="it-mh">By goal</span><div class="pp-mnav" role="group">'+Object.entries(G).map(([k,[ic,n]])=>'<button type="button" data-mg="'+k+'" aria-current="'+(k===mg)+'"><span class="ic">'+ic+'</span><span class="lb">'+n+'</span></button>').join("")+'</div>';
- Object.entries(G).forEach(([k,[ic,n,vs]],gi)=>{h+='<div class="it-grp'+(k===mg?" act pp-open":"")+'" data-mg="'+k+'" role="group" aria-label="'+n+'" style="--pp-x:'+(16.67+gi*33.33)+'%"><small><i>'+ic+'</i> '+n+'</small><div class="chips" style="--gc:'+(vs.length<=4?vs.length:vs.length%3===0?3:4)+'">'+vs.map(v=>{const g=GOALS.find(x=>x.v===v);return '<button type="button" class="chip" data-a="sugg" data-v="'+v+'" aria-label="'+esc(g.n)+'"><span class="ic">'+g.ic+'</span><span class="lb">'+esc(g.n)+'</span></button>'}).join("")+'</div></div>'});
- h+='</div></div>';
- if(P.items.length)h+='<div class="it-act" style="margin-top:12px"><button type="button" class="btn alt" data-a="copy">📋 Copy as text</button><button type="button" class="btn alt" data-a="ics">📅 Add to calendar</button><button type="button" class="btn alt" data-a="print">🖨 Print</button></div>';
- h+='<div class="it-dock" id="itDock"><div class="dk-a"><span>'+MODES[P.mode].n+'</span><b>'+(tot?fmtM(tot):"0 min")+'</b><small>'+P.items.length+' '+(P.items.length===1?"step":"steps")+(tot?" · ends "+addMin(P.start,tot):"")+(tot>max?' · <span class="dk-sv" style="color:var(--bad)">over by '+fmtM(tot-max)+'</span>':tot?' · <span class="dk-sv">'+fmtM(max-tot)+' free</span>':"")+'</small></div></div>';
+ if(P.items.length)h+=SUGS();
+ if(P.items.length)h+='<div class="it-act" style="margin-top:12px"><button type="button" class="btn alt" data-a="copy">📋 Copy</button><button type="button" class="btn alt" data-a="ics">📅 Calendar</button><button type="button" class="btn alt" data-a="print">🖨 Print</button></div>';
+ if(P.items.length)h+='<div class="it-dock" id="itDock"><div class="dk-a"><span>'+MODES[P.mode].n+'</span><b>'+(tot?fmtM(tot):"0 min")+'</b><small>'+done+'/'+P.items.length+' done'+(tot?" · ends "+addMin(P.start,tot):"")+(tot>max?' · <span class="dk-sv" style="color:var(--bad)">over by '+fmtM(tot-max)+'</span>':tot?' · <span class="dk-sv">'+fmtM(max-tot)+' free</span>':"")+'</small></div></div>';
  $("itBox").innerHTML=h;
 }
+function SUGS(){const P=S.plan;let h='';
+  h+='<div class="it-sugs big"><span class="it-sh">✨ Suggest a plan</span><p class="it-ss">Not sure where to start? Pick how long you have, or a goal, and the planner fills the session.</p>';
+  h+='<div class="chips it-sty it-time"><span>By time</span>'+TIMES.map(x=>'<button type="button" class="chip" data-a="sugt" data-v="'+x.v+'" aria-label="'+x.n+'"><span class="ic">'+x.ic+'</span><span class="lb">'+x.n+'</span></button>').join("")+'</div>';
+ const G={proj:["🚀","Projects",["golive","close","ics","travel","request","invoice"]],fix:["🛠️","Troubleshoot",["card","approve","vat","users"]],learn:["🎓","Learn",["admin","cert"]]};
+ const mg=S.mg||"proj",goff=!!P.goalsOff,mgOff=!!S.mgOff;
+  h+='<div class="it-mood it-vb it-cards'+(goff?' wk-goff':'')+'"><div class="wk-gh"><span class="it-mh">By goal</span><button type="button" class="hh-sw wk-gsw" data-a="gtog" role="switch" aria-checked="'+!goff+'" aria-label="Show goal icons"><i></i></button></div>'+(goff?'':'<div class="pp-mnav" role="group">'+Object.entries(G).map(([k,[ic,n]])=>'<button type="button" data-mg="'+k+'" aria-current="'+(k===mg&&!mgOff)+'"><span class="ic">'+ic+'</span><span class="lb">'+n+'</span></button>').join("")+'</div>');
+ Object.entries(G).forEach(([k,[ic,n,vs]],gi)=>{if(goff)return;h+='<div class="it-grp'+(k===mg&&!mgOff?" act pp-open":"")+'" data-mg="'+k+'" role="group" aria-label="'+n+'" style="--pp-x:'+(16.67+gi*33.33)+'%"><small><i>'+ic+'</i> '+n+'</small><div class="chips" style="--gc:'+(vs.length<=4?vs.length:vs.length%3===0?3:4)+'">'+vs.map(v=>{const g=GOALS.find(x=>x.v===v);return '<button type="button" class="chip" data-a="sugg" data-v="'+v+'" aria-label="'+esc(g.n)+'"><span class="ic">'+g.ic+'</span><span class="lb">'+esc(g.n)+'</span></button>'}).join("")+'</div></div>'});
+  h+='</div></div>';
+ return h}
 function suggest(ids,max){
  const out=[];let t=0;
  ids.forEach(r=>{const x=ref(r);if(!x)return;if(t+x.m>max&&out.length)return;out.push({r,m:x.m});t+=x.m});
@@ -3547,7 +3628,7 @@ function bindPlan(){
   if(e.target.closest(".pp-h")){S.ppOpen=!S.ppOpen;renderPlan();return}
   if(e.target.closest("#plftog")){openPick();return}
   if(e.target.closest("#plfMagic")){dice();return}
-  const m=e.target.closest(".pp-mnav button");if(m){S.mg=m.dataset.mg;renderPlan();return}
+  const m=e.target.closest(".pp-mnav button");if(m){if(S.mg===m.dataset.mg||(!S.mg&&m.dataset.mg==="proj"))S.mgOff=!S.mgOff;else{S.mg=m.dataset.mg;S.mgOff=false}renderPlan();return}
   const b=e.target.closest("[data-a]");if(!b)return;
   const P=S.plan,a=b.dataset.a,v=b.dataset.v,i=+b.dataset.i;
   if(a==="mode"){P.mode=v}
@@ -3556,6 +3637,8 @@ function bindPlan(){
   else if(a==="dm"){P.items[i].m=Math.max(5,P.items[i].m-5)}
   else if(a==="dp"){P.items[i].m=Math.min(480,P.items[i].m+5)}
   else if(a==="rm"){P.items.splice(i,1)}
+  else if(a==="done"){P.items[i].done=!P.items[i].done;if(P.items.length&&P.items.every(x=>x.done))toast("Session complete 🎉")}
+  else if(a==="gtog"){P.goalsOff=!P.goalsOff}
   else if(a==="up"&&i>0){[P.items[i-1],P.items[i]]=[P.items[i],P.items[i-1]]}
   else if(a==="dn"&&i<P.items.length-1){[P.items[i+1],P.items[i]]=[P.items[i],P.items[i+1]]}
   else if(a==="clear"){P.items=[];toast("Session cleared")}
