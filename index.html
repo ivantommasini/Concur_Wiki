@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32.0' cy='32.0' r='31' fill='%23f2ead0'/%3E%3Cg transform='translate%2832.0 32.0%29 scale%281.65%29 translate%28-12 -12%29' fill='none' stroke='%230d0d0b' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32.0' cy='32.0' r='31' fill='%230b7a74'/%3E%3Cg transform='translate%2832.0 32.0%29 scale%281.65%29 translate%28-12 -12%29' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Concur Wiki","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Ivan Tommasini"},"inLanguage":"en"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1794,18 +1794,13 @@ html.v3.v3 #itBox .it-sugs .it-sty.it-time{display:grid!important;grid-template-
 html.v3.v3 #itBox .it-sugs .it-sty.it-time>span{grid-column:1/-1!important;justify-self:stretch!important}
 html.v3.v3 #itBox .it-mood .pp-mnav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-items:center!important}
 html.v3.v3 #itBox .it-mood .it-grp .chips{justify-content:center!important}
-#v3-sheet .v3-li{display:flex;align-items:center;justify-content:space-between;gap:14px}
-#v3-sheet .v3-li .v3-li-l{flex:1;min-width:0}
-#v3-sheet .v3-li .v3-tx{display:flex;flex-direction:column;gap:2px}
-#v3-sheet .v3-li .sv-clr{margin:0;flex:none}
-#v3-sheet .v3-th{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .wk-gl,.wk-news{padding:14px 16px}
 #s-news .wk-grp,#s-ta .wk-grp{margin-top:26px!important}
-html.v3.v3 #v3-sheet .v3-li{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;grid-template-columns:none!important}
-html.v3.v3 #v3-sheet .v3-li .v3-li-l,html.v3.v3 #v3-sheet .v3-li .v3-tx{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
-html.v3.v3 #v3-sheet .v3-li .v3-tx>span{white-space:normal!important;width:auto!important}
 html.v3.v3 #itBox .it-grp .chips{justify-content:center!important}
 html.v3.v3 #itBox .it-mood .it-grp.pp-open .chips{grid-template-columns:repeat(var(--gc,4),minmax(0,1fr))!important;max-width:calc(var(--gc,4) * 96px);margin-inline:auto;width:100%}
+/* Solve button = the logo, always in Mono teal */
+html.v3 #v3-nav .v3-orb{background:#0b7a74!important;color:#ffffff!important;box-shadow:0 12px 26px -8px rgba(11,122,116,.9),0 0 0 5px var(--bg)!important}
+html.v3 #v3-tmenu .tm-n{display:block!important;font-style:normal!important;font-weight:800!important;color:var(--text)!important;margin-bottom:1px}
 @media print{.wk-sl-tabs,.wk-sl-nav{display:none!important}.wk-sl-track{display:block!important;overflow:visible!important}.wk-slide{min-height:0}}
 @media print{#v3-top,#v3-nav,#plfRow,.pp-set,.it-bar,.it-sugs,.it-act,.pnt-top,.it-dock,.it-dr button,.it-x,.it-go{display:none!important}html,body{background:#fff!important;color:#000!important}}
 </style>
@@ -3025,7 +3020,7 @@ function go(tab){
  if(tab==="explore"){H.classList.add("v3-hub");S.sec=null;renderHub();setTitle("Concur <i>Wiki</i>");window.scrollTo(0,0);setHash("explore");return}
  H.classList.remove("v3-hub");
  if(tab==="plan"){showSec("s-weekend");setTitle("Session <i>planner</i>");renderPlan();setHash("plan")}
- else{if(!TM.includes(S.f.p)){S.f={p:S.solveP||"exp",k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value=""}showSec("s-go");setTitle(esc(PRODUCTS[S.f.p].n)+" <i>solutions</i>");renderGo();setHash("")}
+ else{if(!TM.includes(S.f.p)){S.f={p:S.solveP||"exp",k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value=""}showSec("s-go");setTitle(esc(PRODUCTS[S.f.p].n)+(S.f.t==="top"?" <i>top 10</i>":" <i>solutions</i>"));renderGo();setHash("")}
 }
 function openSec(id,title){S.tab="explore";navCur();H.classList.remove("v3-hub");H.classList.add("v3-insec");showSec(id);setTitle(title)}
 function searchAll(q){S.f={p:"all",pp:"all",k:"all",q:q||"",t:"all"};$("goQ").value=q||"";openSec("s-go","Search <i>everything</i>");renderGo()}
@@ -3035,7 +3030,7 @@ function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+l
 const TM=["exp","trv","inv","req"];
 function renderTm(){
  const n=k=>ARTICLES.filter(a=>a.p===k).length;
- $("v3-tmenu").innerHTML='<div class="v3-dim" data-tmx="1"></div><div class="tm-pane" role="menu" aria-label="Solve by product"><div class="tm-grid">'+TM.map(k=>'<button type="button" role="menuitem" data-tmp="'+k+'"'+(S.tab==="tonight"&&S.sec==="s-go"&&S.f.p===k?' class="on"':"")+'><span class="v3-ic">'+tileIc(k)+'</span><b>'+esc(PRODUCTS[k].n)+'</b><small>'+(ARTICLES.some(a=>a.p===k&&a.top)?'Top 10 solutions':n(k)+' articles')+'</small></button>').join("")+'</div></div>';
+ $("v3-tmenu").innerHTML='<div class="v3-dim" data-tmx="1"></div><div class="tm-pane" role="menu" aria-label="Solve by product"><div class="tm-grid">'+TM.map(k=>'<button type="button" role="menuitem" data-tmp="'+k+'"'+(S.tab==="tonight"&&S.sec==="s-go"&&S.f.p===k?' class="on"':"")+'><span class="v3-ic">'+tileIc(k)+'</span><b>'+esc(PRODUCTS[k].n)+'</b><small><em class="tm-n">'+n(k)+' articles</em>'+(ARTICLES.some(a=>a.p===k&&a.top)?'Top 10 solutions':'')+'</small></button>').join("")+'</div></div>';
 }
 function toggleTm(){H.classList.contains("v3-tm")?closeTm():openTm()}
 function openTm(){if(S.tab!=="tonight")go("tonight");renderTm();H.classList.add("v3-tm")}
@@ -3043,7 +3038,7 @@ function closeTm(){H.classList.remove("v3-tm")}
 document.addEventListener("click",e=>{
  if(e.target.closest("[data-tmx]")){closeTm();return}
  const b=e.target.closest("[data-tmp]");if(!b)return;
- closeTm();S.solveP=b.dataset.tmp;LS.set("cw-solve",S.solveP);S.f={p:b.dataset.tmp,k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value="";go("tonight");
+ closeTm();S.solveP=b.dataset.tmp;LS.set("cw-solve",S.solveP);S.f={p:b.dataset.tmp,k:"all",q:"",t:ARTICLES.some(a=>a.p===b.dataset.tmp&&a.top)?"top":"all"};const q=$("goQ");if(q)q.value="";go("tonight");
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H.classList.contains("v3-tm"))closeTm()});
 
@@ -3255,20 +3250,96 @@ document.addEventListener("click",e=>{
  const ln=e.target.closest("[data-ln]");if(ln){renderLearn(ln.dataset.ln);setTitle(LT[ln.dataset.ln])}
 });
 
-/* ---------- settings (themes) ---------- */
-const THEMES={day:[["sky","Teal day","#eef7f7","#0b7a74"],["rose","Rose day","#fbf1f3","#b8325a"],["light","Amber day","#f2f3f6","#eaa63a"]],night:[["monovltava","Mono teal","#000000","#0b7a74"],["mono","Mono ink","#000000","#f2ead0"],["rosenight","Mono rose","#000000","#ff7a9c"]]};
+/* ---------- settings (same layout as the original app) ---------- */
+const THEMES={day:[["sky","Vltava","#eef7f7","#0b7a74"],["rose","Rose","#fbf1f3","#b8325a"],["charles","Charles Bridge","#efe6d6","#b5532f"]],night:[["mono","Mono Ink","#000000","#f2ead0"],["monovltava","Mono Vltava","#000000","#0b7a74"],["rosenight","Mono Rose","#000000","#ff7a9c"]]};
+const ZQ=[.7,.85,1,1.15];let ZI=ZQ.indexOf(+LS.get("cw-zoom",1));if(ZI<0)ZI=2;
+function applyZoom(){document.documentElement.style.zoom=ZQ[ZI]===1?"":ZQ[ZI];LS.set("cw-zoom",ZQ[ZI]);const z=$("zm");if(z)z.innerHTML='<button type="button" class="zo" data-z="o" aria-label="Page size">Aa</button><span class="zc" style="display:contents"><button type="button" data-z="-" aria-label="Zoom out"'+(ZI===0?" disabled":"")+'>−</button><button type="button" class="zv" data-z="0" aria-label="Reset zoom">'+Math.round(ZQ[ZI]*100)+'%</button><button type="button" data-z="+" aria-label="Zoom in"'+(ZI===ZQ.length-1?" disabled":"")+'>+</button></span>'}
+const ico=(p,n)=>'<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 function openSettings(){
  const s=$("v3-sheet"),cur=H.dataset.theme;
- const row=(k,arr)=>'<p class="v3-lab">'+k+'</p><div class="v3-th">'+arr.map(([v,n,a,b])=>'<button type="button" data-th3="'+v+'" aria-pressed="'+(cur===v)+'"><span class="v3-sw" style="--a:'+a+';--b:'+b+'"></span><span>'+n+'</span></button>').join("")+'</div>';
- s.innerHTML='<div class="v3-dim" data-cls="1"></div><div class="v3-pane"><span class="v3-grab"></span><div class="v3-sh"><b>Concur <i>Wiki</i></b><button type="button" class="v3-x v3-done" data-cls="1" aria-label="Close">'+SVG.close+'</button></div><div class="v3-grp"><p class="v3-lab" style="color:var(--text);font-size:13px;margin-bottom:2px">Theme</p>'+row("Day",THEMES.day)+row("Night",THEMES.night)+'</div><div class="v3-grp v3-list"><div class="v3-li"><span class="v3-li-l"><span class="v3-tx"><span>Clear my plan and saved items</span><small>Stored only in this browser.</small></span></span><button type="button" class="sv-clr" data-reset="1">Clear</button></div></div><p class="cap" style="margin:0">Independent consultant wiki. Not affiliated with or endorsed by SAP SE. SAP and SAP Concur are trademarks of SAP SE.</p></div>';
- s.classList.add("on");
+ const row=arr=>arr.map(([v,n,a,b])=>'<button type="button" data-th3="'+v+'" aria-pressed="'+(cur===v)+'"><span class="v3-sw" style="--a:'+a+';--b:'+b+'"></span><span>'+n+'</span></button>').join("");
+ s.innerHTML='<div class="v3-dim" data-cls="1"></div><div class="v3-pane"><span class="v3-grab"></span>'
+ +'<div class="v3-sh"><b>Concur <i>Wiki</i></b><button type="button" class="v3-x v3-done" data-cls="1" aria-label="Close">'+ico('<path d="M6 6l12 12M18 6L6 18"/>',18)+'</button></div>'
+ +'<div class="v3-grp"><p class="v3-lab" style="color:var(--text);font-size:13px;margin-bottom:2px">Theme</p><p class="v3-lab">Day</p><div class="v3-th" data-k="day">'+row(THEMES.day)+'</div><p class="v3-lab">Night</p><div class="v3-th" data-k="night">'+row(THEMES.night)+'</div></div>'
+ +'<div class="v3-grp v3-list">'
+ +'<div class="v3-li" id="sheet-zm"><span class="v3-li-l"><b style="font:800 15px var(--f-display);width:20px;text-align:center">Aa</b><span class="v3-tx"><span>Zoom page</span><small>Make everything bigger or smaller.</small></span></span><div id="zm"></div></div>'
+ +'<div class="v3-li" id="sheet-news"><span class="v3-li-l">'+ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/>',20)+'<span class="v3-tx"><span>Latest news alerts</span><small>Get a notice when new SAP Concur updates and release notes are added. Install the app on your phone (Add to Home Screen) to get it as a phone notification.</small></span></span><button type="button" class="hh-sw" id="newsSw" role="switch" aria-checked="'+(LS.get("cw-newsalert",0)?"true":"false")+'" aria-label="Latest news alerts"><i></i></button></div>'
+ +(STANDALONE?'':'<button type="button" class="v3-li" id="sheet-inst"><span class="v3-li-l"><span aria-hidden="true" style="width:20px;text-align:center;font-size:17px">\uD83D\uDCF2</span><span>Install the app</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button>')
+ +'<button type="button" class="v3-li v3-src" data-hub="learn:hub"><span class="v3-li-l">'+ico('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',20)+'<span>Sources</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button></div>'
+ +'<div id="sheet-a" hidden></div></div>';
+ applyZoom();s.classList.add("on");
 }
 document.addEventListener("click",e=>{
- const s=$("v3-sheet");if(!s)return;
+ const s=$("v3-sheet");if(!s||!s.classList.contains("on"))return;
  if(e.target.closest("[data-cls]")){s.classList.remove("on");return}
  const t=e.target.closest("[data-th3]");if(t){H.dataset.theme=t.dataset.th3;LS.set("cw-theme",t.dataset.th3);s.querySelectorAll("[data-th3]").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
- if(e.target.closest("[data-reset]")){S.saved.clear();saveSaved();S.plan.items=[];savePlan();s.classList.remove("on");refreshCards();toast("Cleared")}
+ const z=e.target.closest("#zm button");if(z&&!z.disabled){const k=z.dataset.z;ZI=k==="-"?Math.max(0,ZI-1):k==="+"?Math.min(ZQ.length-1,ZI+1):k==="0"?2:ZI;applyZoom();return}
+ if(e.target.closest("#newsSw")){toggleNewsAlerts();return}
+ if(e.target.closest("#sheet-inst")){s.classList.remove("on");doInstall();return}
+ if(e.target.closest(".v3-src")){s.classList.remove("on");renderLearn("hub");openSec("s-learn",LT.hub)}
 });
+document.addEventListener("keydown",e=>{const s=$("v3-sheet");if(e.key==="Escape"&&s&&s.classList.contains("on"))s.classList.remove("on")});
+/* ---------- latest news alerts ---------- */
+const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const newest=()=>NEWS.reduce((m,n)=>n[0]>m?n[0]:m,"");
+async function notify(title,body){
+ try{if("serviceWorker" in navigator){const r=await navigator.serviceWorker.getRegistration();if(r){await r.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png",tag:"cw-news",data:{url:location.href.split("#")[0]+"#news"}});return true}}}catch(e){}
+ try{const n=new Notification(title,{body,icon:"icon-192.png",tag:"cw-news"});n.onclick=()=>{window.focus();openNews()};return true}catch(e){return false}
+}
+function openNews(){renderNews();openSec("s-news","What's <i>new</i>")}
+function setSw(on){const b=$("newsSw");if(b&&b.setAttribute)b.setAttribute("aria-checked",on?"true":"false")}
+async function toggleNewsAlerts(){
+ const on=!LS.get("cw-newsalert",0);
+ if(on){
+  if(!("Notification" in window)){toast("This browser can't show notifications. Install the app first.");return}
+  let p=Notification.permission;if(p==="default"){try{p=await Notification.requestPermission()}catch(e){}}
+  if(p!=="granted"){setSw(false);toast("Notifications are blocked. Allow them in your browser settings.");return}
+  LS.set("cw-newsalert",1);if(!LS.get("cw-newsseen",""))LS.set("cw-newsseen",newest());setSw(true);
+  notify("Concur Wiki alerts are on","You'll get a notice when new SAP Concur updates are added.");
+ }else{LS.set("cw-newsalert",0);setSw(false);toast("News alerts off")}
+}
+async function checkNews(list){
+ if(!LS.get("cw-newsalert",0)||!("Notification" in window)||Notification.permission!=="granted")return;
+ const seen=LS.get("cw-newsseen","");const fresh=(list||NEWS).filter(n=>n[0]>seen).sort((a,b)=>a[0]<b[0]?1:-1);
+ if(!fresh.length)return;
+ LS.set("cw-newsseen",fresh[0][0]);
+ await notify(fresh.length>1?fresh.length+" new SAP Concur updates":"New: "+fresh[0][1]+" update",fresh[0][2]+(fresh.length>1?" (and "+(fresh.length-1)+" more)":""));
+}
+/* while the app is open, look for a newer published version every hour */
+async function pollNews(){
+ if(!LS.get("cw-newsalert",0)||!/^https?:$/.test(location.protocol)||document.hidden)return;
+ try{const t=await (await fetch(location.pathname,{cache:"no-store"})).text();const m=t.match(/const NEWS=\[([\s\S]*?)\n\];/);if(!m)return;
+  const list=[...m[1].matchAll(/\["(\d{4}-\d\d-\d\d)","((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)"/g)].map(x=>[x[1],x[2],x[3]]);checkNews(list)}catch(e){}
+}
+if(location.hash==="#news")setTimeout(openNews,300);
+
+/* ---------- install the app: banner, guide and settings row ---------- */
+let BIP=null;const INSTDIS="cw-instdis";
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;H.classList.add("can-install")});
+const UA=navigator.userAgent,ISIOS=/iphone|ipad|ipod/i.test(UA)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,INAPP=/FBAN|FBAV|Instagram|Line\/|TikTok|Snapchat|MicroMessenger|; wv\)|GSA\//i.test(UA);
+const PLAT=INAPP?"inapp":ISIOS?"ios":/android/i.test(UA)?"android":/Safari/.test(UA)&&!/Chrome|Chromium|Edg|OPR/.test(UA)?"macsafari":"desktop";
+const STEPS={ios:["Tap the Share button","Scroll down and tap “Add to Home Screen”","Tap “Add”"],android:["Tap the ⋮ menu in your browser","Tap “Install app” or “Add to Home screen”","Tap “Install”"],desktop:["Click the install icon at the right end of the address bar","Click “Install”"],macsafari:["In Safari, choose File, then “Add to Dock”"],inapp:[]};
+const SHARE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function closeGuide(){const g=$("instGuide");if(g&&g.remove)g.remove()}
+function instGuide(){
+ closeGuide();const st=STEPS[PLAT]||[],d=document.createElement("div");d.id="instGuide";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+ const list=st.length?'<ol class="ig-s">'+st.map((x,i)=>'<li><i>'+(i+1)+'</i><span>'+(PLAT==="ios"&&i===0?SHARE+" ":"")+esc(x)+'</span></li>').join("")+'</ol>':'<p class="ig-p">This in-app browser can\'t install apps. Open this page in Chrome or Safari first.</p>';
+ d.innerHTML='<div class="ig-c"><button type="button" class="ig-x" aria-label="Close">×</button><img src="icon-192.png" alt="" width="56" height="56"><h2>Install Concur Wiki</h2><p class="ig-p">Takes about 10 seconds. Free, no app store.</p>'+list+(PLAT==="inapp"?'<div class="ig-a"><button type="button" class="ig-cp">Copy link</button></div>':'')+(st.length?'<p class="ig-e">Then open Concur Wiki from your home screen.</p>':'')+(location.protocol==="file:"?'<p class="ig-p">Installing works only from the web link of the hosted app, not from a downloaded file.</p>':'')+'<button type="button" class="ig-ok">Got it</button></div>'+(PLAT==="ios"&&/iphone|ipod/i.test(UA)?'<div class="ig-ar" aria-hidden="true">↓</div>':'');
+ d.addEventListener("click",async e=>{if(e.target.closest(".ig-x,.ig-ok")||e.target===d){closeGuide();return}const c=e.target.closest(".ig-cp");if(c){let ok=false;try{await navigator.clipboard.writeText(location.href.split("#")[0]);ok=true}catch(x){}c.textContent=ok?"✓ Link copied":location.href.split("#")[0]}});
+ document.body.appendChild(d);const ok=d.querySelector(".ig-ok");ok&&ok.focus();
+}
+async function doInstall(){if(BIP){const p=BIP;BIP=null;try{p.prompt();await p.userChoice}catch(e){instGuide()}return}instGuide()}
+let IB=null;
+function instBanner(){
+ if(STANDALONE)return;IB=document.createElement("div");IB.id="instBanner";IB.setAttribute("role","region");IB.hidden=true;
+ IB.innerHTML='<img src="icon-192.png" alt="" width="44" height="44"><div class="ib-t"><b>Add Concur Wiki to your home screen</b><span>Free · One tap · Works offline</span></div><button type="button" class="ib-go">Install</button><button type="button" class="ib-x" aria-label="Close">×</button>';
+ document.body.appendChild(IB);
+ IB.querySelector(".ib-go").onclick=()=>{IB.hidden=true;doInstall()};
+ IB.querySelector(".ib-x").onclick=()=>{IB.hidden=true;LS.set(INSTDIS,Date.now())};
+ if(Date.now()-(+LS.get(INSTDIS,0)||0)>7*864e5&&matchMedia("(max-width:820px)").matches)setTimeout(()=>{if(IB)IB.hidden=false},5000);
+}
+addEventListener("appinstalled",()=>{if(IB)IB.hidden=true;const t=document.createElement("div");t.id="instToast";t.textContent="✓ Concur Wiki is on your home screen!";document.body.appendChild(t);setTimeout(()=>t.remove(),3500)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGuide()});
 
 /* ---------- Plan your session ---------- */
 function planTotal(){return S.plan.items.reduce((t,i)=>t+i.m,0)}
@@ -3392,13 +3463,14 @@ function refreshPick(first){
 
 /* ---------- boot ---------- */
 function boot(){
- const th=LS.get("cw-theme",null);if(th)H.dataset.theme=th;S.solveP=LS.get("cw-solve","exp");S.f={p:S.solveP,k:"all",q:"",t:"all"};
+ const th=LS.get("cw-theme",null);if(th)H.dataset.theme=th;if(ZQ[ZI]!==1)document.documentElement.style.zoom=ZQ[ZI];S.solveP=LS.get("cw-solve","exp");S.f={p:S.solveP,k:"all",q:"",t:"all"};
  shell();bindGo();bindHub();bindPlan();
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==="plan")go("plan");else if(h==="explore")go("explore");else go("tonight");
  if(h.startsWith("a/")&&BYID[h.slice(2)])openArticle(h.slice(2));
  window.addEventListener("hashchange",()=>{const k=decodeURIComponent(location.hash.slice(1));if(k.startsWith("a/")&&BYID[k.slice(2)])openArticle(k.slice(2))});
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+ instBanner();setTimeout(checkNews,1500);setInterval(pollNews,36e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollNews()});
 }
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot):boot();
 })();
