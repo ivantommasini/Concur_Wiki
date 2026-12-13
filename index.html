@@ -3422,7 +3422,7 @@ function bindSlides(card){
  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();set(S.slide+1)}if(e.key==="ArrowLeft"){e.preventDefault();set(S.slide-1)}});
  tr.scrollLeft=(S.slide||0)*tr.clientWidth;mark(S.slide||0);requestAnimationFrame(()=>fit(S.slide||0));window.addEventListener("resize",()=>fit(S.slide||0));
 }
-function closeSheet(sh){sh.hidden=true;if(!document.querySelector(".sv-sheet:not([hidden])"))H.classList.remove("sv-open");if(sh.id==="artSheet")setHash(S.tab==="plan"?"plan":S.tab==="explore"?"explore":"")}
+function closeSheet(sh){window.__hashMute=Date.now();sh.hidden=true;if(!document.querySelector(".sv-sheet:not([hidden])"))H.classList.remove("sv-open");if(sh.id==="artSheet")setHash(S.tab==="plan"?"plan":S.tab==="explore"?"explore":"")}
 document.addEventListener("click",e=>{
  const x=e.target.closest("[data-x]");if(x){closeSheet(x.closest(".sv-sheet"));return}
  if(e.target.classList&&e.target.classList.contains("sv-sheet")){closeSheet(e.target);return}
@@ -3799,6 +3799,7 @@ function ovWatch(){if(POPPING)return;const now=anyOv();
  OVWAS=now}
 new MutationObserver(()=>setTimeout(ovWatch,0)).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class","hidden"],childList:true});
 addEventListener("popstate",()=>{
+ window.__hashMute=Date.now();
  if(OVSKIP){OVSKIP--;return}
  POPPING=true;setTimeout(()=>{POPPING=false},30);
  if(anyOv()){const o=OVS.find(([x])=>x());o[1]();setTimeout(()=>{if(anyOv()){try{history.pushState({cw:NAV.length,ov:1},"")}catch(e){}OVWAS=true}else OVWAS=false},0);return}
@@ -3812,7 +3813,7 @@ function boot(){
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==="plan")go("plan");else if(h==="explore")go("explore");else go("tonight");
  if(h.startsWith("a/")&&BYID[h.slice(2)])openArticle(h.slice(2));
- window.addEventListener("hashchange",()=>{const k=decodeURIComponent(location.hash.slice(1));if(k.startsWith("a/")&&BYID[k.slice(2)])openArticle(k.slice(2))});
+ window.addEventListener("hashchange",()=>{if(Date.now()-(window.__hashMute||0)<800)return;const k=decodeURIComponent(location.hash.slice(1));if(k.startsWith("a/")&&BYID[k.slice(2)]&&$("artSheet").hidden)openArticle(k.slice(2))});
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
  instBanner();setTimeout(checkNews,1500);setInterval(pollNews,36e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollNews()});
 }
