@@ -3020,7 +3020,7 @@ function go(tab){
  if(tab==="explore"){H.classList.add("v3-hub");S.sec=null;renderHub();setTitle("Concur <i>Wiki</i>");window.scrollTo(0,0);setHash("explore");return}
  H.classList.remove("v3-hub");
  if(tab==="plan"){showSec("s-weekend");setTitle("Session <i>planner</i>");renderPlan();setHash("plan")}
- else{if(!TM.includes(S.f.p)){S.f={p:S.solveP||"exp",k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value=""}showSec("s-go");setTitle(esc(PRODUCTS[S.f.p].n)+(S.f.t==="top"?" <i>top 10</i>":" <i>solutions</i>"));renderGo();setHash("")}
+ else{if(!TM.includes(S.f.p)){S.f={p:S.solveP||"exp",k:"all",q:"",t:"all"};const q=$("goQ");if(q)q.value=""}showSec("s-go");setTitle(esc(PRODUCTS[S.f.p].n));renderGo();setHash("")}
 }
 function openSec(id,title){S.tab="explore";navCur();H.classList.remove("v3-hub");H.classList.add("v3-insec");showSec(id);setTitle(title)}
 function searchAll(q){S.f={p:"all",pp:"all",k:"all",q:q||"",t:"all"};$("goQ").value=q||"";openSec("s-go","Search <i>everything</i>");renderGo()}
