@@ -4509,7 +4509,7 @@ function SUGS(){const P=S.plan;let h='';
  if(PG){G=PG.G;Object.keys(G).forEach(k=>{if(!G[k][2].length)delete G[k]})}
  const gsrc=PG?PG.name:"Default";const GK=Object.keys(G),gn=GK.length;let mg2=G[S.mg||"proj"]?(S.mg||"proj"):GK[0];
  const goff=false,mgOff=!!S.mgOff,mg=mg2;
-  h+='<div class="it-mood it-vb it-cards'+(goff?' wk-goff':'')+'"><div class="wk-gh"><span class="it-mh">By goal</span><span class="wk-gsrc'+(PG?' on':'')+'">'+esc(gsrc)+'</span></div>'+(goff?'':'<div class="pp-mnav" role="group" style="--mn:'+gn+'">'+Object.entries(G).map(([k,[ic,n]])=>'<button type="button" data-mg="'+k+'" aria-current="'+(k===mg&&!mgOff)+'"><span class="ic">'+ic+'</span><span class="lb">'+n+'</span></button>').join("")+'</div>');
+  h+='<div class="it-mood it-vb it-cards'+(goff?' wk-goff':'')+'"><div class="wk-gh"><span class="it-mh">By goal</span>'+(PG?'<span class="wk-gsrc on">'+esc(gsrc)+'</span>':'')+'</div>'+(goff?'':'<div class="pp-mnav" role="group" style="--mn:'+gn+'">'+Object.entries(G).map(([k,[ic,n]])=>'<button type="button" data-mg="'+k+'" aria-current="'+(k===mg&&!mgOff)+'"><span class="ic">'+ic+'</span><span class="lb">'+n+'</span></button>').join("")+'</div>');
  Object.entries(G).forEach(([k,[ic,n,vs]],gi)=>{if(goff)return;h+='<div class="it-grp'+(k===mg&&!mgOff?" act pp-open":"")+'" data-mg="'+k+'" role="group" aria-label="'+n+'" style="--pp-x:'+((gi+.5)*100/gn).toFixed(2)+'%"><small><i>'+ic+'</i> '+n+'</small><div class="chips" style="--gc:'+(vs.length<=4?vs.length:vs.length%3===0?3:4)+'">'+vs.map(v=>{const g=goalOf(v);return '<button type="button" class="chip" data-a="sugg" data-v="'+v+'" aria-label="'+esc(g.n)+'"><span class="ic">'+g.ic+'</span><span class="lb">'+esc(g.n)+'</span></button>'}).join("")+'</div></div>'});
   h+='</div></div>';
  return h}
@@ -4650,5 +4650,66 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boo
 })();
 
 </script>
+<style id="pvAlign">html.v3 #s-weekend .chips button.chip,html.v3 #s-weekend .chips button.chip:nth-child(n){animation:none!important;transform:none!important}html.v3 #s-weekend .it-sugs .it-sty.it-time,html.v3 #s-weekend .it-sugs .it-sty.it-goal{align-items:start!important}html.v3 #s-weekend .chips button.chip>.ic{transform:none}</style>
+<style id="pvNewsUi">
+#pvNewsBtn{transition:background .2s,color .2s,transform .2s}
+#pvNewsBtn[aria-expanded="true"]{background:#2ec4b6!important;color:#041715!important;transform:scale(1.06)}
+#pvNewsMenu{position:fixed!important;left:50%!important;right:auto!important;top:116px!important;transform:translateX(-50%)!important;width:min(330px,calc(100vw - 24px))!important;min-width:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:12px!important;border-radius:20px!important;background:var(--surface)!important;border:1px solid rgba(46,196,182,.35)!important;box-shadow:0 14px 34px #000a!important;z-index:95!important;animation:pvDrop .22s ease-out both}
+@keyframes pvDrop{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#pvNewsMenu[hidden]{display:none!important}
+#pvNewsMenu button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:96px!important;width:100%!important;padding:10px 8px!important;border:1px solid rgba(128,128,128,.25)!important;border-radius:16px!important;background:transparent!important;color:inherit!important;font:700 14px/1.2 var(--f-body,inherit)!important;text-align:center!important;cursor:pointer!important}
+#pvNewsMenu button:hover,#pvNewsMenu button:focus-visible{background:rgba(46,196,182,.14)!important;border-color:#2ec4b6!important}
+#pvNewsMenu .pv-ti{font-size:24px;line-height:1}
+#pvNewsMenu small{font-size:11px!important;font-weight:500!important;opacity:.7!important;margin:0!important}
+#pvNewsMenu .pv-hd{grid-column:1/-1;text-align:center;font:700 11px/1 var(--f-mono,inherit);letter-spacing:.14em;text-transform:uppercase;opacity:.65;padding:2px 0 4px}
+</style>
+<script>
+(function pvNewsUi(){
+ function restyle(){
+  const m=document.getElementById('pvNewsMenu');if(!m||m.dataset.ui)return;m.dataset.ui='1';
+  m.innerHTML='<div class="pv-hd">News &amp; updates</div>'+
+   '<button type="button" role="menuitem" data-pvn="stat"><span class="pv-ti">📰</span>Statutory news<small>Latest first · '+NEWS.length+' updates</small></button>'+
+   '<button type="button" role="menuitem" data-pvn="rel"><span class="pv-ti">🚀</span>Release notes<small>Official SAP sources</small></button>';
+ }
+ setTimeout(restyle,600);
+ document.addEventListener('click',e=>{if(e.target.closest('#pvNewsBtn'))setTimeout(restyle,0)});
+})();
+</script>
+<script>
+(function pvMenuPos(){
+ function place(){
+  const m=document.getElementById('pvNewsMenu'),f=document.getElementById('wkFilt');if(!m||!f)return;
+  const r=f.getBoundingClientRect();const w=Math.min(330,innerWidth-24);
+  let cx=r.left+r.width/2;cx=Math.max(12+w/2,Math.min(innerWidth-12-w/2,cx));
+  m.style.setProperty('top',Math.round(r.bottom+10)+'px','important');
+  m.style.setProperty('left',Math.round(cx)+'px','important');
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('#pvNewsBtn'))setTimeout(place,0)},true);
+ addEventListener('resize',place);
+})();
+</script>
+<style id="pvPlanLayout">
+html.v3.v3 #s-weekend#s-weekend *{animation:none!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-sugs,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-sugs>*,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-mood>*,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .wk-gh{max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+html.v3.v3 #s-weekend#s-weekend #pnt-hero{margin-bottom:24px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.wk-circ,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.it-time,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-mnav,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-grp .chips{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(var(--pvn),76px)!important;justify-content:center!important;column-gap:12px!important;row-gap:20px!important;width:100%!important;max-width:none!important;padding:0!important;margin-left:0!important;margin-right:0!important;overflow:visible!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.wk-circ,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-mnav,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-grp .chips{--pvn:3}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.it-time{--pvn:4}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.it-time>:not(button){grid-column:1/-1!important;margin-bottom:10px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.wk-circ>button,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.it-time>button,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-mnav>button,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-grp .chips>button{width:76px!important;min-width:0!important;max-width:76px!important;margin:0!important;padding:0!important;transform:none!important;display:grid!important;justify-items:center!important;align-content:start!important;row-gap:8px!important;text-align:center!important;line-height:1.2!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips button .ic,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-mnav button .ic{transform:none!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.wk-circ{margin:0 0 8px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-dl{text-align:center!important;margin:20px 0 14px!important}
+html.v3.v3 #s-weekend#s-weekend #plfRow{margin-bottom:12px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-set{margin-bottom:32px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-h>*:first-child{white-space:nowrap!important;flex:none!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-sh{margin:0 0 18px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.it-time{margin:0 0 32px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-mood{margin-top:0!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .wk-gh{margin-bottom:16px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-mnav{margin:0 0 20px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-grp.pp-open{padding:16px 0 20px!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-grp.pp-open>small{margin-bottom:16px!important}
+</style>
 </body>
 </html>
