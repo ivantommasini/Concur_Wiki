@@ -4012,7 +4012,7 @@ function renderFilt(){
  let el=$("wkFP");if(!el||!el.isConnected){el=document.createElement("div");el.id="wkFP";el.setAttribute("role","dialog");el.setAttribute("aria-label","Filter by topic");document.body.appendChild(el);
   el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-fx]")){closeFilt();return}const b=e.target.closest("[data-ft]");if(b)pickTopic(b.dataset.ft)})}
  const cur=S.f.p==="all"&&S.f.t&&S.f.t!=="all"?S.f.t:"";
- const items=[["all","🌐","All topics",ARTICLES.length],["top","⭐","Top 10",ARTICLES.filter(a=>a.top).length]].concat(allTopics().map(([t,n])=>[t,TOPIC_IC[t]||"📂",t,n]));
+ const scope=S.f.q?ARTICLES.filter(a=>match(a,S.f.q)):ARTICLES;const cntT=new Map();scope.forEach(a=>{if(a.tp)cntT.set(a.tp,(cntT.get(a.tp)||0)+1)});const items=[["all","🌐","All topics",scope.length],["top","⭐","Top 10",scope.filter(a=>a.top).length]].concat([...cntT.entries()].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])).map(([t,n])=>[t,TOPIC_IC[t]||"📂",t,n]));
  el.innerHTML='<div class="fp-pane"><div class="fp-h"><b>Filter by <i>topic</i></b><small>'+(items.length-2)+' topics across the app</small><button type="button" class="v3-ib fp-x" data-fx="1" aria-label="Close">'+SVG.close+'</button></div><div class="fp-grid">'+items.map(([v,ic,n,c],i)=>'<button type="button" class="chip'+((cur||"all")===v?" on":"")+'" data-ft="'+esc(v)+'" style="--d:'+(-(i*.37)%6).toFixed(2)+'s"><span class="ic" aria-hidden="true">'+ic+'<em>'+c+'</em></span><span class="lb">'+esc(n)+'</span></button>').join("")+'</div></div>';
  return el}
 function openFilt(){closeTm&&closeTm();const el=renderFilt();el.classList.add("on");H.classList.add("wk-fp-on");$("wkFilt").setAttribute("aria-expanded","true")}
@@ -4046,7 +4046,7 @@ function goSort(){
  const p=S.f.p,base=ARTICLES.filter(a=>(p==="all"||a.p===p)&&match(a,S.f.q));
  let h="";
  if(p==="all"){const pr=[["all","📚","All"]].concat(PKEYS.map(k=>[k,PRODUCTS[k].ic,PRODUCTS[k].n]));const pa=pr.findIndex(o=>o[0]===(S.f.pp||"all")),pm=pr.length>6,po=pm&&(S.pmore||pa>4),ps=pm&&!po?pr.slice(0,5):pr;h+='<div class="cl-row wk-topics'+(po?" wk-open":"")+'"><span>Product</span>'+ps.map(([v,ic,n])=>'<button type="button" data-so="p:'+v+'" aria-pressed="'+(S.f.pp===v||(!S.f.pp&&v==="all"))+'" aria-label="'+esc(n)+'"><i>'+ic+'</i><span>'+esc(n)+'</span></button>').join("")+(pm?'<button type="button" class="wk-more" data-pmore="1" aria-pressed="false" aria-expanded="'+po+'" aria-label="'+(po?"Show fewer products":"Show more products")+'"><i>'+(po?"\u2212":"+")+'</i><span>'+(po?"Less":"More")+'</span></button>':"")+'</div>'}
- else{const tps=topicsOf(p),hasTop=base.some(a=>a.top);const opts=[["all","📚","All topics"]].concat(hasTop?[["top","⭐","Top 10"]]:[]).concat(tps.map(t=>[t,TOPIC_IC[t]||"📂",t]));const many=opts.length>6,ai=opts.findIndex(o=>o[0]===S.f.t),open=many&&(S.tmore||ai>4),shown=many&&!open?opts.slice(0,5):opts;
+ else{const tps=topicsOf(p).filter(t=>base.some(a=>a.tp===t)),hasTop=base.some(a=>a.top);if(S.f.t&&!["all","top"].includes(S.f.t)&&!tps.includes(S.f.t))S.f.t="all";const opts=[["all","📚","All topics"]].concat(hasTop?[["top","⭐","Top 10"]]:[]).concat(tps.map(t=>[t,TOPIC_IC[t]||"📂",t]));const many=opts.length>6,ai=opts.findIndex(o=>o[0]===S.f.t),open=many&&(S.tmore||ai>4),shown=many&&!open?opts.slice(0,5):opts;
 h+='<div class="cl-row wk-topics'+(open?" wk-open":"")+'"><span>Topic</span>'+shown.map(([v,ic,n])=>'<button type="button" data-so="t:'+esc(v)+'" aria-pressed="'+(S.f.t===v)+'" aria-label="'+esc(n)+'"><i>'+ic+'</i><span>'+esc(n)+'</span></button>').join("")+(many?'<button type="button" class="wk-more" data-tmore="1" aria-pressed="false" aria-expanded="'+open+'" aria-label="'+(open?"Show fewer topics":"Show more topics")+'"><i>'+(open?"\u2212":"+")+'</i><span>'+(open?"Less":"More")+'</span></button>':"")+'</div>'}
  const inT=a=>!S.f.t||S.f.t==="all"||(S.f.t==="top"?a.top:a.tp===S.f.t);
  const inP=a=>p!=="all"||!S.f.pp||S.f.pp==="all"||a.p===S.f.pp;
@@ -4200,6 +4200,7 @@ function renderHub(){
  const n=k=>ARTICLES.filter(a=>a.p===k).length,L=k=>LEARN.filter(l=>l.kind===k).length;
  const tile=(v,ic,b,sm,wide)=>'<button type="button" class="v3-tile'+(wide?" wide":"")+'" data-hub="'+v+'"><span class="v3-ic">'+tileIc(ic)+'</span><span><b>'+b+'</b><small>'+sm+'</small></span></button>';
  let h='<h1>Explore</h1><p class="v3-sub">Everything beyond the four Solve products, grouped by topic. '+ARTICLES.length+' articles and '+LEARN.length+' official links in total.</p>';
+ h+='<button type="button" class="wk-gl wk-news" data-hub="news" style="width:100%;text-align:left;font:inherit;cursor:pointer;display:block;margin:0 0 14px"><small style="display:block">📰 Statutory news · '+NEWS.length+' updates</small><b style="display:block;font-size:17px;margin:4px 0">Travel allowance, mileage and tax</b><span style="display:block">Latest: '+NEWS.map(n=>n[0]).sort().pop()+' · tap to read all ›</span></button>';
  h+='<h2 class="v3-h">Integrations and platform</h2><div class="v3-grid">'+["int","usr","mob","rep"].map(k=>tile("p:"+k,k,esc(PRODUCTS[k].n),n(k)+" articles · "+topicsOf(k).length+" topics")).join("")+tile("all","search","Search everything",ARTICLES.length+" articles, all products",true)+'</div>';
  h+='<h2 class="v3-h">Learn and configure</h2><div class="v3-grid">'+tile("learn:guide","guide","Configuration guides",L("guide")+" official setup and admin guides",true)+tile("learn:all","learn","Courses and learning journeys",(L("course")+L("journey"))+" on SAP Learning",true)+tile("learn:cert","cert","Certifications",L("cert")+" links")+tile("learn:hub","src","Official hubs",L("hub")+" sites")+tile("gloss","gloss","Glossary",GLOSSARY.length+" terms")+tile("learn:notes","news","Release notes",L("notes")+" official sources")+'</div>';
  h+='<h2 class="v3-h">Updates</h2><div class="v3-grid">'+tile("news","news","What's new and release notes",NEWS.length+" updates · "+L("notes")+" release note sources",true)+tile("ta","ta","Travel allowance countries",TA.supported.length+" supported, the rest client-managed",true)+'</div>';
@@ -4316,6 +4317,67 @@ async function pollNews(){
  try{const t=await (await fetch(location.pathname,{cache:"no-store"})).text();const m=t.match(/const NEWS=\[([\s\S]*?)\n\];/);if(!m)return;
   const list=[...m[1].matchAll(/\["(\d{4}-\d\d-\d\d)","((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)"/g)].map(x=>[x[1],x[2],x[3]]);checkNews(list)}catch(e){}
 }
+
+(function(){
+ const css=document.createElement("style");css.id="pvNewsCss";
+ css.textContent="@keyframes pvPulse{0%{box-shadow:0 0 0 0 rgba(46,196,182,.55)}70%,100%{box-shadow:0 0 0 10px rgba(46,196,182,0)}}@keyframes pvWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-14deg)}94%{transform:rotate(12deg)}97%{transform:rotate(-6deg)}}@keyframes pvCue{0%,6%{opacity:0;transform:translateX(4px)}10%,40%{opacity:1;transform:translateX(0)}46%,100%{opacity:0;transform:translateX(4px)}}#pvNewsBtn{color:#2ec4b6!important;border-color:#2ec4b6!important;animation:pvPulse 2.4s ease-out infinite}#pvNewsBtn svg{animation:pvWig 7s ease-in-out infinite;transform-origin:50% 20%}.pv-cue{position:absolute;right:100%;top:50%;margin:0 8px 0 0;transform:translateY(-50%);white-space:nowrap;background:#2ec4b6;color:#041715;font:700 12px/1 var(--f-body,inherit);padding:6px 10px;border-radius:999px;pointer-events:none;animation:pvCue 9s ease-in-out infinite}.pv-cue:after{content:'';position:absolute;left:100%;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left-color:#2ec4b6}#pvNewsMenu button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:0;background:transparent;color:inherit;font:600 15px/1.25 var(--f-body,inherit);border-radius:10px;cursor:pointer}#pvNewsMenu button:hover,#pvNewsMenu button:focus-visible{background:rgba(46,196,182,.14)}#pvNewsMenu small{display:block;font-weight:400;font-size:12px;opacity:.7;margin-top:2px}@media (prefers-reduced-motion:reduce){#pvNewsBtn,#pvNewsBtn svg,.pv-cue{animation:none!important}}";
+ document.head.appendChild(css);
+ function closeMenu(){const m=document.getElementById("pvNewsMenu"),b=document.getElementById("pvNewsBtn");if(m)m.hidden=true;if(b)b.setAttribute("aria-expanded","false")}
+ function pvAdd(){
+  const f=document.getElementById("svFab");
+  if(!f){setTimeout(pvAdd,300);return}
+  if(document.getElementById("pvNewsBtn"))return;
+  const wrap=document.createElement("span");wrap.style.cssText="position:relative;display:inline-flex;flex:none";
+  const b=document.createElement("button");b.type="button";b.id="pvNewsBtn";b.className="sv-fab sv-hd";b.setAttribute("aria-label","News: statutory news or release notes");b.setAttribute("aria-haspopup","true");b.setAttribute("aria-expanded","false");
+  b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>';
+  const cue=document.createElement("span");cue.className="pv-cue";cue.textContent="Click here";
+  if(LS.get("cw-newsclick",0))cue.style.display="none";
+  const m=document.createElement("div");m.id="pvNewsMenu";m.hidden=true;m.setAttribute("role","menu");
+  m.style.cssText="position:absolute;right:0;top:calc(100% + 8px);z-index:90;min-width:240px;background:var(--surface);border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:6px;box-shadow:0 10px 30px #0009";
+  m.innerHTML='<button type="button" role="menuitem" data-pvn="stat">📰 Statutory news<small>Latest first · '+NEWS.length+' updates</small></button><button type="button" role="menuitem" data-pvn="rel">🚀 Latest release notes<small>Official SAP sources</small></button>';
+  b.addEventListener("click",e=>{e.stopPropagation();const open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){cue.style.display="none";LS.set("cw-newsclick",1)}});
+  m.addEventListener("click",e=>{const x=e.target.closest("[data-pvn]");if(!x)return;closeMenu();if(x.dataset.pvn==="stat"){openNews()}else{renderLearn("notes");openSec("s-learn",LT["notes"])}});
+  document.addEventListener("click",e=>{if(!wrap.contains(e.target))closeMenu()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+  wrap.append(b,cue,m);
+  f.insertAdjacentElement("afterend",wrap);
+ }
+ pvAdd();
+})();
+
+(function pvHeader(){
+ const sr=document.getElementById("vcSr"),st=document.getElementById("v3-more"),f=document.getElementById("svFab"),n=document.getElementById("pvNewsBtn");
+ if(!sr||!st||!f||!n){setTimeout(pvHeader,300);return}
+ const base="width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;padding:0!important;border-radius:50%!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;margin:0!important;";
+ f.style.cssText+=base+"line-height:1;";
+ sr.style.cssText+=base;st.style.cssText+=base;
+ n.style.cssText+=base+"border:2px solid #2ec4b6!important;";
+ if(!document.getElementById("pvCueFix"))document.head.insertAdjacentHTML("beforeend","<style id=\"pvCueFix\">.pv-cue{top:calc(100% + 8px)!important;right:0!important;left:auto!important;margin:0!important;transform:none!important}.pv-cue:after{left:auto!important;right:12px!important;top:-5px!important;transform:none!important;border-left-color:transparent!important;border-bottom-color:#2ec4b6!important}</style>");
+ const wrap=n.parentElement;
+ wrap.style.cssText="position:relative;display:inline-flex;flex:none;margin:0!important;margin-left:0!important";
+ f.insertAdjacentElement("beforebegin",wrap);
+})();
+
+(function pvMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return;
+ const st=document.createElement("style");st.id="pvMicCss";
+ st.textContent="#pvMic{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid #2ec4b6;background:var(--surface);color:#2ec4b6;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 6px 18px #00000047}#pvMic.pv-listen{color:#ef4476;border-color:#ef4476;animation:pvPulse 1s ease-out infinite}#pvMic svg{width:20px;height:20px}";
+ document.head.appendChild(st);
+ const b=document.createElement("button");b.type="button";b.id="pvMic";b.setAttribute("aria-label","Voice search");b.title="Voice search";
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>';
+ document.body.appendChild(b);
+ let rec=null,busy=false;
+ b.addEventListener("click",()=>{
+  if(busy){try{rec&&rec.stop()}catch(_){}return}
+  rec=new SR();rec.lang=navigator.language||"en-US";rec.interimResults=false;rec.maxAlternatives=1;
+  let got="";busy=true;b.classList.add("pv-listen");b.setAttribute("aria-label","Listening, tap to cancel");
+  rec.onresult=ev=>{got=((ev.results[0]&&ev.results[0][0]&&ev.results[0][0].transcript)||"").trim()};
+  rec.onerror=()=>{};
+  rec.onend=()=>{busy=false;b.classList.remove("pv-listen");b.setAttribute("aria-label","Voice search");if(got){toast("Searching: "+got);searchAll(got)}else{toast("Didn't catch that. Tap the mic and try again.")}};
+  try{rec.start()}catch(err){busy=false;b.classList.remove("pv-listen");toast("Voice search is not available here")}
+ });
+})();
 if(location.hash==="#news")setTimeout(openNews,300);
 
 /* ---------- install the app: banner, guide and settings row ---------- */
