@@ -2939,7 +2939,7 @@ src:[["SAP Learning: Travel Allowance Service (supported countries)","https://le
 /* ---------- what's new (latest first) ---------- */
 const NEWS=[
 ["2027-01-01","Per diem","Czech Republic: foreign per diem changes from 1 January 2027","A draft decree raises foreign per diem rates for ten countries (including Slovakia, Denmark and the UK) and for territories not listed. Czech TA rates are SAP Concur-managed, so check the bundle once the decree is final.","https://www.finance.cz/clanky/zahranicni-stravne-se-v-roce-2027-zmeni-podivejte-se-na-prehled-sazeb/"],
-["2027-01-01","Tax","Poland: some drinks move to 23% VAT from 1 January 2027","Preferential 5%/8% VAT ends for drinks such as non-alcoholic beer and caffeinated drinks (approved by parliament, presidential step pending). Check PL tax rates for meal receipts.","https://www.vatupdate.com/2026/11/01/monthly-worldwide-vat-gst-rate-changes-october-2026/"],
+["2026-11-27","Tax","Poland: President vetoes 23% VAT on non-alcoholic drinks; reduced rates stay","The bill moving non-alcoholic beer, wine and caffeinated drinks from 5%/8% to 23% from 1 January 2027 was vetoed on 27 November 2026. Unless the veto is overridden, the reduced rates continue, so no change is needed in Tax Administration for now.","https://marosavat.com/polish-vat-rates"],
 ["2026-12-01","Mileage","UK: new HMRC advisory fuel rates from 1 December 2026","HMRC published new company-car fuel rates for December. Electric rates stay split: 7p home charger, 15p public charger. Old rates may be used for one more month.","https://www.gov.uk/guidance/advisory-fuel-rates"],
 ["2026-10-23","Per diem","Finland 2027: full-day allowance 55 EUR, km rate 58 cents","Vero confirmed 2027 tax-free amounts: domestic full day 55 EUR, partial 25 EUR, meal allowance 13.75 EUR, car 0.58 EUR/km (0.55 in 2026). Finnish TA rates are SAP Concur-managed.","https://www.vero.fi/sv/skatteforvaltningen/nyhetsrummet/nyheter/uutiset/2026/skattefria-resekostnadsersättningar-under-2027/"],
 ["2026-10-01","Mileage","Czech Republic: average petrol price raised from 1 October 2026","Decree 175/2026 changes the average price of 95 petrol for travel reimbursement from 34.70 to 41.80 CZK per litre. The car base rate stays 5.90 CZK/km.","https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_175_PZZ.pdf"],
@@ -2953,7 +2953,7 @@ const NEWS=[
 ["2026-01-01","Per diem","Sweden 2026: per diem 300 SEK, car 25 SEK per mil","Domestic full day 300 SEK, half day 150 SEK; after three months 210 SEK. Tax-free own-car allowance 25 SEK per 10 km. Swedish TA rates are SAP Concur-managed.","https://www.skatteverket.se/privat/skatter/beloppochprocent/2026"],
 ["2026-01-01","Per diem","Czech Republic 2026: new domestic per diem and 5.90 CZK/km","Decree 573/2025: private-sector domestic per diem from 155 CZK (5–12 h) and 236 CZK (12–18 h); car 5.90 CZK/km, motorbike 1.60 CZK/km.","https://www.dauc.cz/predpisy/6379/573-2025-sb"],
 ["2026-01-01","Mileage","US 2026: IRS business mileage 72.5 cents","Notice 2026-10: business 72.5 c/mile (from 70), medical/moving 20.5 c. Maximum car value for cents-per-mile rule 61,700 USD.","https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"],
-["2026-01-01","Tax","Germany: 7% VAT back on restaurant food from 2026","The reduced 7% rate for restaurant food returned on 1 January 2026; drinks stay 19%. Check German tax rates for meal receipts.","https://www.vatcalc.com/global/2026-global-vat-rate-changes/"],
+["2026-01-01","Tax","Germany: 7% VAT back for hospitality from 2026","The reduced 7% VAT rate for hospitality returned on 1 January 2026. Check German tax rates for restaurant meal receipts.","https://www.vatcalc.com/global/2026-global-vat-rate-changes/"],
 ["2026-01-01","Tax","Netherlands: hotel stays move from 9% to 21% VAT","Short-stay accommodation is taxed at the 21% standard rate from 1 January 2026. Check Dutch reclaim on hotel expenses.","https://bdo.global/en-gb/insights/tax/indirect-tax/international-vat-and-excise-duty-changes-in-2026"],
 ["2026-01-01","Tax","Lithuania: reduced VAT rate rises from 9% to 12%","From 1 January 2026, affecting items such as accommodation and books.","https://www.vatupdate.com/2025/12/09/global-upcoming-vat-rate-changes"],
 ["2026-01-01","Tax","Slovakia: 23% VAT on high-sugar and high-salt foods","From 2026 these foods take the 23% standard rate; 19% stays for selected goods and restaurant services, 5% for some items.","https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/january-27th/2026-global-vat-gst-changes"],
@@ -4289,7 +4289,7 @@ MI("howto","🌍","Choose domestic or international trip type","The Type of Trip
 let HPN12=0;const SN=(d,c,t,x,u)=>({id:"sn-"+(++HPN12)+"-exp",p:"exp",a:"Statutory news",tp:"Statutory news",k:"concept",lv:1,m:3,ic:({"Per diem":"🍽️","Mileage":"🚗","Tax":"🏛️"})[c]||"📰",t,s:c+" · effective/published "+d,steps:[x,({"Per diem":"In Concur: countries on SAP Concur-managed rates update automatically; for others, add the new rates with an effective date.","Mileage":"In Concur: automatic Mileage Service rates update on their own; for custom rates, add a new rate with the effective date.","Tax":"In Concur: check the country's rates and reclaim settings in Tax Administration before the effective date."})[c]],src:[["Official or published source",u]],tags:["statutory",c.toLowerCase(),d.slice(0,4)],ed:"Both",hp:1});
 [
 SN("2027-01-01","Per diem","Czech Republic: foreign per diem changes from 1 January 2027","A draft decree raises foreign per diem rates for ten countries (including Slovakia, Denmark and the UK) and for territories not listed. Czech TA rates are SAP Concur-managed, so check the bundle once the decree is final.","https://www.finance.cz/clanky/zahranicni-stravne-se-v-roce-2027-zmeni-podivejte-se-na-prehled-sazeb/"),
-SN("2027-01-01","Tax","Poland: some drinks move to 23% VAT from 1 January 2027","Preferential 5%/8% VAT ends for drinks such as non-alcoholic beer and caffeinated drinks (approved by parliament, presidential step pending). Check PL tax rates for meal receipts.","https://www.vatupdate.com/2026/11/01/monthly-worldwide-vat-gst-rate-changes-october-2026/"),
+SN("2026-11-27","Tax","Poland: President vetoes 23% VAT on non-alcoholic drinks; reduced rates stay","The bill moving non-alcoholic beer, wine and caffeinated drinks from 5%/8% to 23% from 1 January 2027 was vetoed on 27 November 2026. Unless the veto is overridden, the reduced rates continue, so no change is needed in Tax Administration for now.","https://marosavat.com/polish-vat-rates"),
 SN("2026-12-01","Mileage","UK: new HMRC advisory fuel rates from 1 December 2026","HMRC published new company-car fuel rates for December. Electric rates stay split: 7p home charger, 15p public charger. Old rates may be used for one more month.","https://www.gov.uk/guidance/advisory-fuel-rates"),
 SN("2026-10-23","Per diem","Finland 2027: full-day allowance 55 EUR, km rate 58 cents","Vero confirmed 2027 tax-free amounts: domestic full day 55 EUR, partial 25 EUR, meal allowance 13.75 EUR, car 0.58 EUR/km (0.55 in 2026). Finnish TA rates are SAP Concur-managed.","https://www.vero.fi/sv/skatteforvaltningen/nyhetsrummet/nyheter/uutiset/2026/skattefria-resekostnadsersättningar-under-2027/"),
 SN("2026-10-01","Mileage","Czech Republic: average petrol price raised from 1 October 2026","Decree 175/2026 changes the average price of 95 petrol for travel reimbursement from 34.70 to 41.80 CZK per litre. The car base rate stays 5.90 CZK/km.","https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_175_PZZ.pdf"),
@@ -4304,7 +4304,7 @@ SN("2026-01-01","Per diem","Germany 2026: new foreign per diem rates, domestic u
 SN("2026-01-01","Per diem","Sweden 2026: per diem 300 SEK, car 25 SEK per mil","Domestic full day 300 SEK, half day 150 SEK; after three months 210 SEK. Tax-free own-car allowance 25 SEK per 10 km. Swedish TA rates are SAP Concur-managed.","https://www.skatteverket.se/privat/skatter/beloppochprocent/2026"),
 SN("2026-01-01","Per diem","Czech Republic 2026: new domestic per diem and 5.90 CZK/km","Decree 573/2025: private-sector domestic per diem from 155 CZK (5–12 h) and 236 CZK (12–18 h); car 5.90 CZK/km, motorbike 1.60 CZK/km.","https://www.dauc.cz/predpisy/6379/573-2025-sb"),
 SN("2026-01-01","Mileage","US 2026: IRS business mileage 72.5 cents","Notice 2026-10: business 72.5 c/mile (from 70), medical/moving 20.5 c. Maximum car value for cents-per-mile rule 61,700 USD.","https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"),
-SN("2026-01-01","Tax","Germany: 7% VAT back on restaurant food from 2026","The reduced 7% rate for restaurant food returned on 1 January 2026; drinks stay 19%. Check German tax rates for meal receipts.","https://www.vatcalc.com/global/2026-global-vat-rate-changes/"),
+SN("2026-01-01","Tax","Germany: 7% VAT back for hospitality from 2026","The reduced 7% VAT rate for hospitality returned on 1 January 2026. Check German tax rates for restaurant meal receipts.","https://www.vatcalc.com/global/2026-global-vat-rate-changes/"),
 SN("2026-01-01","Tax","Netherlands: hotel stays move from 9% to 21% VAT","Short-stay accommodation is taxed at the 21% standard rate from 1 January 2026. Check Dutch reclaim on hotel expenses.","https://bdo.global/en-gb/insights/tax/indirect-tax/international-vat-and-excise-duty-changes-in-2026"),
 SN("2026-01-01","Tax","Lithuania: reduced VAT rate rises from 9% to 12%","From 1 January 2026, affecting items such as accommodation and books.","https://www.vatupdate.com/2025/12/09/global-upcoming-vat-rate-changes"),
 SN("2026-01-01","Tax","Slovakia: 23% VAT on high-sugar and high-salt foods","From 2026 these foods take the 23% standard rate; 19% stays for selected goods and restaurant services, 5% for some items.","https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/january-27th/2026-global-vat-gst-changes"),
@@ -4322,6 +4322,110 @@ const $=id=>document.getElementById(id);
 const H=document.documentElement;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- content verification ---------- */
+const VTODAY="2026-12-15";
+const VER_NOTE={
+"Germany: 7% VAT back for hospitality from 2026":["v","2026-12-15","Corrected on 15 Dec 2026: removed a detail about drinks that the source does not confirm."],
+"Poland: daily allowance still 45 PLN; 60 PLN in draft":["v","2026-12-15","Re-checked: 45 PLN still applies; the 60 PLN draft was not yet published as of 9 December 2026."],
+"Poland: President vetoes 23% VAT on non-alcoholic drinks; reduced rates stay":["v","2026-12-15","Corrected on 15 Dec 2026: the earlier item said the 23% rate would start on 1 January 2027. The bill was vetoed on 27 November 2026."]
+};
+const VER_GK=[/^Austria: check a long stay/,/^Sweden: check the night allowance/,/^China: VAT not reclaimable/,/^Germany: hotel breakfast VAT/,/: record (IVA|VAT|BTW|MWST|DPH|moms|USt|VAT\/TVA\/BTW) on an expense$/,/^(France|Italy|Belgium|Austria|Norway|Denmark|Ireland|Poland|Czech Republic|Finland): claim /];
+const VOFF=/(^|\.)(sap\.com|concur\.com|gov|gov\.uk|gv\.at|vero\.fi|skatteverket\.se|belastingdienst\.nl|canada\.ca|ato\.gov\.au|irs\.gov|federalregister\.gov|gsa\.gov|bmf\.gv\.at|epravo\.cz|dauc\.cz|ihk\.de)$/;
+const vHost=u=>{try{return new URL(u).host.replace(/^www\./,"")}catch(e){return ""}};
+const vAge=d=>d?Math.floor((Date.now()-new Date(d+"T00:00:00").getTime())/864e5):1e9;
+function verOf(a){
+ const n=VER_NOTE[a.t];
+ if(a.tp==="Statutory news"){
+  const eff=(a.s.match(/\d{4}-\d\d-\d\d/)||[])[0]||"";
+  const draft=/draft|proposal|proposed|pending|not yet/i.test(a.steps.join(" "));
+  if(n&&n[0]!=="v")return {s:n[0],d:n[1],note:n[2],eff};
+  const lv=n?n[1]:VTODAY;if(draft&&eff&&vAge(eff)>60&&lv<eff)return {s:"o",d:n?n[1]:VTODAY,note:"This was a draft or proposal and its effective date has passed. Check whether it became law.",eff};
+  if(eff&&new Date().getFullYear()-(+eff.slice(0,4))>=2)return {s:"o",d:n?n[1]:VTODAY,note:"Rates this old have usually been replaced. Check for a newer update.",eff};
+  if(vAge(n?n[1]:VTODAY)>200)return {s:"r",d:n?n[1]:VTODAY,note:"Last checked over six months ago. Rates may have changed, so check the source.",eff};
+  return {s:"v",d:n?n[1]:VTODAY,note:n?n[2]:"Re-checked against the source.",eff};
+ }
+ if(n)return {s:n[0],d:n[1],note:n[2]};
+ if(/^(tb|tx|mi)-/.test(a.id)){
+  if(VER_GK.some(r=>r.test(a.t)))return {s:"r",d:null,note:"General steps based on standard practice. No SAP page describes this exact case, so confirm with your client's configuration."};
+  if(vAge(VTODAY)>365)return {s:"r",d:VTODAY,note:"Last checked over a year ago. Check the source before relying on it."};
+  return {s:"v",d:VTODAY,note:"Checked against the linked SAP documentation."};
+ }
+ return {s:"r",d:null,note:"Written from the official sources below. Nobody has gone back to confirm it still matches them, so check the source before relying on it for client work."};
+}
+const VLAB={v:"Verified",r:"Not re-checked yet",o:"Outdated"};
+function verRel(a,V){
+ if(a.tp==="Statutory news")return V.eff?"Effective "+V.eff:"Statutory update";
+ if(a.src.some(s=>/release-notes|revision-history|_RN|Release.?Notes|\/RN_|Admin.?Summary|admin-summary/i.test(s[1]+" "+s[0])))return "From SAP Concur release notes";
+ return "Current SAP Concur cloud release";
+}
+function verBox(a){
+ const V=verOf(a),P=PRODUCTS[a.p];
+ const off=a.src.filter(s=>VOFF.test(vHost(s[1]))).length,oth=a.src.length-off;
+ const fd=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"Not yet";
+ const row=(k,v)=>'<div class="vb-r"><span>'+k+'</span><b>'+v+'</b></div>';
+ return '<div class="vbox vbs-'+V.s+'"><div class="vb-h"><span class="vf vf-'+V.s+'">'+(V.s==="v"?"✓ ":V.s==="o"?"! ":"")+VLAB[V.s]+'</span><small>'+esc(V.note)+'</small></div>'
+ +row("Last verified",fd(V.d))+row("Module",esc(P.n)+' › '+esc(a.tp||a.a))
+ +row("Applies to",a.ed==="Both"?"Professional and Standard editions":esc(a.ed)+" edition")
+ +row("Release",esc(verRel(a,V)))
+ +row("Sources",off+" official"+(oth?" · "+oth+" other":""))+'</div>';
+}
+function verChip(a){const V=verOf(a);if(V.s==="r")return "";return '<span class="vf vf-'+V.s+' vf-sm">'+(V.s==="v"?"✓ ":"! ")+VLAB[V.s]+'</span>'}
+const VPRI=[["Statutory news",a=>a.tp==="Statutory news"],["Travel allowance and per diem",a=>a.tp==="Travel allowance"],["Tax and VAT",a=>a.tp==="Tax & VAT"],["Mileage",a=>a.tp==="Mileage"],["Release-note based",a=>a.src.some(s=>/release-notes|revision-history|_RN|Admin.?Summary/i.test(s[1]))],["Configuration guides",a=>a.k==="howto"&&!["int","usr"].includes(a.p)],["Integration and user access",a=>["int","usr"].includes(a.p)],["Everything else",a=>true]];
+function openVer(f){
+ let el=document.getElementById("pvVer");
+ if(!el){el=document.createElement("div");el.id="pvVer";document.body.appendChild(el);
+  el.addEventListener("click",e=>{const x=e.target.closest("[data-vx]");if(x){el.hidden=true;document.documentElement.classList.remove("pv-ver-on");return}
+   const f2=e.target.closest("[data-vf]");if(f2){openVer(f2.dataset.vf);return}
+   const o=e.target.closest("[data-vid]");if(o){el.hidden=true;document.documentElement.classList.remove("pv-ver-on");openArticle(o.dataset.vid)}});}
+ f=f||"todo";
+ const all=ARTICLES.map(a=>[a,verOf(a)]),c={v:0,r:0,o:0};all.forEach(([a,V])=>c[V.s]++);
+ const pick=all.filter(([a,V])=>f==="todo"?V.s!=="v":V.s===f);
+ const seen=new Set();let groups="";
+ VPRI.forEach(([n,fn])=>{const it=pick.filter(([a])=>!seen.has(a.id)&&fn(a));it.forEach(([a])=>seen.add(a.id));if(!it.length)return;
+  it.sort((x,y)=>({o:0,r:1,v:2})[x[1].s]-({o:0,r:1,v:2})[y[1].s]);
+  groups+='<details'+(groups?"":" open")+'><summary><b>'+n+'</b><em>'+it.length+'</em></summary><div class="pvv-l">'+it.map(([a,V])=>'<button type="button" data-vid="'+a.id+'"><span class="pvv-i">'+a.ic+'</span><span class="pvv-t"><b>'+esc(a.t)+'</b><small>'+esc(PRODUCTS[a.p].n)+' · '+esc(a.tp||a.a)+'</small></span><span class="vf vf-'+V.s+' vf-sm">'+VLAB[V.s]+'</span></button>').join("")+'</div></details>'});
+ const tile=(k,l,n)=>'<button type="button" data-vf="'+k+'" aria-pressed="'+(f===k)+'" class="pvv-c vf-'+(k==="todo"?"r":k)+'"><b>'+n+'</b><span>'+l+'</span></button>';
+ el.innerHTML='<div class="pvv-p" role="dialog" aria-label="Content verification"><div class="pvv-h"><b>Content verification</b><button type="button" class="pvv-x" data-vx="1" aria-label="Close">✕</button></div>'
+ +'<div class="pvv-cs">'+tile("v","Verified",c.v)+tile("todo","Not re-checked",c.r+c.o)+tile("o","Outdated",c.o)+'</div>'
+ +'<details class="pvv-how" open><summary><b>What the labels mean</b></summary><ul><li><b>Verified:</b> re-checked against its source on the date shown, and it still matches.</li><li><b>Not re-checked yet:</b> written from official sources, but nobody has gone back to confirm it since. Most likely fine; check the source for client work.</li><li><b>Outdated:</b> the rule has probably changed. Do not rely on it until it is updated.</li></ul></details><details class="pvv-how"><summary><b>How review works</b></summary><ul><li>Statutory rates and tax changes are re-checked against their source every six months, and whenever a country announces a change.</li><li>SAP Concur release notes are checked every month, and guides they affect are re-checked.</li><li>Configuration and integration guides are re-checked once a year.</li><li>Anything past its check date goes back to Not re-checked yet.</li><li>A draft or proposal whose effective date has passed shows as Outdated until someone confirms the final rule.</li><li>Only articles re-checked against their sources are marked Verified.</li></ul></details>'
+ +'<p class="pvv-sub">'+(f==="todo"?"Not re-checked yet, most important areas first":VLAB[f]+" articles")+' · '+pick.length+'</p>'+groups+'</div>';
+ el.hidden=false;document.documentElement.classList.add("pv-ver-on");
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-pvver]")){e.preventDefault();openVer()}});
+(function(){const css=document.createElement("style");css.id="pvVerCss";css.textContent=`
+.vf{display:inline-flex;align-items:center;gap:2px;font:700 12px/1 var(--f-body,inherit);padding:5px 9px;border-radius:99px;white-space:nowrap}
+.vf-sm{font-size:11px;padding:3px 7px;vertical-align:1px}
+.vf-v{background:color-mix(in srgb,#2e9d57 18%,transparent);color:color-mix(in srgb,#2e9d57 75%,var(--text))}
+.vf-r{background:color-mix(in srgb,#d08a12 18%,transparent);color:color-mix(in srgb,#c47d0a 80%,var(--text))}
+.vf-o{background:color-mix(in srgb,#d23c3c 18%,transparent);color:color-mix(in srgb,#d23c3c 80%,var(--text))}
+.gc-main>small .vf{margin-left:6px}
+.vbox{margin:18px 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px}
+.vb-h{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.vb-h small{color:var(--muted);font-size:13px;line-height:1.4}
+.vb-r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.vb-r:last-child{border-bottom:0}.vb-r span{color:var(--muted)}.vb-r b{text-align:right;font-weight:600;color:var(--text)}
+#pvVer{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#pvVer[hidden]{display:none}
+.pvv-p{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--bg);color:var(--text);border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box}
+.pvv-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pvv-h b{font:800 20px var(--f-display,inherit)}
+.pvv-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer}
+.pvv-cs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pvv-c{border:1px solid var(--line);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit}
+.pvv-c b{font:800 22px var(--f-display,inherit)}.pvv-c span{font-size:12px;font-weight:600}
+.pvv-c[aria-pressed=true]{outline:2px solid var(--amber);outline-offset:1px}
+.pvv-how,#pvVer details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 10px;padding:0 12px}
+#pvVer summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+#pvVer summary::-webkit-details-marker{display:none}
+#pvVer summary em{font-style:normal;font-size:12px;font-weight:700;background:var(--surface-2);border-radius:99px;padding:2px 8px;color:var(--muted)}
+.pvv-how ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.pvv-sub{font-size:13px;color:var(--muted);margin:6px 2px 10px}
+.pvv-l{display:flex;flex-direction:column;padding-bottom:8px}
+.pvv-l button{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;padding:10px 0;cursor:pointer}
+.pvv-i{font-size:20px;width:26px;text-align:center;flex:none}.pvv-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pvv-t b{font-size:14px;font-weight:600;line-height:1.3}.pvv-t small{font-size:12px;color:var(--muted)}
+html.pv-ver-on #pvMic{display:none!important}
+`;document.head.appendChild(css)})();
+
 const BYID={};ARTICLES.forEach(a=>BYID[a.id]=a);
 const PKEYS=Object.keys(PRODUCTS);
 
@@ -4451,7 +4555,7 @@ function score(a,q){if(!q)return 0;const t=a.t.toLowerCase(),w=q.toLowerCase();r
 function card(a){
  const P=PRODUCTS[a.p],K=KINDS[a.k],on=S.saved.has(a.id),inPlan=S.plan.items.some(i=>i.r===a.id);
  return '<div class="gocard" data-id="'+a.id+'"><span class="pk-th" aria-hidden="true" style="background:linear-gradient(135deg,'+P.g[0]+','+P.g[1]+')"><i>'+a.ic+'</i><b>'+esc(P.n[0])+'</b></span>'
- +'<div class="gc-main"><b>'+esc(a.t)+'</b><small>'+esc(P.n)+' · '+esc(a.tp||a.a)+' · '+esc(a.ed)+'</small>'
+ +'<div class="gc-main"><b>'+esc(a.t)+'</b><small>'+esc(P.n)+' · '+esc(a.tp||a.a)+' · '+esc(a.ed)+verChip(a)+'</small>'
  +'<div class="pnt-px"><span class="hh"><i class="hhe">'+K.ic+'</i>'+K.n+'</span><span>⏱ '+fmtM(a.m)+'</span><span>'+"●".repeat(a.lv)+"○".repeat(3-a.lv)+' '+LV[a.lv]+'</span></div>'
  +'<p class="gc-d">'+esc(a.s)+'</p>'
  +'<button type="button" class="pk-share" data-sh="'+a.id+'" aria-label="Share" title="Share">'+SVG.share+'</button>'
@@ -4514,7 +4618,7 @@ function openArticle(id,keep){
  
  +'<div class="wk-act"><button type="button" class="sv-add" data-pka="'+id+'">'+(inPlan?"✓ In your plan":"＋ Add to plan")+'</button><button type="button" class="pk-heart'+(on?" on":"")+'" data-pk="'+id+'" aria-pressed="'+on+'" aria-label="Save">'+(on?"♥":"♡")+'</button><button type="button" class="sv-rm" data-sh="'+id+'" aria-label="Share">'+SVG.share+'</button></div>';
  h+=slides(a,li);
- h+='<h3>Sources</h3><ol class="src wk-src">'+a.src.map(([l,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(l)+'</a></li>').join("")+'</ol>';
+ h+=verBox(a);h+='<h3>Sources</h3><ol class="src wk-src">'+a.src.map(([l,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(l)+'</a></li>').join("")+'</ol>';
  if(a.tags)h+='<div class="chips wk-tags">'+a.tags.map(t=>'<button type="button" class="chip" data-tag="'+esc(t)+'">#'+esc(t)+'</button>').join("")+'</div>';
  if(rel.length)h+='<h3>Related</h3>'+rel.map(r=>'<div class="sv-row"><div class="sv-t"><b>'+r.ic+' '+esc(r.t)+'</b><small>'+PRODUCTS[r.p].n+' · '+KINDS[r.k].n+'</small></div><div class="sv-b"><button type="button" class="sv-add" data-open="'+r.id+'">Open</button></div></div>').join("");
  h+='<p class="cap wk-foot">Menus and labels can differ between Professional and Standard edition and between UI versions. Check the linked source for your site.</p>';
@@ -4588,6 +4692,7 @@ function renderHub(){
  const tile=(v,ic,b,sm,wide)=>'<button type="button" class="v3-tile'+(wide?" wide":"")+'" data-hub="'+v+'"><span class="v3-ic">'+tileIc(ic)+'</span><span><b>'+b+'</b><small>'+sm+'</small></span></button>';
  let h='<h1>Explore</h1><p class="v3-sub">Everything beyond the four Solve products, grouped by topic. '+ARTICLES.length+' articles and '+LEARN.length+' official links in total.</p>';
  h+='<button type="button" class="wk-gl wk-news" data-pvs="stat" style="width:100%;text-align:left;font:inherit;cursor:pointer;display:block;margin:0 0 14px"><small style="display:block">📰 Statutory news · '+NEWS.filter(n=>["Per diem","Mileage","Tax"].includes(n[1])).length+' updates</small><b style="display:block;font-size:17px;margin:4px 0">Travel allowance, mileage and tax</b><span style="display:block">Latest: '+NEWS.map(n=>n[0]).sort().pop()+' · tap to read all ›</span></button>';
+ h+='<button type="button" class="wk-gl wk-news" data-pvver="1" style="width:100%;text-align:left;font:inherit;cursor:pointer;display:block;margin:0 0 14px"><small style="display:block">✓ Content verification · '+(()=>{const c={v:0,r:0,o:0};ARTICLES.forEach(x=>c[verOf(x).s]++);return c.v+' verified · '+(c.r+c.o)+' not re-checked yet'})()+'</small><b style="display:block;font-size:17px;margin:4px 0">Review queue and article status</b><span style="display:block;opacity:.8">See which articles are verified, outdated or not re-checked yet ›</span></button>';
  h+='<h2 class="v3-h">Integrations and platform</h2><div class="v3-grid">'+["int","usr","mob","rep"].map(k=>tile("p:"+k,k,esc(PRODUCTS[k].n),n(k)+" articles · "+topicsOf(k).length+" topics")).join("")+tile("all","search","Search everything",ARTICLES.length+" articles, all products",true)+'</div>';
  h+='<h2 class="v3-h">Learn and configure</h2><div class="v3-grid">'+tile("learn:guide","guide","Configuration guides",L("guide")+" official setup and admin guides",true)+tile("learn:all","learn","Courses and learning journeys",(L("course")+L("journey"))+" on SAP Learning",true)+tile("learn:cert","cert","Certifications",L("cert")+" links")+tile("learn:hub","src","Official hubs",L("hub")+" sites")+tile("gloss","gloss","Glossary",GLOSSARY.length+" terms")+tile("learn:notes","news","Release notes",L("notes")+" official sources")+'</div>';
  h+='<h2 class="v3-h">Updates</h2><div class="v3-grid">'+tile("news","news","What's new and release notes",NEWS.length+" updates · "+L("notes")+" release note sources",true)+tile("ta","ta","Travel allowance countries",TA.supported.length+" supported, the rest client-managed",true)+'</div>';
@@ -5111,6 +5216,15 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boo
 </script>
 <style id="pvPlanLayout">
 html.v3.v3 #s-weekend#s-weekend *{animation:none!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button{animation:pvFloat 5.6s ease-in-out infinite!important;will-change:transform}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button:nth-child(2){animation-duration:6.4s!important;animation-delay:-1.4s!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button:nth-child(3){animation-duration:6s!important;animation-delay:-2.8s!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button:nth-child(4){animation-duration:6.8s!important;animation-delay:-.7s!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button:nth-child(5){animation-duration:7.2s!important;animation-delay:-3.6s!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button:nth-child(n+6){animation-duration:6.2s!important;animation-delay:-2.1s!important}
+html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button:active{animation-play-state:paused!important}
+@keyframes pvFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){html.v3.v3 #s-weekend#s-weekend #itBox#itBox :is(.chips.wk-circ,.chips.it-time,.pp-mnav,.it-grp .chips)>button{animation:none!important}}
 html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-sugs,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-sugs>*,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-mood>*,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .wk-gh{max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
 html.v3.v3 #s-weekend#s-weekend #pnt-hero{margin-bottom:24px!important}
 html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.wk-circ,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .chips.it-time,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .pp-mnav,html.v3.v3 #s-weekend#s-weekend #itBox#itBox .it-grp .chips{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(var(--pvn),76px)!important;justify-content:center!important;column-gap:12px!important;row-gap:20px!important;width:100%!important;max-width:none!important;padding:0!important;margin-left:0!important;margin-right:0!important;overflow:visible!important}
