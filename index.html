@@ -6015,5 +6015,13 @@ html.v3.v3 #lnSort .cl-row.wk-topics>button[aria-pressed=true]>b.gt-n{background
 /* saved-items count: darker pink on light themes */
 :root[data-theme=sky] #svFab,:root[data-theme=rose] #svFab,:root[data-theme=charles] #svFab{color:#b0124a!important;border-color:#c81d58!important}
 #svFab b{font-weight:800!important}
-</style></body>
+</style><script id="micDockFit">(function(){
+ function fit(){const m=document.getElementById("pvMic");if(!m)return;const d=document.getElementById("itDock");
+  let on=false;if(d&&d.offsetParent!==null){const r=d.getBoundingClientRect();if(r.height>20&&r.top<innerHeight&&r.bottom>0&&r.top>=0&&r.bottom<=innerHeight+1){on=true;
+   const mh=m.offsetHeight||46,mw=m.offsetWidth||46;m.style.setProperty("top",Math.round(r.top+r.height/2-mh/2)+"px","important");m.style.setProperty("bottom","auto","important");m.style.setProperty("right",Math.round(innerWidth-r.right+Math.max(12,(r.height-mh)/2))+"px","important");d.classList.add("pv-micin")}}
+  if(!on&&m.dataset.fit){m.style.removeProperty("top");m.style.removeProperty("bottom");m.style.removeProperty("right")}
+  if(!on&&d)d.classList.remove("pv-micin");m.dataset.fit=on?"1":"";m.classList.toggle("pv-indock",on)}
+ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;fit()})};
+ addEventListener("scroll",req,{passive:true});addEventListener("resize",req);setInterval(fit,400);document.addEventListener("click",()=>setTimeout(fit,60));
+})();</script><style id="micDockCss">#itDock.pv-micin{padding-right:78px!important;box-sizing:border-box}</style></body>
 </html>
