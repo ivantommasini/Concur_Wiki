@@ -5170,8 +5170,25 @@ const QSYN={"per diem":{tp:["Travel allowance"],w:["per diem","travel allowance"
 "305":{tp:["User provisioning"],w:["305","import","record"]},"sso":{tp:["Sign-in & SSO"],w:["sso","single sign","saml"]},"2fa":{tp:[],w:["2fa","two-factor","authenticator"]},"role":{tp:["Permissions","Reporting roles"],w:["role","permission"]},"ips":{tp:[],w:["provisioning","ips","scim","identity v4"]},"oauth2":{tp:["APIs & tokens"],w:["oauth","token","api"]},
 "expenseit":{tp:["Receipts & ExpenseIt"],w:["expenseit","receipt"]},"sign in":{tp:["Sign-in"],w:["sign in","sign-in","signed out","qr code","2fa"]},"update":{tp:[],w:["update the app","version","ios","android"]},"drive":{tp:["Drive & mileage"],w:["drive","mileage"]},"travel allowance":{tp:["Travel allowance"],w:["travel allowance","per diem","itinerary"]},
 "cognos":{tp:["Analysis & Intelligence"],w:["cognos","intelligence","analysis"]},"schedule":{tp:[],w:["schedul"]},"market":{tp:[],w:["market specific","germany","japan","australia","uk vat","country"]},"download":{tp:["Data delivery"],w:["download","extract","data delivery"]}};
+/* ---------- sentence search (typed or spoken questions) ---------- */
+const NL_STOP=new Set("i me my mine myself we our ours us you your yours the a an is are was were be been being am do does did doing why how what whats when where which who whom whose can cannot cant could couldnt would wouldnt should shouldnt will wont shall may might must not no nor dont doesnt didnt isnt arent wasnt werent hasnt havent hadnt it its this that these those to for of in on at by from with without and or but so if then than there here please help need needs want wants trying try tried get gets got getting keep keeps kept still just any some all again anymore able im ive id ill have has had having about into out up down over under very too also only even after before while because as like one thing things something anything someone way ok okay hi hello hey thanks thank sap concur tell know let lets make makes made go goes going happen happens happening happened issue issues problem problems question".split(" "));
+const NL_SYN=[["diem","allowance","traktament","stravn","dieta","tagesgeld","diet","suточн"],["mileage","km","kilometre","kilometer","distance","mil","car","vehicle"],["vat","tax","reclaim","moms","iva","mwst"],["card","transaction","feed","charge"],["approver","approval","approve","workflow"],["receipt","image","attachment"],["login","sign","sso","password","2fa"],["reimburs","payment","pay","paid","refund"],["error","fail","failed","failure"],["hotel","lodging","accommodation","overnight"],["flight","air","airline"],["train","rail"],["meal","breakfast","lunch","dinner","food"],["user","employee","profile"],["submit","send"],["rate","amount","cost"],["delegate","assistant","arranger"],["commute","commuting"],["foreign","abroad","international"]];
+function nlStem(w){w=w.replace(/'s$/,"");if(w.length>5&&/ing$/.test(w))return w.slice(0,-3);if(w.length>4&&/ied$/.test(w))return w.slice(0,-3)+"y";if(w.length>4&&/ed$/.test(w))return w.slice(0,-2);if(w.length>4&&/es$/.test(w)&&!/(ses|xes)$/.test(w))return w.slice(0,-1);if(w.length>3&&/s$/.test(w)&&!/ss$/.test(w))return w.slice(0,-1);return w}
+const NL_MAP=(()=>{const m=new Map();NL_SYN.forEach(g=>{const s=g.map(nlStem);s.forEach(w=>m.set(w,s))});return m})();
+function nlNorm(q){return String(q||"").toLowerCase().replace(/per[\s-]?diems?/g,"diem").replace(/\b(usa|u\.s\.a\.?|u\.s\.|america|american)\b/g,"united states").replace(/[^a-z0-9à-žа-я%€$£\s-]/gi," ")}
+const NL_CACHE=new Map();
+function nlTerms(q){const k=String(q||"");if(NL_CACHE.has(k))return NL_CACHE.get(k);const t=[];nlNorm(k).split(/\s+/).forEach(w=>{w=w.replace(/^-+|-+$/g,"");if(!w||NL_STOP.has(w)||w.length<2&&!/\d/.test(w))return;const s=nlStem(w);if(t.some(x=>x.w===s))return;t.push({w:s,alts:NL_MAP.get(s)||[s]})});NL_CACHE.set(k,t);return t}
+function nlClean(s){return " "+String(s||"").toLowerCase().replace(/per[\s-]?diems?/g,"diem").replace(/[^a-z0-9à-žа-я%€$£]+/gi," ")+" "}
+function nlHay(a){if(!a._nh){a._nt=nlClean(a.t);a._ns=nlClean(a.s);a._ng=nlClean((a.tags||[]).join(" ")+" "+(a.tp||"")+" "+(a.a||""));a._nh=nlClean(a.t+" "+a.s+" "+(a.sym||[]).join(" ")+" "+(a.cause||[]).join(" ")+" "+(a.steps||[]).join(" ")+" "+(PRODUCTS[a.p]?PRODUCTS[a.p].n:""))+a._ng}return a}
+const NL_DF=new Map();function nlIdf(w){if(!NL_DF.has(w)){let n=0;ARTICLES.forEach(a=>{if(nlHay(a)._nh.includes(" "+w))n++});NL_DF.set(w,Math.log(1+ARTICLES.length/(1+n)))}return NL_DF.get(w)}
+function nlScore(a,q){const T=nlTerms(q);if(!T.length)return{s:0,c:0,n:0};nlHay(a);let s=0,n=0;T.forEach(t=>{let best=0;t.alts.forEach(w=>{const f=w===t.w?1:.5,id=nlIdf(w);let v=0;const k=" "+w;if(a._nt.includes(k))v=3;else if(a._ns.includes(k))v=2;else if(a._ng.includes(k))v=2;else if(a._nh.includes(k))v=1;v*=id*f;if(v>best)best=v});if(best>0){n++;s+=best}});return{s:s,c:n/T.length,n:n}}
+const NL_BEST=new Map();function nlBest(q){if(!NL_BEST.has(q)){let b=0;ARTICLES.forEach(a=>{const r=nlScore(a,q);const v=r.s*(0.4+r.c);if(v>b)b=v});NL_BEST.set(q,b)}return NL_BEST.get(q)}
+function nlIsSentence(q){const T=nlTerms(q).length,W=String(q||"").trim().split(/\s+/).filter(Boolean).length;return T>=3||(T>=1&&W>=3)}
+function nlMatch(a,q){const r=nlScore(a,q),T=nlTerms(q).length;if(!(r.n>=Math.min(2,T)&&r.c>=(T>=5?.4:.5)))return false;return r.s*(0.4+r.c)>=0.35*nlBest(q)}
 function match(a,q){
  if(!q)return true;
+ if(nlIsSentence(q))return nlMatch(a,q);
+ {const ws=String(q).toLowerCase().split(/\s+/).map(w=>w.replace(/^[?!.,;:"“”'’()\[\]]+|[?!.,;:"“”'’()\[\]]+$/g,"")).filter(Boolean),kp=ws.filter(w=>!NL_STOP.has(w.replace(/[^a-z0-9]/g,"")));if(kp.length)q=kp.join(" ");else if(ws.length)q=ws.join(" ")}
  const hay=(a.t+" "+a.s+" "+a.a+" "+(a.tp||"")+" "+PRODUCTS[a.p].n+" "+(a.tags||[]).join(" ")+" "+(a.sym||[]).join(" ")+" "+(a.cause||[]).join(" ")+" "+a.steps.join(" ")+" "+(a.path||"")).toLowerCase();
  let ql=q.toLowerCase().trim();ql=ql.replace(/\b(usa|u\.s\.a\.?|u\.s\.|america|american)\b/g,"united states").replace(/\bus\b(?=\s|$)/g,"united states");const sy=QSYN[ql];
  if(/united states/.test(ql)&&!/united states/.test(hay)&&(a.ic==="🇺🇸"||/\bgsa\b|conus|\birs\b|\bu\.?s\.? /.test(hay)))return ql.replace("united states","").split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
@@ -5179,7 +5196,7 @@ function match(a,q){
  {const k=Object.keys(QSYN).filter(k=>k.length>2&&(" "+ql+" ").includes(" "+k+" ")).sort((x,y)=>y.length-x.length)[0];if(k){const s2=QSYN[k],rest=ql.replace(k," ").split(/\s+/).filter(Boolean);return (s2.tp.includes(a.tp)||s2.w.some(w=>hay.includes(w)))&&rest.every(w=>hay.includes(w))}}
  return ql.split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
 }
-function score(a,q){if(!q)return 0;const t=a.t.toLowerCase(),w=q.toLowerCase();return(t.includes(w)?10:0)+((a.tags||[]).some(x=>x.toLowerCase().includes(w))?5:0)}
+function score(a,q){if(!q)return 0;if(nlIsSentence(q)){const r=nlScore(a,q);return r.s*(0.4+r.c)}const t=a.t.toLowerCase(),w=q.toLowerCase();return(t.includes(w)?10:0)+((a.tags||[]).some(x=>x.toLowerCase().includes(w))?5:0)}
 function card(a){
  const P=PRODUCTS[a.p],K=KINDS[a.k],on=S.saved.has(a.id),inPlan=S.plan.items.some(i=>i.r===a.id);
  return '<div class="gocard" data-id="'+a.id+'"><span class="pk-th" aria-hidden="true" style="background:linear-gradient(135deg,'+P.g[0]+','+P.g[1]+')"><i>'+a.ic+'</i><b>'+esc(P.n[0])+'</b></span>'
@@ -5205,7 +5222,8 @@ function renderGo(){document.querySelectorAll("#goChips [data-q]").forEach(b=>b.
  $("goHead").textContent=list.length?(label+list.length+" "+(list.length===1?"article":"articles")+(q?" for “"+q+"”":"")):"";
  const oth=(q&&p!=="all")?ARTICLES.filter(a=>a.p!==p&&match(a,q)).length:0;
  const more=oth?'<button type="button" class="wk-sall" data-sall="1">🔎 '+oth+' more '+(oth===1?"article":"articles")+' for “'+esc(q)+'” in other products ›</button>':"";
- $("goList").innerHTML=list.length?html+more:'<div class="wk-empty"><b>No match'+(oth?' in '+esc(PRODUCTS[p].n):'')+'.</b> '+(oth?'':'Try fewer words, another topic, or search by menu name, error text or a tag.')+'</div>'+more;
+ if(!list.length&&oth){const ol=ARTICLES.filter(a=>a.p!==p&&match(a,q)).sort((x,y)=>score(y,q)-score(x,q));$("goHead").textContent=ol.length+" "+(ol.length===1?"article":"articles")+" for “"+q+"” in other products";$("goList").innerHTML='<div class="wk-empty"><b>No match in '+esc(PRODUCTS[p].n)+'.</b> Showing results from all products.</div>'+ol.map(card).join("");}
+ else $("goList").innerHTML=list.length?html+more:'<div class="wk-empty"><b>No match.</b> Try fewer words, another topic, or search by menu name, error text or a tag.</div>';
  $("goNote").textContent="Content is drawn from SAP Learning, the SAP Help Portal, SAP knowledge-base articles, SAP Concur Community and the Developer Center. Menus differ by edition and UI, so check the source links on each article.";
 }
 function bindGo(){
@@ -5540,8 +5558,8 @@ function pvVoicePanel(q,state){
  if(state===2){h=head("Listening","Say what you need…")+'<div class="pv-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'}
  else if(state===1){h=head("Didn't catch that","Tap the mic to try again")}
  else{
-  const res=ARTICLES.filter(a=>match(a,q)).sort((x,y)=>score(y,q)-score(x,q));
-  h=head("You said","“"+esc(q)+"”")+'<div class="pv-meta">'+res.length+' result'+(res.length===1?'':'s')+' across all products</div>';
+  const all=ARTICLES.filter(a=>match(a,q)).sort((x,y)=>score(y,q)-score(x,q)),res=all.slice(0,40),sen=nlIsSentence(q);
+  h=head("You said","“"+esc(q)+"”")+'<div class="pv-meta">'+(sen?(all.length?'Best matches for your question'+(all.length>res.length?' · top '+res.length+' of '+all.length:' · '+all.length+' result'+(all.length===1?'':'s')):'')+' across all products':res.length+' result'+(res.length===1?'':'s')+' across all products')+'</div>';
   h+=res.length?'<div class="pv-list">'+res.map(a=>'<button type="button" class="pv-it" data-pvid="'+esc(a.id)+'"><span class="pv-ic">'+(a.ic||"📄")+'</span><span class="pv-tx"><b>'+esc(a.t)+'</b><span class="pv-sub">'+esc((PRODUCTS[a.p]&&PRODUCTS[a.p].n)||a.p)+' · '+esc(a.tp||"")+'</span></span></button>').join("")+'</div><button type="button" class="pv-all" data-pvall="'+esc(q)+'">Open in Search with filters</button>':'<div class="pv-meta">Nothing matched. Try other words.</div>';
  }
  el.innerHTML='<div class="pv-sh">'+h+'</div>';el.hidden=false;
