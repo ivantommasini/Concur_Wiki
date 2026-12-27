@@ -5239,6 +5239,24 @@ function card(a){
  +'<small class="chk">'+a.src.length+' source'+(a.src.length>1?"s":"")+'</small></div>'
  +'<span class="gc-pill">'+(a.top?'Top solution #'+a.top:K.n+' · '+fmtM(a.m))+'</span><a class="gc-go" href="#a/'+a.id+'" data-open="'+a.id+'">Open</a></div>';
 }
+function dataStats(){
+ const A=ARTICLES,ver=A.filter(a=>{try{return verOf(a).s==="v"}catch(e){return false}}).length;
+ const byP=Object.keys(PRODUCTS).map(k=>[PRODUCTS[k].n,A.filter(a=>a.p===k).length,PRODUCTS[k].ic]).sort((x,y)=>y[1]-x[1]);
+ const tp=new Map();A.forEach(a=>{if(a.tp)tp.set(a.tp,(tp.get(a.tp)||0)+1)});
+ const topics=[...tp.entries()].sort((x,y)=>y[1]-x[1]).slice(0,5);
+ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+ const grp=hn=>/help\.sap\.com|support\.sap\.com|me\.sap\.com/.test(hn)?"SAP Help Portal":/learning\.sap\.com/.test(hn)?"SAP Learning":/community\.concur\.com|community\.sap\.com/.test(hn)?"SAP Community":/developer\.concur\.com|api\.sap\.com/.test(hn)?"Developer Center":/concur\.|sap\.com/.test(hn)?"SAP & Concur sites":/gov|gouv|\.gv\.|bmf|skatteverket|skat\.dk|vero\.fi|irs|gsa|hmrc|finanzen|mf\.gov|mpsv|financas|hacienda|agenziaentrate|regjeringen|skatteetaten|epravo|sbirka|isap|dziennik|nalog|minfin|slov-lex|boe\.es|zakonyprolidi/.test(hn)?"Government & tax":"Published sources";
+ const src=new Map();let links=0;A.forEach(a=>(a.src||[]).forEach(s=>{const g=grp(host(s[1]||""));links++;src.set(g,(src.get(g)||0)+1)}));NEWS.forEach(n=>{if(n[4]){links++;const g=grp(host(n[4]));src.set(g,(src.get(g)||0)+1)}});
+ const sources=[...src.entries()].sort((x,y)=>y[1]-x[1]).slice(0,5);
+ const stat=NEWS.filter(n=>["Per diem","Mileage","Tax"].includes(n[1])),rel=NEWS.length-stat.length;
+ const now=new Date(),months=[];for(let i=8;i>=-3;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"))}
+ const trend=months.map(m=>[m,stat.filter(n=>String(n[0]).slice(0,7)===m).length]);
+ const ctry=CTRYALL.map(c=>[c[2],A.filter(a=>inCtry(a,c[0])).length+newsCtry(c[0]).length,c[1]]).sort((x,y)=>y[1]-x[1]);
+ const today=now.toISOString().slice(0,10);const latest=stat.filter(n=>String(n[0])>today).sort((x,y)=>String(x[0]).localeCompare(String(y[0])))[0]||stat.slice().sort((x,y)=>String(y[0]).localeCompare(String(x[0])))[0];const nextN=latest?stat.filter(n=>n[0]===latest[0]).length:0;
+ return {total:A.length,ver,byP,topics,sources,links,stat:stat.length,rel,trend,ctry,ctryN:CTRYALL.length,sup:CTRY.length,
+  guides:LEARN.filter(l=>l.kind==="guide").length,courses:LEARN.filter(l=>l.kind==="course"||l.kind==="journey").length,certs:LEARN.filter(l=>l.kind==="cert").length,
+  nextN,fixes:A.filter(a=>a.k==="fix").length,howtos:A.filter(a=>a.k==="howto").length,latest}
+}
 function renderGo(){document.querySelectorAll("#goChips [data-q]").forEach(b=>b.classList.toggle("on",!!S.f.q&&b.dataset.q.toLowerCase()===S.f.q.toLowerCase()));
  goSort();
  const q=S.f.q.trim(),p=S.f.p,t=S.f.t||"all";
@@ -5473,7 +5491,7 @@ function openSettings(){
  +'<div class="v3-li" id="sheet-zm"><span class="v3-li-l"><b style="font:800 15px var(--f-display);width:20px;text-align:center">Aa</b><span class="v3-tx"><span>Zoom page</span><small>Make everything bigger or smaller.</small></span></span><div id="zm"></div></div>'
  +'<div class="v3-li" id="sheet-news"><span class="v3-li-l">'+ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/>',20)+'<span class="v3-tx"><span>Latest news alerts</span><small>Get a notice when new SAP Concur updates and release notes are added. Install the app on your phone (Add to Home Screen) to get it as a phone notification.</small></span></span><button type="button" class="hh-sw" id="newsSw" role="switch" aria-checked="'+(LS.get("cw-newsalert",0)?"true":"false")+'" aria-label="Latest news alerts"><i></i></button></div>'
  +(STANDALONE?'':'<button type="button" class="v3-li" id="sheet-inst"><span class="v3-li-l"><span aria-hidden="true" style="width:20px;text-align:center;font-size:17px">\uD83D\uDCF2</span><span>Install the app</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button>')
- +'<button type="button" class="v3-li" id="sheet-guide"><span class="v3-li-l">'+ico('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2V16h5v-.2c0-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/>',20)+'<span>Quick guide</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button>'+'<button type="button" class="v3-li v3-src" data-hub="learn:hub"><span class="v3-li-l">'+ico('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',20)+'<span>Sources</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button>'+'<button type="button" class="v3-li" id="sheet-sec" aria-haspopup="dialog"><span class="v3-li-l">'+ico('<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',20)+'<span class="v3-tx"><span>Security &amp; privacy</span><small>What this wiki stores and connects to.</small></span></span><span class="sec-chev">'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</span></button>'+'<div id="secBox" class="sec-box" hidden><p class="sec-lead">Concur Wiki is a static, read-only reference: one HTML file with no server, no login, no database and no third-party code. It collects no personal or company data.</p><h4>Data</h4><ul><li><b>Searches</b> stay in the page and are discarded when you reload.</li><li><b>Saved articles, study plan, theme and zoom</b> are kept only in this browser on this device (local storage, keys starting with \u201ccw-\u201d).</li><li><b>No</b> cookies, accounts, analytics, tracking or ads.</li><li>Clearing this site\u2019s data in your browser removes everything the wiki stored.</li></ul><h4>Architecture</h4><ul><li>One self-contained file with no outside scripts or libraries, so no supply-chain risk.</li><li>No <code>eval</code> or dynamically built code; text you search for is escaped before display.</li><li>A small service worker caches the wiki\u2019s own files for offline use and shows optional local news alerts. It ignores requests to other sites.</li></ul><h4>Network connections</h4><ul><li><b>Google Fonts</b> load on every visit, so Google sees your IP address and browser details.</li><li><b>Voice search</b> runs only when you tap the mic. It uses your browser\u2019s speech recognition, which in Chrome sends the audio to Google for processing. Typing sends nothing.</li><li><b>News alerts</b>, if you turn them on, re-download this page at most hourly to check for news. Nothing about you is sent.</li><li><b>Source links</b> open SAP Help and official government pages only when you tap them.</li></ul><h4>Content</h4><ul><li>Written in original wording from public sources: SAP Help Portal, SAP Learning, SAP Community, Concur developer documentation and official government rate pages, each linked on its article.</li><li>No customer data, internal SAP documents, unreleased features or confidential information.</li><li>Articles re-checked against their source are marked verified, with the date checked.</li></ul><h4>For organizations</h4><p>A hardened copy can be hosted on your own intranet: fonts embedded, voice search off, a Content Security Policy that blocks other servers, and an offline cache limited to its own files. Updates arrive as a new file you review before replacing.</p><p>To verify: open your browser\u2019s developer tools, use the wiki and watch the Network and Application tabs.</p></div></div>'
+ +'<button type="button" class="v3-li" id="sheet-guide"><span class="v3-li-l">'+ico('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2V16h5v-.2c0-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/>',20)+'<span>Quick guide</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button>'+'<button type="button" class="v3-li v3-src" data-hub="learn:hub"><span class="v3-li-l">'+ico('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>',20)+'<span>Sources</span></span>'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</button>'+'<button type="button" class="v3-li" id="sheet-sec" aria-haspopup="dialog"><span class="v3-li-l">'+ico('<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',20)+'<span class="v3-tx"><span>Security &amp; privacy</span><small>What this wiki stores and connects to.</small></span></span><span class="sec-chev">'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</span></button>'+'<button type="button" class="v3-li" id="sheet-data" aria-haspopup="dialog"><span class="v3-li-l">'+ico('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',20)+'<span class="v3-tx"><span>Data core</span><small>Live overview of everything in the wiki.</small></span></span><span class="sec-chev">'+ico('<path d="M9 5l7 7-7 7"/>',18)+'</span></button>'+'<div id="secBox" class="sec-box" hidden><p class="sec-lead">Concur Wiki is a static, read-only reference: one HTML file with no server, no login, no database and no third-party code. It collects no personal or company data.</p><h4>Data</h4><ul><li><b>Searches</b> stay in the page and are discarded when you reload.</li><li><b>Saved articles, study plan, theme and zoom</b> are kept only in this browser on this device (local storage, keys starting with \u201ccw-\u201d).</li><li><b>No</b> cookies, accounts, analytics, tracking or ads.</li><li>Clearing this site\u2019s data in your browser removes everything the wiki stored.</li></ul><h4>Architecture</h4><ul><li>One self-contained file with no outside scripts or libraries, so no supply-chain risk.</li><li>No <code>eval</code> or dynamically built code; text you search for is escaped before display.</li><li>A small service worker caches the wiki\u2019s own files for offline use and shows optional local news alerts. It ignores requests to other sites.</li></ul><h4>Network connections</h4><ul><li><b>Google Fonts</b> load on every visit, so Google sees your IP address and browser details.</li><li><b>Voice search</b> runs only when you tap the mic. It uses your browser\u2019s speech recognition, which in Chrome sends the audio to Google for processing. Typing sends nothing.</li><li><b>News alerts</b>, if you turn them on, re-download this page at most hourly to check for news. Nothing about you is sent.</li><li><b>Source links</b> open SAP Help and official government pages only when you tap them.</li></ul><h4>Content</h4><ul><li>Written in original wording from public sources: SAP Help Portal, SAP Learning, SAP Community, Concur developer documentation and official government rate pages, each linked on its article.</li><li>No customer data, internal SAP documents, unreleased features or confidential information.</li><li>Articles re-checked against their source are marked verified, with the date checked.</li></ul><h4>For organizations</h4><p>A hardened copy can be hosted on your own intranet: fonts embedded, voice search off, a Content Security Policy that blocks other servers, and an offline cache limited to its own files. Updates arrive as a new file you review before replacing.</p><p>To verify: open your browser\u2019s developer tools, use the wiki and watch the Network and Application tabs.</p></div></div>'
  +'<div class="pv-credit" style="text-align:center;margin:18px 12px 6px;font-size:13px;line-height:1.45;color:var(--muted,#8a9a9a)"><p style="margin:0">Created by <b style="color:var(--text)">Ivan Tommasini</b></p><p style="margin:2px 0 0">Senior SAP Concur consultant, 14 years at SAP Concur</p><p style="margin:8px 0 0;font-size:11.5px;opacity:.85">Personal project, not an official SAP product. SAP and SAP Concur are trademarks of SAP SE.</p></div>'
  +'<div id="sheet-a" hidden></div></div>';
  applyZoom();s.classList.add("on");
@@ -5485,6 +5503,7 @@ document.addEventListener("click",e=>{
  const z=e.target.closest("#zm button");if(z&&!z.disabled){const k=z.dataset.z;ZI=k==="-"?Math.max(0,ZI-1):k==="+"?Math.min(ZQ.length-1,ZI+1):k==="0"?2:ZI;applyZoom();return}
  if(e.target.closest("#newsSw")){toggleNewsAlerts();return}
  {const sb=e.target.closest("#sheet-sec");if(sb){openSecPage();return}}
+ {if(e.target.closest("#sheet-data")){openDataCore(dataStats());return}}
  if(e.target.closest("#sheet-guide")){s.classList.remove("on");setTimeout(()=>quickGuide(0),60);return}
  if(e.target.closest("#sheet-inst")){s.classList.remove("on");doInstall();return}
  if(e.target.closest(".v3-src")){s.classList.remove("on");renderLearn("hub");openSec("s-learn",LT.hub)}
@@ -6095,5 +6114,113 @@ html.sp-open,html.sp-open body{overflow:hidden}
 #secPage .sp-content{margin:0;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){#secPage{transition:none;transform:none}}
 @media print{body>*:not(#secPage){display:none!important}#secPage{position:static}.sp-bar,.sp-dl{display:none!important}}
-</style><style id="ctNewsCss">#goList .wk-ctnews{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}#goList .wk-ctnews .wk-news{display:flex;flex-direction:column;gap:4px}</style></body>
+</style><style id="ctNewsCss">#goList .wk-ctnews{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}#goList .wk-ctnews .wk-news{display:flex;flex-direction:column;gap:4px}</style><script id="dataCoreJs">
+function openDataCore(d){
+ const ic=(p,n)=>'<svg viewBox="0 0 24 24" width="'+(n||20)+'" height="'+(n||20)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+ const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+ const fmt=n=>n.toLocaleString("en-US");
+ const pct=d.total?Math.round(d.ver/d.total*100):0;
+ const t=new Date(),stamp=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+ // network: products left, sources right
+ const L=d.byP.slice(0,5),R=d.sources.slice(0,5),W=360,Hh=300,cx=180,cy=150;
+ const ys=n=>Array.from({length:n},(_,i)=>40+i*(220/Math.max(1,n-1)));
+ let lines="",nodes="";
+ ys(L.length).forEach((y,i)=>{for(let k=0;k<5;k++){const o=(k-2)*6;lines+='<path d="M64 '+y+' C 120 '+(y+o)+', 130 '+(cy+o*1.5)+', '+(cx-44)+' '+(cy+o)+'" class="dc-ln dc-l" style="animation-delay:'+(-(i*.4+k*.2)).toFixed(1)+'s"/>'}
+  nodes+='<circle cx="58" cy="'+y+'" r="3.5" class="dc-dotl"/><text x="50" y="'+(y-3)+'" text-anchor="end" class="dc-tl">'+e(L[i][0])+'</text><text x="50" y="'+(y+11)+'" text-anchor="end" class="dc-tv">'+fmt(L[i][1])+'</text>'});
+ ys(R.length).forEach((y,i)=>{for(let k=0;k<5;k++){const o=(k-2)*6;lines+='<path d="M'+(cx+44)+' '+(cy+o)+' C 230 '+(cy+o*1.5)+', 240 '+(y+o)+', 296 '+y+'" class="dc-ln dc-r" style="animation-delay:'+(-(i*.4+k*.2)).toFixed(1)+'s"/>'}
+  nodes+='<circle cx="302" cy="'+y+'" r="3.5" class="dc-dotr"/><text x="310" y="'+(y-3)+'" class="dc-tl">'+e(R[i][0])+'</text><text x="310" y="'+(y+11)+'" class="dc-tv">'+fmt(R[i][1])+' links</text>'});
+ const net='<svg class="dc-net" viewBox="-40 0 '+(W+80)+' '+Hh+'" role="img" aria-label="Articles by product flowing into Concur Wiki, and sources it links to"><defs><radialGradient id="dcOrb" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="var(--bg)"/><stop offset=".78" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--amber)"/></radialGradient></defs>'+lines+'<circle cx="'+cx+'" cy="'+cy+'" r="52" class="dc-halo"/><circle cx="'+cx+'" cy="'+cy+'" r="44" fill="url(#dcOrb)" class="dc-orb"/><text x="'+cx+'" y="'+(cy-14)+'" text-anchor="middle" class="dc-on">CONCUR</text><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" class="dc-on">WIKI</text><text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle" class="dc-ov">'+fmt(d.total)+'</text><text x="'+cx+'" y="'+(cy+35)+'" text-anchor="middle" class="dc-os">ARTICLES</text>'+nodes+'<text x="10" y="14" class="dc-cap">PRODUCTS</text><text x="350" y="14" text-anchor="end" class="dc-cap">SOURCES</text></svg>';
+ const M=[[ic('<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'),"Articles",fmt(d.total),fmt(d.fixes)+" fixes · "+fmt(d.howtos)+" how-tos"],
+  [ic('<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),"Verified",pct+"%",fmt(d.ver)+" re-checked against source"],
+  [ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'),"Statutory news",fmt(d.stat),"Per diem, mileage and tax"],
+  [ic('<path d="M12 2l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/>'),"Release notes",fmt(d.rel),"Concur product changes"],
+  [ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),"Countries",fmt(d.ctryN),d.sup+" with statutory bundles"],
+  [ic('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),"Config guides",fmt(d.guides),"Official setup guides"],
+  [ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>'),"Courses",fmt(d.courses),"Courses and learning journeys"],
+  [ic('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),"Certifications",fmt(d.certs),"SAP certification links"]];
+ const metrics='<div class="dc-met">'+M.map(m=>'<div class="dc-m"><span class="dc-mi">'+m[0]+'</span><div><small>'+m[1]+'</small><b>'+m[2]+'</b><em>'+m[3]+'</em></div></div>').join("")+'</div>';
+ // coverage wave: top countries
+ const C=d.ctry.slice(0,6),cmax=Math.max(1,...C.map(c=>c[1]));
+ let dots="";for(let x=0;x<=360;x+=6){for(let r=0;r<5;r++){const y=70+Math.sin(x/38+r*.7)*14*(1+r*.25)+r*7;dots+='<circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="'+(1.1+((x+r*13)%5)/5).toFixed(2)+'" class="dc-p" style="opacity:'+(.25+((x*7+r*11)%10)/16).toFixed(2)+';fill:'+(x<180?"var(--dc-a)":"var(--amber)")+'"/>'}}
+ let stages="";C.forEach((c,i)=>{const x=24+i*(312/(C.length-1||1)),y=60-c[1]/cmax*38;stages+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="84" class="dc-st"/><circle cx="'+x+'" cy="'+y+'" r="4.5" class="dc-sd"/><text x="'+x+'" y="'+(y-10)+'" text-anchor="middle" class="dc-fl"><title>'+e(c[0])+'</title>'+c[2]+'</text><text x="'+x+'" y="'+(y+18)+'" text-anchor="middle" class="dc-tv">'+fmt(c[1])+'</text>'});
+ const wave='<div class="dc-card dc-wave"><h4>Coverage by country</h4><small>Articles plus statutory news for the six most covered countries</small><div class="dc-leg">'+C.map(c=>'<span>'+c[2]+' '+e(c[0])+'</span>').join("")+'</div><svg viewBox="0 0 360 120" role="img" aria-label="Top countries by coverage">'+dots+stages+'</svg></div>';
+ // topics bars
+ const tmax=Math.max(1,...d.topics.map(x=>x[1]));
+ const bars='<div class="dc-card"><h4>Top topics</h4>'+d.topics.map(x=>'<div class="dc-bar"><span>'+e(x[0])+'</span><i><u style="width:'+(x[1]/tmax*100).toFixed(1)+'%"></u></i><b>'+fmt(x[1])+'</b></div>').join("")+'</div>';
+ // trend
+ const T=d.trend,vmax=Math.max(1,...T.map(x=>x[1])),pw=320,ph=110;
+ const pts=T.map((x,i)=>[20+i*(pw/(T.length-1)),12+ph-(x[1]/vmax)*ph]);
+ const path=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+ const mn=m=>["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m.slice(5)-1];
+ const trend='<div class="dc-card"><h4>Statutory updates per month</h4><small>Past 9 months and the next 3, by effective date</small><svg viewBox="0 0 360 150" role="img" aria-label="Statutory updates per month">'+[0,.5,1].map(f=>'<line x1="20" x2="340" y1="'+(12+ph-f*ph)+'" y2="'+(12+ph-f*ph)+'" class="dc-grid"/><text x="16" y="'+(16+ph-f*ph)+'" text-anchor="end" class="dc-ax">'+Math.round(vmax*f)+'</text>').join("")+'<path d="'+path+' L'+pts[pts.length-1][0]+' '+(12+ph)+' L20 '+(12+ph)+'Z" class="dc-area"/><path d="'+path+'" class="dc-line"/>'+pts.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.6" class="dc-pt"/>'+(i%2===0||i===T.length-1?'<text x="'+q[0]+'" y="140" text-anchor="middle" class="dc-ax">'+mn(T[i][0])+'</text>':'')).join("")+'</svg></div>';
+ // insights
+ const topC=d.ctry[0],topS=d.sources[0];
+ const ins=[[ic('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'),pct+"% of articles verified","Every verified article was re-checked against its source."],
+  [ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'),"Most covered: "+(topC?topC[2]+" "+topC[0]:"—"),(topC?fmt(topC[1]):"0")+" articles and statutory updates."],
+  [ic('<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),fmt(d.links)+" source links",(topS?topS[0]+" is the most linked source ("+fmt(topS[1])+").":"")],
+  [ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M8 9h5M8 13h5"/>'),"Next statutory change: "+(d.latest?e(d.latest[0]):"—"),d.latest?(d.nextN>1?d.nextN+" updates take effect that day, including "+e(d.latest[2])+".":e(d.latest[2])):""]];
+ const insights='<div class="dc-card"><h4>Insights</h4>'+ins.map(x=>'<div class="dc-in"><span class="dc-mi">'+x[0]+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>').join("")+'</div>';
+ let pg=document.getElementById("dcPage");if(pg)pg.remove();
+ pg=document.createElement("div");pg.id="dcPage";pg.setAttribute("role","dialog");pg.setAttribute("aria-modal","true");pg.setAttribute("aria-label","Data core");
+ pg.innerHTML='<div class="sp-bar"><button type="button" class="sp-back" data-dcx="1" aria-label="Back">'+ic('<path d="M15 5l-7 7 7 7"/>')+'</button><b>Data <i>core</i></b><span class="sp-gap"></span></div><div class="dc-body"><div class="dc-hd"><h2>Data core</h2><p>Everything Concur Wiki holds, read live from its built-in data.</p><span class="dc-live"><i></i>Fetched at '+stamp+'</span></div>'+net+metrics+wave+bars+trend+insights+'<p class="dc-foot">Counts update automatically every time the wiki changes.</p></div>';
+ document.body.appendChild(pg);document.documentElement.classList.add("sp-open");requestAnimationFrame(()=>pg.classList.add("on"));pg.querySelector(".sp-back").focus({preventScroll:true});
+}
+function closeDataCore(){const pg=document.getElementById("dcPage");if(!pg)return;pg.classList.remove("on");document.documentElement.classList.remove("sp-open");setTimeout(()=>pg.remove(),220)}
+document.addEventListener("click",e=>{if(e.target.closest("#dcPage [data-dcx]"))closeDataCore()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("dcPage")){e.stopImmediatePropagation();closeDataCore()}},true);
+</script><style id="dataCoreCss">
+#dcPage{--dc-a:#8b5cf6;position:fixed;inset:0;z-index:2147483000;background:var(--bg);color:var(--text);display:flex;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s}
+:root[data-theme=sky] #dcPage,:root[data-theme=rose] #dcPage,:root[data-theme=charles] #dcPage{--dc-a:#6d3fd6}
+#dcPage.on{opacity:1;transform:none}
+#dcPage .sp-bar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+#dcPage .sp-bar b{flex:1;text-align:center;font:800 19px var(--f-display,inherit)}#dcPage .sp-bar b i{font-style:normal;color:var(--amber)}
+#dcPage .sp-back,#dcPage .sp-gap{width:40px;height:40px;flex:0 0 40px}
+#dcPage .sp-back{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line,rgba(127,127,127,.3));background:transparent;color:var(--text);cursor:pointer}
+#dcPage .dc-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 16px calc(32px + env(safe-area-inset-bottom));max-width:820px;width:100%;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:18px}
+.dc-hd h2{margin:0;font:800 26px var(--f-display,inherit);letter-spacing:.02em;text-transform:uppercase}
+.dc-hd p{margin:6px 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
+.dc-live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.dc-live i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 var(--amber);animation:dcPulse 1.8s infinite}
+@keyframes dcPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.dc-net{width:100%;height:auto;display:block;overflow:visible}
+.dc-ln{fill:none;stroke-width:1.1;stroke-dasharray:4 7;animation:dcFlow 3s linear infinite;opacity:.75}
+.dc-l{stroke:var(--dc-a)}.dc-r{stroke:var(--amber)}
+@keyframes dcFlow{to{stroke-dashoffset:-44}}
+.dc-dotl{fill:var(--dc-a)}.dc-dotr{fill:var(--amber)}
+.dc-halo{fill:none;stroke:var(--amber);stroke-width:2;opacity:.35;animation:dcHalo 2.6s ease-in-out infinite;transform-origin:180px 150px}
+@keyframes dcHalo{50%{opacity:.8;transform:scale(1.06)}}
+.dc-orb{stroke:var(--amber);stroke-width:2;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--amber) 55%,transparent))}
+.dc-on{font:800 11px var(--f-display,inherit);letter-spacing:.08em;fill:var(--text)}
+.dc-ov{font:800 20px var(--f-display,inherit);fill:var(--amber)}
+.dc-os{font:700 7.5px var(--f-display,inherit);letter-spacing:.12em;fill:var(--muted)}
+.dc-tl{font:700 10px var(--f-display,inherit);fill:var(--text)}
+.dc-tv{font:600 10px var(--f-display,inherit);fill:var(--muted)}
+.dc-cap{font:700 8px var(--f-display,inherit);letter-spacing:.14em;fill:var(--muted)}
+.dc-met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.dc-met{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dc-m,.dc-card{background:var(--card,rgba(127,127,127,.08));border:1px solid var(--line,rgba(127,127,127,.22));border-radius:18px}
+.dc-m{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.dc-mi{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--amber);color:var(--amber)}
+.dc-m small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dc-m b{display:block;font:800 24px/1.15 var(--f-display,inherit);color:var(--text);margin:2px 0}
+.dc-m em{display:block;font-style:normal;font-size:12px;line-height:1.35;color:var(--muted)}
+.dc-card{padding:16px}
+.dc-card h4{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+.dc-card>small{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.dc-card svg{width:100%;height:auto;display:block}
+.dc-p{transition:none}
+.dc-st{stroke:var(--muted);stroke-width:1;opacity:.5}.dc-sd{fill:var(--amber);stroke:var(--bg);stroke-width:2}
+.dc-bar{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.dc-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.dc-bar i{height:8px;border-radius:8px;background:color-mix(in srgb,var(--muted) 25%,transparent);overflow:hidden}
+.dc-bar u{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--dc-a),var(--amber))}
+.dc-bar b{font-weight:800;min-width:2.5em;text-align:right;color:var(--text)}
+.dc-grid{stroke:var(--muted);stroke-width:.6;opacity:.35}
+.dc-ax{font:600 9px var(--f-display,inherit);fill:var(--muted)}
+.dc-area{fill:var(--amber);opacity:.14}.dc-line{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linejoin:round}.dc-pt{fill:var(--amber)}
+.dc-in{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.dc-in b{display:block;font-size:14px;color:var(--text)}.dc-in small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.dc-fl{font-size:15px}.dc-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text);margin:4px 0 6px}.dc-foot{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){#dcPage{transition:none;transform:none}.dc-ln,.dc-halo,.dc-live i{animation:none}}
+</style></body>
 </html>
